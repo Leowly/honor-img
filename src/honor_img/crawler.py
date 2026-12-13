@@ -698,6 +698,11 @@ def main():
                     rates["full"] += 1
 
             is_full = status == 200 and "<packageType>full</packageType>" in xml
+            # 高位区间 CDN 会对不存在的 ID 回 200 + 残缺 filelist（只有 ota.bin，
+            # 没有 packageType），这种响应不能当成"这个 ID 存在"，否则 streak
+            # 永远清不到 0，向上扫描就会一路探到天上。只有带 packageType 的
+            # 200 才算真实存在的包（含增量包）。
+            has_type = status == 200 and "<packageType>" in (xml or "")
             if status == 404:
                 stats["404"] += 1
                 log.debug(f"[404] v{vid}")
@@ -719,7 +724,7 @@ def main():
                         log.debug(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
                     else:
                         stats["200"] += 1
-                        log.debug(f"[200] v{vid} 非 full")
+                        log.debug(f"[200] v{vid} 非 full" + ("" if has_type else "（残缺响应，无 packageType）"))
             else:
                 stats["err"] += 1
                 FAILED.add(vid)
@@ -728,9 +733,13 @@ def main():
                 else:
                     log.warning(f"[ERR] v{vid} status={status}")
 
-            if status in (200, 404):
+            # 残缺的 200（无 packageType）按「本次没有包」入库，并留着 7 天后重查；
+            # 记成 200 会让它永远不再被扫，万一以后真上线就漏了。
+            blank_200 = status == 200 and not has_type
+            if status == 404 or status == 200:
+                recorded = 404 if blank_200 else 200
                 recheck_after = None
-                if status == 404:
+                if recorded == 404:
                     recheck_after = (
                         datetime.now(timezone.utc) + timedelta(days=RECHECK_404_DAYS)
                     ).strftime("%Y-%m-%d %H:%M:%S")
@@ -743,7 +752,7 @@ def main():
                         recheck_after = excluded.recheck_after,
                         updated_at = CURRENT_TIMESTAMP
                     """,
-                    (vid, status, recheck_after),
+                    (vid, recorded, recheck_after),
                 )
                 uncommitted += 1
             if pkg is not None:
@@ -761,20 +770,22 @@ def main():
                 uncommitted = 0
 
             # 按 ID 顺序推进连续 404 计数，避免乱序结果误判
-            results_map[vid] = status
+            results_map[vid] = (status, pkg is not None)
             pending_q = pending_ids[direction]
             while pending_q and pending_q[0] in results_map:
                 old_vid = pending_q.popleft()
-                old_status = results_map.pop(old_vid)
-                if old_status == 200:
+                old_status, old_has_full = results_map.pop(old_vid)
+                if old_status == 200 and old_has_full:
                     streak[direction] = 0
                 else:
-                    # 404 和 403 都算「这个 ID 没有包」：顶部区间大量不存在，
-                    # CDN 对不存在的 ID 有时回 404、有时回 403，只数 404 会一路探到天上。
+                    # 「没有包」包括：404、403、200 但残缺（无 packageType）、
+                    # 以及 200 但只是增量包。实测高位区间 CDN 会对大量不存在的 ID
+                    # 回 200 + 某个增量包的 filelist，若把这种也当成"存在"，
+                    # streak 永远清不到 0，向上扫描会一路探到天上（曾扫到 100 万）。
                     streak[direction] += 1
                     if streak[direction] >= args.stop_404 and active[direction]:
                         active[direction] = False
-                        log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有包（404/403），停止该方向。")
+                        log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有新的 full 包，停止该方向。")
         if FAILED:
             log.info(f"收尾补扫 {len(FAILED)} 个失败 ID")
             left = retry_ids(sorted(FAILED), 3)

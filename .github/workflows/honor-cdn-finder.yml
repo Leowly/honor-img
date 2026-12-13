@@ -13,9 +13,9 @@ on:
         type: boolean
         default: true
       mode:
-        description: "扫描方式"
+        description: "扫描方式（日常用 incremental：从库里最高版本往上追新）"
         type: choice
-        default: up
+        default: incremental
         options:
           - incremental
           - up
@@ -23,17 +23,17 @@ on:
           - both
           - full
       start:
-        description: "起始 versionId（留空=按方式默认；已有全量包从 281343 开始）"
+        description: "起始 versionId（留空=自动：incremental 从最高版本起，up 从 281343 起）"
         type: string
-        default: "281343"
+        default: ""
       rate:
         description: "每秒请求数（越大越快，403 越多）"
         type: number
         default: 200
       stop_404:
-        description: "连续多少个 404 停止"
+        description: "连续多少个 ID 没有新的 full 包就停止（403/404/残缺200/纯增量包都算）"
         type: number
-        default: 8000
+        default: 3000
       recheck_404_days:
         description: "404 记录多少天后允许重查"
         type: number
@@ -103,11 +103,12 @@ jobs:
 
       - name: Crawl
         if: ${{ !inputs.skip_crawl && steps.gate.outputs.run == 'true' }}
+        timeout-minutes: 180
         env:
           MODE: ${{ inputs.mode || 'incremental' }}
           START: ${{ inputs.start }}
           RATE: ${{ inputs.rate || 30 }}
-          STOP404: ${{ inputs.stop_404 || 2000 }}
+          STOP404: ${{ inputs.stop_404 || 3000 }}
           RECHECK: ${{ inputs.recheck_404_days || 7 }}
         run: |
           set -e
