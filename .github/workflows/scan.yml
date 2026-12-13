@@ -20,15 +20,15 @@ on:
       start:
         description: "起始 versionId（留空=从头按方式默认）"
         type: string
-        default: "0"
+        default: "200000"
       rate:
         description: "每秒请求数（越大越快，403 越多）"
         type: number
-        default: 80
+        default: 200
       stop_404:
         description: "连续多少个 404 停止"
         type: number
-        default: 40000
+        default: 8000
       kernel_rate:
         description: "内核补全每秒请求数"
         type: number
@@ -82,14 +82,14 @@ jobs:
           echo "库里最高 versionId: $TOP"
           case "$MODE" in
             incremental) S=${START:-$TOP}; FLAGS="--up-only" ;;
-            up)          S=${START:-0}; FLAGS="--up-only" ;;
+            up)          S=${START:-200000}; FLAGS="--up-only" ;;
             down)        S=${START:-$TOP}; FLAGS="" ;;
             both)        S=${START:-$TOP}; FLAGS="--both" ;;
             full)        S=${START:-1050000}; FLAGS="" ;;
           esac
           echo "crawl --start $S $FLAGS --rate $RATE --stop-404 $STOP404"
           python3 src/honor_img/crawler.py --start "$S" $FLAGS \
-            --rate "$RATE" --stop-404 "$STOP404" --export packages.json
+            --rate "$RATE" --batch 200 --stop-404 "$STOP404" --export packages.json
           python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
 
       - name: Kernel index
