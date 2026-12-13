@@ -30,6 +30,10 @@ on:
         description: "每秒请求数（越大越快，403 越多）"
         type: number
         default: 200
+      batch:
+        description: "最多同时在飞的 versionId 数（0=自动；越大越快，内存/403 越多）"
+        type: number
+        default: 200
       stop_404:
         description: "连续多少个 ID 没有新的 full 包就停止（403/404/残缺200/纯增量包都算）"
         type: number
@@ -38,6 +42,42 @@ on:
         description: "404 记录多少天后允许重查"
         type: number
         default: 7
+      export_only:
+        description: "仅从数据库重新导出 packages.json，不扫描（改字段/修复数据用）"
+        type: boolean
+        default: false
+      verbose:
+        description: "逐包打印日志（排错用；关=每秒一行 [RATE] 汇总降噪）"
+        type: boolean
+        default: false
+      proxy:
+        description: "HTTP 代理地址，多个用英文逗号分隔（一般留空；CI 直连即可）"
+        type: string
+        default: ""
+      proxy_file:
+        description: "代理列表文件在仓库中的路径（一般留空）"
+        type: string
+        default: ""
+      host:
+        description: "覆盖 CDN 域名（一般留空，用脚本默认）"
+        type: string
+        default: ""
+      no_proxy_check:
+        description: "跳过代理节点预检（一般留空）"
+        type: boolean
+        default: false
+      no_proxy_scan:
+        description: "filelist 走直连，仅 Range 走代理（一般留空）"
+        type: boolean
+        default: false
+      proxy_check_existing:
+        description: "代理预检要求返回 200 的已知存在 versionId（逗号分隔，一般留空）"
+        type: string
+        default: ""
+      proxy_check_missing:
+        description: "代理预检要求返回 404 的已知不存在 versionId（逗号分隔，一般留空）"
+        type: string
+        default: ""
       skip_crawl:
         description: "跳过扫描，只重建前端并发布"
         type: boolean
@@ -107,11 +147,29 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'incremental' }}
           START: ${{ inputs.start }}
-          RATE: ${{ inputs.rate || 30 }}
+          RATE: ${{ inputs.rate || 200 }}
+          BATCH: ${{ inputs.batch || 200 }}
           STOP404: ${{ inputs.stop_404 || 3000 }}
           RECHECK: ${{ inputs.recheck_404_days || 7 }}
+          EXPORT_ONLY: ${{ inputs.export_only }}
+          VERBOSE: ${{ inputs.verbose }}
+          PROXY: ${{ inputs.proxy }}
+          PROXY_FILE: ${{ inputs.proxy_file }}
+          HOST: ${{ inputs.host }}
+          NO_PROXY_CHECK: ${{ inputs.no_proxy_check }}
+          NO_PROXY_SCAN: ${{ inputs.no_proxy_scan }}
+          PC_EXIST: ${{ inputs.proxy_check_existing }}
+          PC_MISS: ${{ inputs.proxy_check_missing }}
         run: |
           set -e
+          # --export-only：仅用数据库重新导出，不走扫描，其余参数都可省
+          if [ "$EXPORT_ONLY" = "true" ]; then
+            echo "仅导出模式：python3 crawler.py --export-only --export packages.json"
+            python3 src/honor_img/crawler.py --export-only --export packages.json
+            python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
+            exit 0
+          fi
+
           TOP=$(python3 -c "import json;d=json.load(open('packages.json'));print(max(x['version_id'] for x in d))")
           echo "库里最高 versionId: $TOP"
           case "$MODE" in
@@ -121,12 +179,22 @@ jobs:
             both)        S=${START:-$TOP}; FLAGS="--both" ;;
             full)        S=${START:-1050000}; FLAGS="" ;;
           esac
-          echo "crawl --start $S $FLAGS --rate $RATE --stop-404 $STOP404 --stats"
-          # --stats 是上游自带的降噪开关：每秒一行 [RATE] 汇总，不逐条打印 [FULL]
-          # 和 403 重试日志。高位区间 CDN 对无效 ID 会回 403/残缺 200，属于常态。
+
+          # 逐项拼接可选参数，未填的一律不传给脚本（用脚本默认值）
+          EXTRA=""
+          [ "$VERBOSE" = "true" ] || EXTRA="$EXTRA --stats"
+          [ -n "$PROXY" ] && EXTRA="$EXTRA $(printf '%s' "$PROXY" | tr ',' '\n' | sed 's/.*/--proxy &/' | tr '\n' ' ')"
+          [ -n "$PROXY_FILE" ] && EXTRA="$EXTRA --proxy-file $PROXY_FILE"
+          [ -n "$HOST" ] && EXTRA="$EXTRA --host $HOST"
+          [ "$NO_PROXY_CHECK" = "true" ] && EXTRA="$EXTRA --no-proxy-check"
+          [ "$NO_PROXY_SCAN" = "true" ] && EXTRA="$EXTRA --no-proxy-scan"
+          [ -n "$PC_EXIST" ] && EXTRA="$EXTRA --proxy-check-existing $PC_EXIST"
+          [ -n "$PC_MISS" ] && EXTRA="$EXTRA --proxy-check-missing $PC_MISS"
+
+          echo "crawl --start $S $FLAGS --rate $RATE --batch $BATCH --stop-404 $STOP404 --recheck-404-days $RECHECK $EXTRA"
           python3 src/honor_img/crawler.py --start "$S" $FLAGS \
-            --rate "$RATE" --batch 200 --stop-404 "$STOP404" \
-            --recheck-404-days "$RECHECK" --stats --export packages.json
+            --rate "$RATE" --batch "$BATCH" --stop-404 "$STOP404" \
+            --recheck-404-days "$RECHECK" $EXTRA --export packages.json
           python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
 
       - name: Build site

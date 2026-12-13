@@ -3,8 +3,9 @@ name: Kernel index
 # 只由 HonorCdnFinder 在「CDN 全量扫描成功、并提交 db/packages.json、发布站点」之后主动派发，
 # 也可以在 Actions 页面手动触发，只跑内核这一步。HonorCdnFinder 失败或取消不会拉起本工作流。
 #
-# 提速思路：把待解析的包按取模切成 4 片，4 个 job 同时跑（每片一台机器、各自有并发上限），
+# 提速思路：把待解析的包按取模切成 N 片（默认 4），N 个 job 同时跑（每片一台机器、各自有并发上限），
 # 每片跑完上传 artifact，最后 merge 任务合成一份 versionID-kernel.json 再提交并发布。
+# 手动触发可调整分片数、并发、force，或填 single_id 只单查一个版本（不写任何文件）。
 
 on:
   workflow_dispatch:
@@ -17,10 +18,18 @@ on:
         description: "单个分片同时在跑的任务上限（默认 24，防 CPU/内存打满）"
         type: number
         default: 24
+      shards:
+        description: "并行分片数（默认 4；越大越快，占用 runner 越多）"
+        type: number
+        default: 4
       force:
         description: "强制重解全部内核（默认只补缺失和空内核的）"
         type: boolean
         default: false
+      single_id:
+        description: "单查指定 versionID，只打印结果不写文件（填 0 = 正常全量补内核）"
+        type: number
+        default: 0
 
 permissions:
   contents: write
@@ -30,14 +39,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  setup:
+    name: prepare shard matrix
+    if: ${{ inputs.single_id == 0 }}
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.gen.outputs.shards }}
+    steps:
+      - id: gen
+        run: |
+          N=${{ inputs.shards || 4 }}
+          [ "$N" -lt 1 ] && N=1
+          [ "$N" -gt 32 ] && N=32
+          SHARDS=$(python3 -c "import json,sys;print(json.dumps(list(range(int(sys.argv[1])))))" "$N")
+          echo "shards=$SHARDS" >> "$GITHUB_OUTPUT"
+          echo "分片数: $N -> $SHARDS"
+
+  single:
+    name: single versionID ${{ inputs.single_id }}
+    if: ${{ inputs.single_id != 0 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Query kernel
+        run: python3 src/honor_img/kernel_index.py --id "${{ inputs.single_id }}"
+
   kernel:
-    name: kernel ${{ matrix.shard }}/4
+    name: kernel ${{ matrix.shard }}/${{ inputs.shards || 4 }}
+    needs: setup
+    if: ${{ inputs.single_id == 0 }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: ${{ fromJSON(needs.setup.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,7 +103,7 @@ jobs:
           python3 -c "import json;print('待解析包数', len(json.load(open('packages.json'))))"
           python3 src/honor_img/kernel_index.py \
             --packages packages.json --out kernel-shard-${{ matrix.shard }}.json --existing versionID-kernel.json \
-            --shard ${{ matrix.shard }} --shards 4 \
+            --shard ${{ matrix.shard }} --shards ${{ inputs.shards || 4 }} \
             --rate "$KRATE" --workers "$WORKERS" \
             ${{ inputs.force && '--force' || '' }}
 
@@ -76,7 +119,7 @@ jobs:
   merge:
     name: merge & publish
     needs: kernel
-    if: always()   # 有分片失败也尽量把成功的部分合并提交
+    if: ${{ always() && inputs.single_id == 0 }}   # 有分片失败也尽量把成功的部分合并提交
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -103,7 +146,7 @@ jobs:
           mkdir -p shards
           ls -la shards || true
           python3 web/merge_kernel.py --existing versionID-kernel.json --out versionID-kernel.json \
-            shards/kernel-shard-0.json shards/kernel-shard-1.json shards/kernel-shard-2.json shards/kernel-shard-3.json
+            shards/kernel-shard-*.json
 
       - name: Build site
         run: |
