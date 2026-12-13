@@ -4,7 +4,11 @@ name: HonorCdnFinder
 
 on:
   schedule:
-    - cron: "0 16 * * *"   # 每天 00:00 北京时间
+    # GitHub 的定时触发时间不保证准点（实测可能漂移数小时，偶发跳过），
+    # 所以每 6 小时自检一次，由 job 内的 Should run 判断距上次成功扫描是否
+    # 已满 20 小时：满了才真扫，没满直接跳过。这样即便 00:00(北京) 那一档
+    # 被推迟或漏掉，当天后续档位也能补上，语义仍是"每天一次"。
+    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -57,8 +61,37 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 定时触发可能被 GitHub 推迟或跳过，这里按"距上次成功扫描是否满 20h"决定跑不跑。
+      # 上次时间取自 scan-state.json（每次真扫完由 Commit index 写入并提交），
+      # 这样手动"只重建发布"、或扫描失败都不会被误认为一次成功扫描。
+      - name: Should run
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "手动触发，直接运行"
+            exit 0
+          fi
+          LAST=$(python3 -c "import json;print(json.load(open('scan-state.json'))['last_scan'])" 2>/dev/null || true)
+          if [ -z "$LAST" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "没有扫描记录，执行扫描"
+            exit 0
+          fi
+          DIFF=$(( ( $(date -u +%s) - $(date -u -d "$LAST" +%s) ) / 3600 ))
+          echo "上次成功扫描：$LAST（${DIFF}h 前）"
+          if [ "$DIFF" -ge 20 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "距上次已满 20h，执行扫描"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "距上次不足 20h，本次跳过扫描"
+          fi
+
       - name: Prepare db
-        if: ${{ !inputs.skip_crawl }}
+        if: ${{ !inputs.skip_crawl && steps.gate.outputs.run == 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -68,7 +101,7 @@ jobs:
           python3 web/prepare_db.py
 
       - name: Crawl
-        if: ${{ !inputs.skip_crawl }}
+        if: ${{ !inputs.skip_crawl && steps.gate.outputs.run == 'true' }}
         env:
           MODE: ${{ inputs.mode || 'incremental' }}
           START: ${{ inputs.start }}
@@ -98,14 +131,29 @@ jobs:
           touch site/.nojekyll
 
       - name: Commit index
-        if: ${{ !inputs.skip_crawl }}
+        if: ${{ !inputs.skip_crawl && steps.gate.outputs.run == 'true' }}
         run: |
           git config user.name "honor-img-bot"
           git config user.email "bot@users.noreply.github.com"
           # 与远端已提交的 packages.json 取并集：本轮没扫到的旧条目（含上游数据）不会被覆盖丢失
           git show origin/master:packages.json > /tmp/base.json 2>/dev/null || echo '[]' > /tmp/base.json
-          python3 -c "import json;b=json.load(open('/tmp/base.json'));n=json.load(open('packages.json'));i={p['version_id'] for p in n};m=n+[p for p in b if p['version_id'] not in i];json.dump(sorted(m,key=lambda x:-int(x['version_id'])),open('packages.json','w'),ensure_ascii=False);print('packages.json 合并：本轮',len(n),'远端补',len(m)-len(n),'共',len(m))"
-          git add -A packages.json versionID-kernel.json
+          # 合并后仍按上游原版字段与排版输出（6 字段 + indent=2），不带入任何额外字段
+          python3 - <<'PY'
+          import json
+          FIELDS = ("version_id", "model", "version", "url", "payload_offset", "metadata_size")
+          base = json.load(open("/tmp/base.json"))
+          new = json.load(open("packages.json"))
+          ids = {p["version_id"] for p in new}
+          merged = new + [p for p in base if p["version_id"] not in ids]
+          merged.sort(key=lambda x: -int(x["version_id"]))
+          out = [{k: p.get(k) for k in FIELDS} for p in merged]
+          json.dump(out, open("packages.json", "w"), ensure_ascii=False, indent=2)
+          print("packages.json 合并：本轮", len(new), "远端补", len(out) - len(new), "共", len(out))
+          PY
+          # 扫描心跳：gate 用它判断距上次成功扫描是否满 20h；顺带让仓库保持活跃，
+          # 避免 60 天无提交被 GitHub 停用 scheduled workflow
+          python3 -c "import json,time;json.dump({'last_scan':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'packages':len(json.load(open('packages.json')))},open('scan-state.json','w'),ensure_ascii=False)" 
+          git add -A packages.json versionID-kernel.json scan-state.json
           [ -f blocked.json ] && git add blocked.json || git rm -q --cached blocked.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "data: $(date -u +%FT%TZ) $(python3 -c "import json;print(len(json.load(open('packages.json'))))") packages"
@@ -120,7 +168,7 @@ jobs:
           done
 
       - name: Upload crawler db
-        if: ${{ !inputs.skip_crawl }}
+        if: ${{ !inputs.skip_crawl && steps.gate.outputs.run == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: honor-db-${{ github.run_id }}
@@ -179,7 +227,7 @@ jobs:
           PY
 
       - name: Trigger Kernel index
-        if: ${{ success() && !inputs.skip_crawl }}
+        if: ${{ success() && !inputs.skip_crawl && steps.gate.outputs.run == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run kernel.yml --ref "${{ github.ref_name }}"
