@@ -302,8 +302,8 @@ def main():
 
             if status == 404:
                 log.debug(f"[404] v{vid}")
-            elif status == 200:
-                log.info(f"[200] v{vid}")
+            elif status == 200 and pkg is None:
+                log.debug(f"[200] v{vid} 非 full/base")
             else:
                 log.warning(f"[ERR] v{vid} status={status}")
 
