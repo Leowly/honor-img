@@ -22,9 +22,9 @@ on:
         type: string
         default: "200000"
       rate:
-        description: "每秒请求数（默认 10；调高会更容易吃 403/503）"
+        description: "每秒请求数（越大越快，403 越多）"
         type: number
-        default: 10
+        default: 200
       stop_404:
         description: "连续多少个 404 停止"
         type: number
@@ -67,7 +67,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'incremental' }}
           START: ${{ inputs.start }}
-          RATE: ${{ inputs.rate || 10 }}
+          RATE: ${{ inputs.rate || 30 }}
           STOP404: ${{ inputs.stop_404 || 2000 }}
           RECHECK: ${{ inputs.recheck_404_days || 7 }}
         run: |
