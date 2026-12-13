@@ -101,9 +101,7 @@ jobs:
       - name: Build site
         run: |
           python3 web/build.py
-          rm -rf docs && mkdir -p docs
-          cp -r site/. docs/
-          touch docs/.nojekyll
+          touch site/.nojekyll
 
       - name: Commit index
         if: ${{ !inputs.skip_crawl }}
@@ -123,22 +121,16 @@ jobs:
             sleep 5
           done
 
-      - name: Commit site
+      - name: Publish gh-pages
         run: |
+          set -e
+          cd site
+          git init -q -b gh-pages
           git config user.name "honor-img-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs
-          git diff --cached --quiet && exit 0
-          git commit -m "site: $(date -u +%FT%TZ)"
-          for i in 1 2 3 4; do
-            git fetch -q origin master
-            if ! git rebase --autostash origin/master; then
-              git rebase --abort || true
-              git merge -X ours -m "merge: 保留本次站点产物" origin/master || true
-            fi
-            if git push -q; then echo "site pushed"; break; fi
-            sleep 5
-          done
+          git add -A
+          git commit -q -m "site: $(date -u +%FT%TZ)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
       - name: Summary
         if: always()
