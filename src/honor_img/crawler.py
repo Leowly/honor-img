@@ -1,4 +1,5 @@
 import argparse
+import concurrent.futures
 import http.client
 import json
 import logging
@@ -8,12 +9,22 @@ import sqlite3
 import struct
 import threading
 import time
+import urllib.error
 import urllib.request
 import zlib
 from collections import deque
 
+try:
+    from .proxy_pool import ProxyPool, load_proxy_file
+except ImportError:  # 直接运行 src/honor_img/crawler.py 时
+    from proxy_pool import ProxyPool, load_proxy_file
+
 HOST = "update-mobile.hihonorcdn.com"
+CONTENT_HOST = HOST  # 代理/Range 使用的域名；启用代理池时会换成 update.hihonorcdn.com
 UA = "curl/8.0.0"
+# 代理 filelist 和 Range 都必须用浏览器 UA：海外节点对不存在的 ID/内容用 curl UA 会 403，
+# 浏览器 UA 才会返回真正的 404/206。直连 update-mobile 的 filelist 则必须用 curl UA。
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0"
 DB_PATH = "honor_firmwares.db"
 
 logging.basicConfig(
@@ -24,21 +35,29 @@ logging.basicConfig(
 log = logging.getLogger("honor_crawler")
 tls = threading.local()
 
-# 全局匀速限速：所有 XML / Range 请求共用同一个发车时刻表
+# 全局匀速限速：默认所有请求共用一条时间线；启用代理池后按代理各一条。
 RATE_LOCK = threading.Lock()
-NEXT_REQ_TIME = 0.0
+NEXT_REQ_TIME: dict[str | None, float] = {}
 REQ_INTERVAL = 0.1  # 默认每秒 10 个请求，main() 会按 --rate 覆盖
+PROXY_POOL: ProxyPool | None = None
+PROXY_SCAN = False  # main() 在启用代理池时默认置 True；--no-proxy-scan 可关闭
+STATS_MODE = False  # --stats：只保留每秒汇总，抑制逐包 [FULL] 和 403 日志
 
 
-def wait_rate_slot():
-    global NEXT_REQ_TIME
+def wait_rate_slot(proxy: str | None = None):
     with RATE_LOCK:
         now = time.monotonic()
-        slot = max(now, NEXT_REQ_TIME)
-        NEXT_REQ_TIME = slot + REQ_INTERVAL
+        slot = max(now, NEXT_REQ_TIME.get(proxy, 0.0))
+        NEXT_REQ_TIME[proxy] = slot + REQ_INTERVAL
     delay = slot - now
     if delay > 0:
         time.sleep(delay)
+
+
+def choose_proxy() -> str | None:
+    if PROXY_POOL is None:
+        return None
+    return PROXY_POOL.next()
 
 
 def init_db(db_path):
@@ -84,40 +103,106 @@ def get_http():
     return c
 
 
+def fetch_xml_via_proxy(proxy, path, host=None):
+    url = f"https://{host or CONTENT_HOST}{path}"
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+    try:
+        with opener.open(req, timeout=8) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
 def fetch_xml(vid):
     path = f"/TDS/data/bl/files/v{vid}/f1/full/filelist.xml"
-    for attempt in range(3):
+    last_status = -1
+    use_proxy = PROXY_POOL is not None and PROXY_SCAN
+    attempts = 5 if use_proxy else 3
+    for attempt in range(attempts):
+        proxy = choose_proxy() if use_proxy else None
         try:
-            wait_rate_slot()
-            conn = get_http()
-            conn.request("GET", path, headers={"User-Agent": UA, "Connection": "keep-alive"})
-            resp = conn.getresponse()
-            body = resp.read()
-            if resp.status in (200, 404):
-                return vid, resp.status, body.decode("utf-8", errors="ignore")
-            log.warning(f"v{vid} HTTP {resp.status}，退避重试 ({attempt + 1}/3)")
+            wait_rate_slot(proxy)
+            if proxy is not None:
+                status, body = fetch_xml_via_proxy(proxy, path)
+                last_status = status
+                if status in (200, 404):
+                    return vid, status, body.decode("utf-8", errors="ignore")
+                if status == 403 and STATS_MODE:
+                    log.debug(f"v{vid} HTTP 403（代理），换节点重试 ({attempt + 1}/{attempts})")
+                else:
+                    log.warning(f"v{vid} HTTP {status}（代理），换节点重试 ({attempt + 1}/{attempts})")
+            else:
+                conn = get_http()
+                conn.request("GET", path, headers={"User-Agent": UA, "Connection": "keep-alive"})
+                resp = conn.getresponse()
+                body = resp.read()
+                last_status = resp.status
+                if resp.status in (200, 404):
+                    return vid, resp.status, body.decode("utf-8", errors="ignore")
+                if resp.status == 403 and STATS_MODE:
+                    log.debug(f"v{vid} HTTP 403，退避重试 ({attempt + 1}/{attempts})")
+                else:
+                    log.warning(f"v{vid} HTTP {resp.status}，退避重试 ({attempt + 1}/{attempts})")
         except Exception as e:
-            log.warning(f"v{vid} 请求异常: {e}，重置连接 ({attempt + 1}/3)")
-            try:
-                tls.conn.close()
-            except Exception:
-                pass
-            tls.conn = None
-        time.sleep(1.5 * (attempt + 1))
-    return vid, -1, ""
+            last_status = -1
+            if proxy is not None:
+                log.warning(f"v{vid} 代理请求异常: {e}，换节点重试 ({attempt + 1}/{attempts})")
+            else:
+                log.warning(f"v{vid} 请求异常: {e}，重置连接 ({attempt + 1}/{attempts})")
+                try:
+                    tls.conn.close()
+                except Exception:
+                    pass
+                tls.conn = None
+        if attempt + 1 == attempts:
+            break
+        if proxy is not None:
+            # 403/连接失败通常是单个节点的问题，立即换下一个节点即可。
+            time.sleep(0.3)
+        else:
+            time.sleep(1.5 * (attempt + 1))
+    return vid, last_status, ""
+
+
+def check_proxy_pool(pool, host, vid):
+    path = f"/TDS/data/bl/files/v{vid}/f1/full/filelist.xml"
+
+    def probe(proxy):
+        try:
+            status, _ = fetch_xml_via_proxy(proxy, path, host=host)
+            return proxy, status
+        except Exception:
+            return proxy, None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(20, len(pool))) as ex:
+        results = list(ex.map(probe, pool.all()))
+    good = [proxy for proxy, status in results if status in (200, 404)]
+    log.info(f"代理池预检：{len(pool)} 个节点，可用 {len(good)} 个（200/404），剔除 {len(pool) - len(good)} 个")
+    return good
 
 
 def fetch_range(url, byte_range):
-    for attempt in range(3):
+    attempts = 5 if PROXY_POOL is not None else 3
+    for attempt in range(attempts):
+        proxy = choose_proxy()
         try:
-            wait_rate_slot()
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": f"bytes={byte_range}"})
+            wait_rate_slot(proxy)
+            req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Range": f"bytes={byte_range}"})
+            if proxy is not None:
+                opener = urllib.request.build_opener(
+                    urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+                )
+                with opener.open(req, timeout=12) as r:
+                    return r.headers, r.read()
             with urllib.request.urlopen(req, timeout=12) as r:
                 return r.headers, r.read()
         except Exception as e:
-            if attempt == 2:
+            if attempt + 1 == attempts:
                 raise e
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(0.3 if proxy is not None else 1.5 * (attempt + 1))
 
 
 def read_zip_versions(zip_url, total):
@@ -166,19 +251,20 @@ def read_zip_versions(zip_url, total):
         return {}
 
 
-def parse_full_base(vid, xml):
-    def tag(name):
-        m = re.search(rf"<{name}>([^<]+)</{name}>", xml)
-        return m.group(1) if m else ""
+def xml_tag(xml, name):
+    m = re.search(rf"<{name}>([^<]+)</{name}>", xml)
+    return m.group(1) if m else ""
 
-    ptype = tag("packageType")
-    sol = tag("packageSolution")
-    spath = tag("spath")
-    size = int(tag("size") or 0)
+
+def parse_full_base(vid, xml):
+    ptype = xml_tag(xml, "packageType")
+    sol = xml_tag(xml, "packageSolution")
+    spath = xml_tag(xml, "spath")
+    size = int(xml_tag(xml, "size") or 0)
     if ptype != "full" or sol != "base" or size < 1_000_000_000 or not spath:
         return None
 
-    url = f"https://{HOST}/TDS/data/bl/files/v{vid}/f1/full/{spath}"
+    url = f"https://{CONTENT_HOST}/TDS/data/bl/files/v{vid}/f1/full/{spath}"
     vers = read_zip_versions(url, size)
     ver_str = vers.get("VERSION.mbn", "")
     soft_str = vers.get("SOFTWARE_VER.mbn", "").replace("base_version:", "").strip()
@@ -189,8 +275,8 @@ def parse_full_base(vid, xml):
 
     return (
         vid, model, version, soft_str, ptype, sol,
-        tag("sdkVersion"), tag("securityPatch"), spath, size, tag("sha256").lower(),
-        int(tag("payloadOffset") or 0), int(tag("metadataSize") or 0), url,
+        xml_tag(xml, "sdkVersion"), xml_tag(xml, "securityPatch"), spath, size, xml_tag(xml, "sha256").lower(),
+        int(xml_tag(xml, "payloadOffset") or 0), int(xml_tag(xml, "metadataSize") or 0), url,
     )
 
 
@@ -212,15 +298,42 @@ def main():
     grp = ap.add_mutually_exclusive_group()
     grp.add_argument("--up-only", action="store_true", help="仅向上(+1)扫描")
     grp.add_argument("--both", action="store_true", help="双向扫描（默认仅向下）")
-    ap.add_argument("--batch", type=int, default=50, help="最大同时在飞的 versionId 数（连续窗口）")
-    ap.add_argument("--rate", type=float, default=10.0, help="每秒最多发起多少次 HTTP 请求，所有 XML/Range 请求共用（默认 10.0，即每 0.1s 一个）")
+    ap.add_argument("--batch", type=int, default=0, help="最大同时在飞的 versionId 数（0=自动：直连 50，代理池按节点数放大）")
+    ap.add_argument("--rate", type=float, default=10.0, help="每秒最多发起多少次 HTTP 请求；启用代理池后为每个节点各自的速率（默认 10.0）")
+    ap.add_argument("--stats", action="store_true", help="每秒打印一次吞吐：包/s、full包/s、404包/s、403包/s")
     ap.add_argument("--stop-404", type=int, default=2000, help="连续多少个404停止该方向")
     ap.add_argument("--export", default="packages.json", help="导出JSON路径")
     ap.add_argument("--export-only", action="store_true", help="仅从数据库导出JSON不扫描")
+    ap.add_argument("--proxy", action="append", default=[], help="HTTP 代理地址，可重复，如 http://127.0.0.1:20100")
+    ap.add_argument("--proxy-file", help="代理列表文件，每行一个地址（或 名称<TAB>地址）")
+    ap.add_argument("--host", help="覆盖 CDN 域名；默认直连用 update-mobile，启用代理池时用 update.hihonorcdn.com")
+    ap.add_argument("--no-proxy-check", action="store_true", help="启用代理池时跳过启动预检（默认会先剔除 403/不可用节点）")
+    ap.add_argument("--no-proxy-scan", action="store_true", help="filelist 直连，仅 Range 走代理（默认 filelist 也走代理）")
+    ap.add_argument("--proxy-scan", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--proxy-check-id", type=int, default=970903, help="代理预检使用的已知存在 versionId（默认 970903）")
     args = ap.parse_args()
 
-    global REQ_INTERVAL
+    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE
     REQ_INTERVAL = 1.0 / max(args.rate, 0.1)
+    STATS_MODE = args.stats
+    proxy_urls = list(args.proxy)
+    if args.proxy_file:
+        proxy_urls.extend(load_proxy_file(args.proxy_file))
+    PROXY_POOL = ProxyPool(proxy_urls) if proxy_urls else None
+    # 有了浏览器 UA，代理节点也能对不存在的 ID 返回真 404，默认 filelist 和 Range 都走代理。
+    PROXY_SCAN = PROXY_POOL is not None and not args.no_proxy_scan
+    if args.host:
+        HOST = args.host
+        CONTENT_HOST = args.host
+    elif PROXY_POOL is not None:
+        # 代理节点访问 update-mobile 会 502；filelist 仍直连 update-mobile，
+        # Range 内容改走 update.hihonorcdn.com。
+        CONTENT_HOST = "update.hihonorcdn.com"
+    if PROXY_POOL is not None and not args.no_proxy_check:
+        good = check_proxy_pool(PROXY_POOL, CONTENT_HOST, args.proxy_check_id)
+        if not good:
+            raise SystemExit("代理池预检后没有可用节点")
+        PROXY_POOL = ProxyPool(good)
 
     db = init_db(DB_PATH)
     if args.export_only:
@@ -235,7 +348,12 @@ def main():
     else:
         active = {"UP": False, "DOWN": True}
     mode = "UP" if args.up_only else ("BOTH" if args.both else "DOWN")
-    window = max(1, args.batch)
+    if args.batch > 0:
+        window = max(1, args.batch)
+    elif PROXY_POOL is not None:
+        window = max(50, len(PROXY_POOL) * 3)
+    else:
+        window = 50
     next_id = {"UP": up_cur, "DOWN": down_cur}
     step = {"UP": 1, "DOWN": -1}
     pending_ids = {"UP": deque(), "DOWN": deque()}
@@ -245,7 +363,16 @@ def main():
     last_dir = "DOWN"
     result_q = queue.Queue()
     uncommitted = 0
+    processed = 0
+    stats = {"404": 0, "200": 0, "full": 0, "full_skip": 0, "err": 0}
+    last_progress = time.time()
+    rate_lock = threading.Lock()
+    rates = {"total": 0, "full": 0, "404": 0, "403": 0}
+    rate_stop = threading.Event()
 
+    if PROXY_POOL is not None:
+        mode_text = "filelist+Range" if PROXY_SCAN else "仅 Range"
+        log.info(f"代理池已启用：{len(PROXY_POOL)} 个节点，{mode_text} 走代理，每节点 {args.rate}/s，窗口={window}")
     log.info(f"开始扫描：[{mode}] UP {up_cur} / DOWN {down_cur}，rate={args.rate}/s，窗口={window}")
 
     def worker(vid, direction):
@@ -263,10 +390,21 @@ def main():
         except Exception as e:
             log.warning(f"v{vid} 扫描异常: {e}")
             status = -1
-        result_q.put((vid, direction, status, pkg))
+        result_q.put((vid, direction, status, pkg, xml))
 
     def already_scanned(vid):
         return db.execute("SELECT 1 FROM scanned_ids WHERE version_id = ?", (vid,)).fetchone() is not None
+
+    def report_rates():
+        while not rate_stop.wait(1.0):
+            with rate_lock:
+                snap = dict(rates)
+                for key in rates:
+                    rates[key] = 0
+            log.info(f"[RATE] 包/s={snap['total']} full包/s={snap['full']} 404包/s={snap['404']} 403包/s={snap['403']} | UP游标={next_id['UP']} DOWN游标={next_id['DOWN']}")
+
+    if args.stats:
+        threading.Thread(target=report_rates, daemon=True).start()
 
     try:
         while pending or active["UP"] or active["DOWN"]:
@@ -295,17 +433,52 @@ def main():
                 continue
 
             try:
-                vid, direction, status, pkg = result_q.get(timeout=1.0)
+                vid, direction, status, pkg, xml = result_q.get(timeout=1.0)
             except queue.Empty:
+                if not STATS_MODE and time.time() - last_progress >= 30:
+                    log.info(f"进度：已处理 {processed} | 404 {stats['404']} | FULL {stats['full']} | 跳过full {stats['full_skip']} | 其他200 {stats['200']} | 失败 {stats['err']} | 游标 UP {next_id['UP']} / DOWN {next_id['DOWN']}")
+                    last_progress = time.time()
                 continue
             pending -= 1
+            processed += 1
+            with rate_lock:
+                rates["total"] += 1
+                if status == 404:
+                    rates["404"] += 1
+                elif status == 403:
+                    rates["403"] += 1
+                if pkg is not None:
+                    rates["full"] += 1
 
+            is_full = status == 200 and "<packageType>full</packageType>" in xml
             if status == 404:
+                stats["404"] += 1
                 log.debug(f"[404] v{vid}")
-            elif status == 200 and pkg is None:
-                log.debug(f"[200] v{vid} 非 full/base")
+            elif status == 200:
+                if pkg is None:
+                    if is_full:
+                        sol = xml_tag(xml, "packageSolution")
+                        size = int(xml_tag(xml, "size") or 0)
+                        spath = xml_tag(xml, "spath")
+                        if sol != "base":
+                            reason = f"solution={sol or '空'}，不是 base"
+                        elif size < 1_000_000_000:
+                            reason = f"size={size / 1e9:.2f}GB，小于 1GB"
+                        elif not spath:
+                            reason = "无 spath"
+                        else:
+                            reason = "未通过过滤"
+                        stats["full_skip"] += 1
+                        log.debug(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
+                    else:
+                        stats["200"] += 1
+                        log.debug(f"[200] v{vid} 非 full")
             else:
-                log.warning(f"[ERR] v{vid} status={status}")
+                stats["err"] += 1
+                if status == 403 and STATS_MODE:
+                    log.debug(f"[ERR] v{vid} status=403")
+                else:
+                    log.warning(f"[ERR] v{vid} status={status}")
 
             if status in (200, 404):
                 db.execute("INSERT OR IGNORE INTO scanned_ids (version_id, status) VALUES (?, ?)", (vid, status))
@@ -317,7 +490,8 @@ def main():
                         sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, pkg)
-                log.info(f"[FULL] v{pkg[0]} | {pkg[1]} {pkg[2]} | {pkg[9]/1e9:.2f}GB | patch={pkg[7]}")
+                if not STATS_MODE:
+                    log.info(f"[FULL] v{pkg[0]} | {pkg[1]} {pkg[2]} | base={pkg[3]} | {pkg[9]/1e9:.2f}GB | patch={pkg[7]}")
                 uncommitted += 1
             if uncommitted >= 50:
                 db.commit()
@@ -339,6 +513,7 @@ def main():
     except KeyboardInterrupt:
         log.info("收到中断信号，正在保存并导出当前成果...")
     finally:
+        rate_stop.set()
         db.commit()
         log.info(f"扫描结束：UP 游标 {next_id['UP']} / DOWN 游标 {next_id['DOWN']}")
         export_json(db, args.export)

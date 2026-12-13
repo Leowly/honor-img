@@ -2,3 +2,7 @@
 crawler.log
 backups/
 *.pyc
+.tmp-proxy/
+.tmp-honor-*/
+.clash-pool/
+proxies.txt
