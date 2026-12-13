@@ -107,8 +107,9 @@ def main():
         fp = os.path.join(WEB, extra)
         if os.path.exists(fp):
             shutil.copy(fp, os.path.join(SITE, extra))
-    if os.path.exists(KERNEL):
-        shutil.copy(KERNEL, os.path.join(SITE, "versionID-kernel.json"))
+    # 不再把 versionID-kernel.json 放进站点：内核信息已合入 packages.json 的
+    # kernel/kernel_built 字段，前端从不 fetch 这个文件。之前每次发布白占约 4.5MB，
+    # 让 Pages 构建从 20 秒涨到 7 分钟，这里去掉。
 
     print("site: %s 条 · %s 机型 · 内核 %s · head #%s"
           % (out["count"], out["models"], out["kernel_resolved"], out["head_id"]))
