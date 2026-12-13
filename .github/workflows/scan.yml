@@ -1,16 +1,40 @@
 name: scan
 
-# 每天增量：从库里最新的 versionId 往上追新；
-# 每周日全量重扫一遍 250,000 → 1,050,000 的区间，捡回之前漏掉的包。
-# 扫完补内核 → 生成 Web 页 → 发布 Pages。
+# 每天 00:00（北京时间）自动增量追新；手动运行时参数都是按钮/输入框，不用敲命令行。
 
 on:
   schedule:
     - cron: "0 16 * * *"   # 每天 00:00 北京时间
   workflow_dispatch:
     inputs:
-      full:
-        description: "全量重扫（忽略增量）"
+      mode:
+        description: "扫描方式"
+        type: choice
+        default: incremental
+        options:
+          - incremental
+          - up
+          - down
+          - both
+          - full
+      start:
+        description: "起始 versionId（留空自动）"
+        type: string
+        default: ""
+      rate:
+        description: "每秒请求数（越大越快，403 越多）"
+        type: number
+        default: 30
+      stop_404:
+        description: "连续多少个 404 停止"
+        type: number
+        default: 2000
+      kernel_rate:
+        description: "内核补全每秒请求数"
+        type: number
+        default: 8
+      skip_crawl:
+        description: "跳过扫描，只重建前端并发布"
         type: boolean
         default: false
 
@@ -29,12 +53,12 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Restore crawler db
+        if: ${{ !inputs.skip_crawl }}
         uses: actions/cache@v4
         with:
           path: honor_firmwares.db
@@ -42,36 +66,52 @@ jobs:
           restore-keys: db-
 
       - name: Prepare db
+        if: ${{ !inputs.skip_crawl }}
         run: |
           python3 -c "import sqlite3;sqlite3.connect('honor_firmwares.db').execute('select count(*) from sqlite_master')" 2>/dev/null || rm -f honor_firmwares.db
           python3 web/seed_db.py
 
       - name: Crawl
+        if: ${{ !inputs.skip_crawl }}
+        env:
+          MODE: ${{ inputs.mode || 'incremental' }}
+          START: ${{ inputs.start }}
+          RATE: ${{ inputs.rate || 30 }}
+          STOP404: ${{ inputs.stop_404 || 2000 }}
         run: |
           set -e
           TOP=$(python3 -c "import json;d=json.load(open('packages.json'));print(max(x['version_id'] for x in d))")
           echo "库里最高 versionId: $TOP"
-          if [ "${{ github.event.inputs.full }}" = "true" ] || [ "$(date -u +%u)" = "7" ]; then
-            echo "全量重扫 250000 → 1050000"
-            python3 src/honor_img/crawler.py --start 1050000 --stop-404 2000 --rate 40 --export packages.json
-          else
-            echo "增量追新 +$TOP 起"
-            python3 src/honor_img/crawler.py --start "$TOP" --up-only --stop-404 2000 --rate 30 --export packages.json
-          fi
+          case "$MODE" in
+            incremental) S=${START:-$TOP}; FLAGS="--up-only" ;;
+            up)          S=${START:-$TOP}; FLAGS="--up-only" ;;
+            down)        S=${START:-$TOP}; FLAGS="" ;;
+            both)        S=${START:-$TOP}; FLAGS="--both" ;;
+            full)        S=${START:-1050000}; FLAGS="" ;;
+          esac
+          echo "crawl --start $S $FLAGS --rate $RATE --stop-404 $STOP404"
+          python3 src/honor_img/crawler.py --start "$S" $FLAGS \
+            --rate "$RATE" --stop-404 "$STOP404" --export packages.json
           python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
 
       - name: Kernel index
-        run: python3 src/honor_img/kernel_index.py --packages packages.json --out versionID-kernel.json --rate 8
+        if: ${{ !inputs.skip_crawl }}
+        env:
+          KRATE: ${{ inputs.kernel_rate || 8 }}
+        run: python3 src/honor_img/kernel_index.py --packages packages.json --out versionID-kernel.json --rate "$KRATE"
 
       - name: Build site
         run: python3 web/build.py
 
       - name: Commit index
+        if: ${{ !inputs.skip_crawl }}
         run: |
           git config user.name "honor-img-bot"
           git config user.email "bot@users.noreply.github.com"
           git add packages.json versionID-kernel.json
-          git diff --cached --quiet || git commit -m "data: $(date -u +%FT%TZ) $(python3 -c "import json;print(json.load(open('packages.json')).__len__())") packages"
+          git diff --cached --quiet && exit 0
+          git commit -m "data: $(date -u +%FT%TZ) $(python3 -c "import json;print(len(json.load(open('packages.json'))))") packages"
+          git pull --rebase --autostash -q || true
           git push
 
       - uses: actions/upload-pages-artifact@v3
