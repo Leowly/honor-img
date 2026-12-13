@@ -12,40 +12,54 @@ import threading
 import time
 
 HOST = "update-mobile.hihonorcdn.com"
+HOST_ALT = "update.hihonorcdn.com"
 UA = "curl/8.0.0"
 FIELDS = ("versionID", "kernel", "model", "version")
 
 LOCK = threading.Lock()
-RATE_LOCK = threading.Lock()
-NEXT_REQ_TIME = 0.0
-REQ_INTERVAL = 0.25  # 默认每 0.25s 发一个请求
+TASK_INTERVAL = 1.0  # 默认每秒启动 1 个全量包解析任务
 
 
-def wait_rate_slot():
-    global NEXT_REQ_TIME
-    with RATE_LOCK:
-        now = time.monotonic()
-        slot = max(now, NEXT_REQ_TIME)
-        NEXT_REQ_TIME = slot + REQ_INTERVAL
-    delay = slot - now
-    if delay > 0:
-        time.sleep(delay)
+def _is_html_body(body):
+    head = body[:512].lstrip().lower()
+    return (
+        head.startswith(b"<html")
+        or head.startswith(b"<!doctype html")
+        or b"403 forbidden" in head
+        or b"<title>403" in head
+    )
+
+
+def _alternate_url(url):
+    for a, b in ((HOST, HOST_ALT), (HOST_ALT, HOST)):
+        if a in url:
+            return url.replace(a, b, 1)
+    return None
 
 
 def curl_get(url, byte_range=None):
     url = url.replace("http://", "https://", 1)
-    for i in range(3):
-        wait_rate_slot()
-        cmd = ["curl", "-sL", "--retry", "3", "--retry-all-errors", "--max-time", "120", "-A", UA]
+    candidates = [url]
+    alt = _alternate_url(url)
+    if alt:
+        candidates.append(alt)
+    # 这里不再做请求级限速；节流只由批量任务启动间隔控制。
+    # 前 3 次用原 host，后 3 次换备用 host；两者都遇到 CDN 的 HTML 错误页时才放弃。
+    for i in range(6):
+        target = candidates[0] if i < 3 or len(candidates) == 1 else candidates[1]
+        cmd = ["curl", "-sL", "--fail-with-body", "--retry", "3", "--retry-all-errors", "--max-time", "120", "-A", UA]
         if byte_range:
             cmd += ["-r", byte_range]
-        cmd.append(url)
+        cmd.append(target)
         try:
-            return subprocess.run(cmd, capture_output=True, check=True).stdout
-        except subprocess.CalledProcessError:
-            if i == 2:
+            body = subprocess.run(cmd, capture_output=True, check=True).stdout
+            if _is_html_body(body):
+                raise RuntimeError("CDN 返回 HTML 错误页")
+            return body
+        except (subprocess.CalledProcessError, RuntimeError):
+            if i == 5:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep(2 * ((i % 3) + 1))
 
 
 def read_varint(buf, pos):
@@ -165,7 +179,7 @@ def batch_from_packages(pkg_path, out_path):
         if any(k not in cur for k in FIELDS):
             tasks.append((p, cur))
 
-    print(f"共 {len(pkgs)} 条，跳过已完整 {len(pkgs) - len(tasks)} 条，待处理 {len(tasks)} 条（每 {REQ_INTERVAL:.2f}s 发射一个动态线程）", flush=True)
+    print(f"共 {len(pkgs)} 条，跳过已完整 {len(pkgs) - len(tasks)} 条，待处理 {len(tasks)} 条（每 {TASK_INTERVAL:.2f}s 启动一个包解析任务）", flush=True)
     if not tasks:
         return
 
@@ -211,7 +225,7 @@ def batch_from_packages(pkg_path, out_path):
             t = threading.Thread(target=worker, args=(p, cur), daemon=True)
             t.start()
             threads.append(t)
-            time.sleep(REQ_INTERVAL * 2)  # 每个任务含两次 HTTP 请求，主线程按 2 倍间隔发射，全局保持均匀频率
+            time.sleep(TASK_INTERVAL)  # 只控制任务启动间隔；任务内部的 HTTP 请求不再额外限速
     except KeyboardInterrupt:
         print("\n停止发射新任务，等待已在运行的线程收尾保存...", flush=True)
     finally:
@@ -221,15 +235,15 @@ def batch_from_packages(pkg_path, out_path):
 
 
 def main():
-    global REQ_INTERVAL
-    ap = argparse.ArgumentParser(description="动态线程 + 均匀限速提取荣耀内核版本")
+    global TASK_INTERVAL
+    ap = argparse.ArgumentParser(description="动态线程 + 按包限速提取荣耀内核版本")
     ap.add_argument("--id", type=int, help="单查指定 versionID，不写任何文件")
     ap.add_argument("--packages", default="packages.json", help="输入的 packages.json 路径")
     ap.add_argument("--out", default="versionID-kernel.json", help="输出 JSON 路径")
-    ap.add_argument("--rate", type=float, default=4.0, help="每秒最多发起几次 HTTP 请求（默认 4.0 即 0.25s 间隔）")
+    ap.add_argument("--rate", type=float, default=1.0, help="每秒启动多少个全量包解析任务（默认 1.0，即每秒 1 个包；任务内部 HTTP 请求不再额外限速）")
     args = ap.parse_args()
 
-    REQ_INTERVAL = 1.0 / max(args.rate, 0.1)
+    TASK_INTERVAL = 1.0 / max(args.rate, 0.1)
     if args.id:
         query_single(args.id)
     else:

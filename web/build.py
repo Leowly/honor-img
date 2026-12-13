@@ -57,6 +57,8 @@ def main():
     for p in raw:
         vid = int(p.get("version_id") or p.get("versionID") or 0)
         model = p.get("model") or ""
+        if not model.strip():
+            continue  # 机型解析失败的记录对前端无意义，等爬虫重扫补全
         dev, branch, region = parse_model(model)
         version = p.get("version") or ""
         if dev:

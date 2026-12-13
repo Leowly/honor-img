@@ -26,7 +26,10 @@ def main():
     conn = sqlite3.connect(DB)
     conn.execute("""CREATE TABLE IF NOT EXISTS scanned_ids (
         version_id INTEGER PRIMARY KEY, status INTEGER NOT NULL,
-        updated_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+        recheck_after TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(scanned_ids)")}
+    if "recheck_after" not in cols:
+        conn.execute("ALTER TABLE scanned_ids ADD COLUMN recheck_after TEXT")
     conn.execute("""CREATE TABLE IF NOT EXISTS packages (
         version_id INTEGER PRIMARY KEY, model TEXT, version TEXT, base_version TEXT,
         package_type TEXT, solution TEXT, sdk TEXT, patch TEXT, spath TEXT, size INTEGER,
