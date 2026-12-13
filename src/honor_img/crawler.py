@@ -2,6 +2,7 @@ import argparse
 import http.client
 import json
 import logging
+import queue
 import re
 import sqlite3
 import struct
@@ -9,6 +10,7 @@ import threading
 import time
 import urllib.request
 import zlib
+from collections import deque
 
 HOST = "update-mobile.hihonorcdn.com"
 UA = "curl/8.0.0"
@@ -192,74 +194,6 @@ def parse_full_base(vid, xml):
     )
 
 
-def process_batch(db, ids):
-    placeholders = ",".join("?" for _ in ids)
-    done = {r[0] for r in db.execute(f"SELECT version_id FROM scanned_ids WHERE version_id IN ({placeholders})", ids)}
-    todo = [i for i in ids if i not in done]
-    if not todo:
-        return 0, 0, 0, len(ids)
-
-    results = []
-    results_lock = threading.Lock()
-
-    def worker(vid):
-        status, xml = -1, ""
-        pkg = None
-        try:
-            _, status, xml = fetch_xml(vid)
-            if status == 200 and "<packageType>full</packageType>" in xml and "<packageSolution>base</packageSolution>" in xml:
-                try:
-                    pkg = parse_full_base(vid, xml)
-                except Exception as e:
-                    # 解析失败不记 scanned_ids，下次运行会自动重试
-                    log.warning(f"v{vid} 解析失败: {e}")
-                    status = -1
-        except Exception as e:
-            log.warning(f"v{vid} 扫描异常: {e}")
-            status = -1
-        with results_lock:
-            results.append((vid, status, pkg))
-
-    # 每个 version_id 一个独立线程；按 rate 逐个发射，不用固定线程池
-    threads = []
-    for vid in todo:
-        t = threading.Thread(target=worker, args=(vid,), daemon=True)
-        t.start()
-        threads.append(t)
-        time.sleep(REQ_INTERVAL)
-    for t in threads:
-        t.join()
-
-    scan_rows = []
-    pkg_rows = []
-    c200 = c404 = cerr = 0
-    for vid, status, pkg in results:
-        if status == 200:
-            c200 += 1
-            scan_rows.append((vid, 200))
-        elif status == 404:
-            c404 += 1
-            scan_rows.append((vid, 404))
-        else:
-            cerr += 1
-        if pkg is not None:
-            pkg_rows.append(pkg)
-
-    if scan_rows:
-        db.executemany("INSERT OR IGNORE INTO scanned_ids (version_id, status) VALUES (?, ?)", scan_rows)
-    if pkg_rows:
-        db.executemany("""
-            INSERT OR REPLACE INTO packages (
-                version_id, model, version, base_version, package_type, solution,
-                sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, pkg_rows)
-        for r in pkg_rows:
-            log.info(f"[FULL] v{r[0]} | {r[1]} {r[2]} | {r[9]/1e9:.2f}GB | patch={r[7]}")
-    db.commit()
-    return c200, c404, cerr, len(done)
-
-
 def export_json(db, out_path):
     cur = db.execute("""
         SELECT version_id, model, version, base_version, sdk, patch, size, sha256, payload_offset, metadata_size, url
@@ -278,7 +212,7 @@ def main():
     grp = ap.add_mutually_exclusive_group()
     grp.add_argument("--up-only", action="store_true", help="仅向上(+1)扫描")
     grp.add_argument("--both", action="store_true", help="双向扫描（默认仅向下）")
-    ap.add_argument("--batch", type=int, default=50, help="每批扫描数量")
+    ap.add_argument("--batch", type=int, default=50, help="最大同时在飞的 versionId 数（连续窗口）")
     ap.add_argument("--rate", type=float, default=10.0, help="每秒最多发起多少次 HTTP 请求，所有 XML/Range 请求共用（默认 10.0，即每 0.1s 一个）")
     ap.add_argument("--stop-404", type=int, default=2000, help="连续多少个404停止该方向")
     ap.add_argument("--export", default="packages.json", help="导出JSON路径")
@@ -294,61 +228,119 @@ def main():
         return
 
     up_cur, down_cur = args.start, args.start - 1
-    up_404 = down_404 = 0
     if args.up_only:
-        up_active, down_active = True, False
+        active = {"UP": True, "DOWN": False}
     elif args.both:
-        up_active, down_active = True, True
+        active = {"UP": True, "DOWN": True}
     else:
-        up_active, down_active = False, True
+        active = {"UP": False, "DOWN": True}
     mode = "UP" if args.up_only else ("BOTH" if args.both else "DOWN")
-    last_report = time.monotonic()
-    log.info(f"开始扫描：[{mode}] UP {up_cur} / DOWN {down_cur}，rate={args.rate}/s，batch={args.batch}")
+    window = max(1, args.batch)
+    next_id = {"UP": up_cur, "DOWN": down_cur}
+    step = {"UP": 1, "DOWN": -1}
+    pending_ids = {"UP": deque(), "DOWN": deque()}
+    results_map = {}
+    streak = {"UP": 0, "DOWN": 0}
+    pending = 0
+    last_dir = "DOWN"
+    result_q = queue.Queue()
+    uncommitted = 0
+
+    log.info(f"开始扫描：[{mode}] UP {up_cur} / DOWN {down_cur}，rate={args.rate}/s，窗口={window}")
+
+    def worker(vid, direction):
+        status, xml = -1, ""
+        pkg = None
+        try:
+            _, status, xml = fetch_xml(vid)
+            if status == 200 and "<packageType>full</packageType>" in xml and "<packageSolution>base</packageSolution>" in xml:
+                try:
+                    pkg = parse_full_base(vid, xml)
+                except Exception as e:
+                    # 解析失败不记 scanned_ids，下次运行会自动重试
+                    log.warning(f"v{vid} 解析失败: {e}")
+                    status = -1
+        except Exception as e:
+            log.warning(f"v{vid} 扫描异常: {e}")
+            status = -1
+        result_q.put((vid, direction, status, pkg))
+
+    def already_scanned(vid):
+        return db.execute("SELECT 1 FROM scanned_ids WHERE version_id = ?", (vid,)).fetchone() is not None
 
     try:
-        while up_active or down_active:
-            for direction in ("UP", "DOWN"):
-                if (direction == "UP" and not up_active) or (direction == "DOWN" and not down_active):
+        while pending or active["UP"] or active["DOWN"]:
+            # 连续窗口：保持最多 window 个 ID 在飞，完成一个补一个，不再整批等待
+            while pending < window:
+                order = ("DOWN", "UP") if last_dir == "UP" else ("UP", "DOWN")
+                direction = next((d for d in order if active[d]), None)
+                if direction is None:
+                    break
+                vid = next_id[direction]
+                if direction == "DOWN" and vid <= 0:
+                    active[direction] = False
                     continue
-                if direction == "UP":
-                    ids = list(range(up_cur, up_cur + args.batch))
-                    up_cur += args.batch
-                else:
-                    ids = list(range(down_cur, max(0, down_cur - args.batch), -1))
-                    down_cur -= args.batch
-                    if not ids:
-                        down_active = False
-                        continue
+                next_id[direction] += step[direction]
+                if already_scanned(vid):
+                    log.debug(f"[SKIP] v{vid}")
+                    continue
+                pending_ids[direction].append(vid)
+                threading.Thread(target=worker, args=(vid, direction), daemon=True).start()
+                pending += 1
+                last_dir = direction
 
-                c200, c404, cerr, skipped = process_batch(db, ids)
-                consec = (up_404 if direction == "UP" else down_404)
-                if c200 > 0:
-                    consec = c404
-                elif cerr == 0 and skipped < len(ids):
-                    consec += c404
+            if pending == 0:
+                if not (active["UP"] or active["DOWN"]):
+                    break
+                continue
 
-                if direction == "UP":
-                    up_404 = consec
-                else:
-                    down_404 = consec
+            try:
+                vid, direction, status, pkg = result_q.get(timeout=1.0)
+            except queue.Empty:
+                continue
+            pending -= 1
 
-                if c200 or c404 or cerr:
-                    log.info(f"[{direction} {ids[0]}..{ids[-1]}] 200={c200} 404={c404} 跳过={skipped} err={cerr} 连续404={consec}")
-                    last_report = time.monotonic()
-                else:
-                    log.debug(f"[{direction} {ids[0]}..{ids[-1]}] 全部已扫过，跳过 {skipped} 条")
-                    if time.monotonic() - last_report >= 30:
-                        log.info(f"[进度] UP 游标 {up_cur} / DOWN 游标 {down_cur}，最近 30s 均为已扫过记录")
-                        last_report = time.monotonic()
+            if status == 404:
+                log.debug(f"[404] v{vid}")
+            elif status == 200:
+                log.info(f"[200] v{vid}")
+            else:
+                log.warning(f"[ERR] v{vid} status={status}")
 
-                if consec >= args.stop_404:
-                    log.info(f"[{direction}] 连续 404 达到 {args.stop_404}，停止该方向。")
-                    if direction == "UP": up_active = False
-                    else: down_active = False
+            if status in (200, 404):
+                db.execute("INSERT OR IGNORE INTO scanned_ids (version_id, status) VALUES (?, ?)", (vid, status))
+                uncommitted += 1
+            if pkg is not None:
+                db.execute("""
+                    INSERT OR REPLACE INTO packages (
+                        version_id, model, version, base_version, package_type, solution,
+                        sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, pkg)
+                log.info(f"[FULL] v{pkg[0]} | {pkg[1]} {pkg[2]} | {pkg[9]/1e9:.2f}GB | patch={pkg[7]}")
+                uncommitted += 1
+            if uncommitted >= 50:
+                db.commit()
+                uncommitted = 0
+
+            # 按 ID 顺序推进连续 404 计数，避免乱序结果误判
+            results_map[vid] = status
+            pending_q = pending_ids[direction]
+            while pending_q and pending_q[0] in results_map:
+                old_vid = pending_q.popleft()
+                old_status = results_map.pop(old_vid)
+                if old_status == 404:
+                    streak[direction] += 1
+                    if streak[direction] >= args.stop_404 and active[direction]:
+                        active[direction] = False
+                        log.debug(f"[{direction}] 连续 404 达到 {args.stop_404}，停止该方向。")
+                elif old_status == 200:
+                    streak[direction] = 0
     except KeyboardInterrupt:
         log.info("收到中断信号，正在保存并导出当前成果...")
     finally:
-        log.info(f"扫描结束：UP 游标 {up_cur} / DOWN 游标 {down_cur}")
+        db.commit()
+        log.info(f"扫描结束：UP 游标 {next_id['UP']} / DOWN 游标 {next_id['DOWN']}")
         export_json(db, args.export)
         db.close()
 

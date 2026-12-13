@@ -23,7 +23,7 @@ honor-img/
 
 ## 1. `crawler.py` —— 全量包扫描与建库
 
-以指定 `versionId` 为起点默认向下（`-1` 方向）扫描 `filelist.xml`，自动过滤增量包与杂项小文件，仅保留全量系统主包（`packageType == full` 且 `packageSolution == base`），通过 HTTP `Range` 读取 ZIP 尾部的 `VERSION.mbn` 与 `SOFTWARE_VER.mbn` 识别机型，支持 SQLite 断点续传与自动去重。扫描时每个 `versionId` 独立起线程，所有请求由一个全局限速器按 `--rate` 均匀发射，不瞬间并发。
+以指定 `versionId` 为起点默认向下（`-1` 方向）扫描 `filelist.xml`，自动过滤增量包与杂项小文件，仅保留全量系统主包（`packageType == full` 且 `packageSolution == base`），通过 HTTP `Range` 读取 ZIP 尾部的 `VERSION.mbn` 与 `SOFTWARE_VER.mbn` 识别机型，支持 SQLite 断点续传与自动去重。扫描时每个 `versionId` 独立起线程，所有请求由一个全局限速器按 `--rate` 均匀发射，不瞬间并发；任务按连续在飞窗口运行（最多 `--batch` 个 ID 同时进行），完成一个立即补一个，不再整批等待。日志默认只打印 `200`，`404` 仅在 `DEBUG` 级别显示，其他状态码、重试与异常用 `WARNING`。
 
 ### 支持参数
 
@@ -32,7 +32,7 @@ honor-img/
 | `--start` | `int`，默认 `960000` | 扫描起始 `versionId` |
 | `--up-only` | 开关，默认关闭 | 仅向上（`+1` 方向）扫描 |
 | `--both` | 开关，默认关闭 | 双向扫描（默认仅向下） |
-| `--batch` | `int`，默认 `50` | 每批扫描的 ID 数量（批次内每个 ID 动态起一个线程） |
+| `--batch` | `int`，默认 `50` | 最大同时在飞的 `versionId` 数（连续窗口，不再整批等待） |
 | `--rate` | `float`，默认 `10.0` | 每秒最多发起的 HTTP 请求数，所有 XML/Range 请求共用同一节奏（默认每 0.1s 一个） |
 | `--stop-404` | `int`，默认 `2000` | 单方向连续出现多少个 `404` 后停止该方向扫描 |
 | `--export` | `str`，默认 `packages.json` | 导出 JSON 文件路径 |
