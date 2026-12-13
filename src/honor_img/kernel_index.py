@@ -220,9 +220,16 @@ def batch_from_packages(pkg_path, out_path):
                 print(f"[{done_cnt}/{len(tasks)}] v{vid} 失败: {e}", flush=True)
 
     threads = []
+    sem = threading.BoundedSemaphore(max(1, WORKERS))
+    def guarded(p, cur):
+        try:
+            worker(p, cur)
+        finally:
+            sem.release()
     try:
         for p, cur in tasks:
-            t = threading.Thread(target=worker, args=(p, cur), daemon=True)
+            sem.acquire()
+            t = threading.Thread(target=guarded, args=(p, cur), daemon=True)
             t.start()
             threads.append(t)
             time.sleep(TASK_INTERVAL)  # 只控制任务启动间隔；任务内部的 HTTP 请求不再额外限速
@@ -234,16 +241,21 @@ def batch_from_packages(pkg_path, out_path):
         print("全部线程已收尾退出。", flush=True)
 
 
+WORKERS = 16  # 同时在跑的内核解析任务上限，避免线程无限膨胀把 CPU/内存吃满
+
+
 def main():
-    global TASK_INTERVAL
+    global TASK_INTERVAL, WORKERS
     ap = argparse.ArgumentParser(description="动态线程 + 按包限速提取荣耀内核版本")
     ap.add_argument("--id", type=int, help="单查指定 versionID，不写任何文件")
     ap.add_argument("--packages", default="packages.json", help="输入的 packages.json 路径")
     ap.add_argument("--out", default="versionID-kernel.json", help="输出 JSON 路径")
+    ap.add_argument("--workers", type=int, default=16, help="同时在跑的内核解析任务上限（默认 16，防止线程无限膨胀）")
     ap.add_argument("--rate", type=float, default=1.0, help="每秒启动多少个全量包解析任务（默认 1.0，即每秒 1 个包；任务内部 HTTP 请求不再额外限速）")
     args = ap.parse_args()
 
     TASK_INTERVAL = 1.0 / max(args.rate, 0.1)
+    WORKERS = max(1, args.workers)
     if args.id:
         query_single(args.id)
     else:

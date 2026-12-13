@@ -1,0 +1,103 @@
+name: kernel
+
+# 扫描（scan）跑完并提交 packages.json 之后，自动接着补全内核信息并重建站点。
+# 也可以手动触发，只跑内核这一步。
+
+on:
+  workflow_run:
+    workflows: ["scan"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      rate:
+        description: "内核补全每秒请求数"
+        type: number
+        default: 8
+      workers:
+        description: "同时解析的包数上限（防 CPU/内存打满）"
+        type: number
+        default: 16
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  kernel:
+    # scan 成功才自动跑；手动触发不受此限制
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kernel index
+        env:
+          KRATE: ${{ inputs.rate || 8 }}
+          WORKERS: ${{ inputs.workers || 16 }}
+        run: |
+          set -e
+          python3 -c "import json;print('待解析包数', len(json.load(open('packages.json'))))"
+          python3 src/honor_img/kernel_index.py \
+            --packages packages.json --out versionID-kernel.json \
+            --rate "$KRATE" --workers "$WORKERS"
+          python3 -c "import json;d=json.load(open('versionID-kernel.json'));print('内核条目',len(d),'| 已解析',sum(1 for x in d if x.get('kernel')))"
+
+      - name: Build site
+        run: |
+          python3 web/build.py
+          touch site/.nojekyll
+
+      - name: Commit kernel index
+        run: |
+          set -e
+          git config user.name "honor-img-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A versionID-kernel.json
+          git diff --cached --quiet && { echo "内核无变化，跳过提交"; exit 0; }
+          git commit -m "kernel: $(date -u +%FT%TZ)"
+          for i in 1 2 3 4; do
+            git fetch -q origin master
+            if ! git rebase --autostash origin/master; then
+              git rebase --abort || true
+              git merge -X ours -m "merge: 保留本次内核结果" origin/master || true
+            fi
+            if git push -q; then echo "pushed"; break; fi
+            sleep 5
+          done
+
+      - name: Publish gh-pages
+        run: |
+          set -e
+          cd site
+          git init -q -b gh-pages
+          git config user.name "honor-img-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "site: $(date -u +%FT%TZ)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+      - name: Summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json, os
+          if os.path.exists("site/packages.json"):
+              d = json.load(open("site/packages.json"))
+              print("| 项 | 值 |\n|---|---|")
+              print("| 全量包 | %s |" % d["count"])
+              print("| 机型 | %s |" % d["models"])
+              print("| 内核已解析 | %s |" % d["kernel_resolved"])
+          else:
+              print("no site/packages.json")
+          PY

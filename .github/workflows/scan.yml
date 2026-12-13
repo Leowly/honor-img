@@ -99,12 +99,6 @@ jobs:
           retention-days: 5
           if-no-files-found: warn
 
-      - name: Kernel index
-        if: ${{ !inputs.skip_crawl }}
-        env:
-          KRATE: ${{ inputs.kernel_rate || 8 }}
-        run: python3 src/honor_img/kernel_index.py --packages packages.json --out versionID-kernel.json --rate "$KRATE"
-
       - name: Build site
         run: |
           python3 web/build.py
