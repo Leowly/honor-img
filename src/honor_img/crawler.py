@@ -219,7 +219,7 @@ def fetch_xml(vid):
                     log.warning(f"v{vid} 404 响应不可信（代理），换节点重试 ({attempt + 1}/{attempts})")
                 else:
                     last_status = status
-                    if status == 403:
+                    if status == 403 and STATS_MODE:
                         log.debug(f"v{vid} HTTP 403（代理），换节点重试 ({attempt + 1}/{attempts})")
                     elif attempt + 1 < 3:
                         log.debug(f"v{vid} HTTP {status}（代理），换节点重试 ({attempt + 1}/{attempts})")
@@ -237,10 +237,10 @@ def fetch_xml(vid):
                     return vid, 404, text
                 if resp.status in (200, 404):
                     last_status = -1
-                    log.debug(f"v{vid} HTTP {resp.status} 响应内容异常，退避重试 ({attempt + 1}/{attempts})")
+                    log.warning(f"v{vid} HTTP {resp.status} 响应内容异常，退避重试 ({attempt + 1}/{attempts})")
                 else:
                     last_status = resp.status
-                    if resp.status == 403:
+                    if resp.status == 403 and STATS_MODE:
                         log.debug(f"v{vid} HTTP 403，退避重试 ({attempt + 1}/{attempts})")
                     elif attempt + 1 < 3:
                         log.debug(f"v{vid} HTTP {resp.status}，退避重试 ({attempt + 1}/{attempts})")
@@ -650,7 +650,7 @@ def main():
                         log.debug(f"[200] v{vid} 非 full")
             else:
                 stats["err"] += 1
-                if status == 403:
+                if status == 403 and STATS_MODE:
                     log.debug(f"[ERR] v{vid} status=403")
                 else:
                     log.warning(f"[ERR] v{vid} status={status}")
@@ -687,11 +687,10 @@ def main():
                 db.commit()
                 uncommitted = 0
 
-            # 按 ID 顺序推进连续 404 计数，避免乱序结果误判
-            # 唯一的本地改动（其余与上游一致）：判定「有包」要求真的拿到 full 包。
-            # 上游只在 404 时计数、200 时清零，但高位区间 CDN 会对大量不存在的 ID
-            # 回 200（残缺 filelist 或别处的增量包），streak 被反复清零，
-            # 于是每天自动扫描会从最高版本一路空扫到 100 万才停（实测 4 分 40 秒）。
+            # 按 ID 顺序推进连续「无新包」计数，避免乱序结果误判
+            # 相对上游唯一改动：只有真的解析出 full 包才清零。
+            # 上游是「404 计数、200 清零」，但高位区间 CDN 会对大量不存在的 ID
+            # 回 200（残缺 filelist 或别处的增量包），streak 被反复清零，会一路空扫。
             results_map[vid] = (status, pkg is not None)
             pending_q = pending_ids[direction]
             while pending_q and pending_q[0] in results_map:
@@ -703,7 +702,7 @@ def main():
                     streak[direction] += 1
                     if streak[direction] >= args.stop_404 and active[direction]:
                         active[direction] = False
-                        log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有新的 full 包，停止该方向。")
+                        log.debug(f"[{direction}] 连续 {streak[direction]} 个 ID 没有新包，停止该方向。")
     except KeyboardInterrupt:
         log.info("收到中断信号，正在保存并导出当前成果...")
     finally:

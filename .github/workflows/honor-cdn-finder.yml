@@ -121,10 +121,12 @@ jobs:
             both)        S=${START:-$TOP}; FLAGS="--both" ;;
             full)        S=${START:-1050000}; FLAGS="" ;;
           esac
-          echo "crawl --start $S $FLAGS --rate $RATE --stop-404 $STOP404"
+          echo "crawl --start $S $FLAGS --rate $RATE --stop-404 $STOP404 --stats"
+          # --stats 是上游自带的降噪开关：每秒一行 [RATE] 汇总，不逐条打印 [FULL]
+          # 和 403 重试日志。高位区间 CDN 对无效 ID 会回 403/残缺 200，属于常态。
           python3 src/honor_img/crawler.py --start "$S" $FLAGS \
             --rate "$RATE" --batch 200 --stop-404 "$STOP404" \
-            --recheck-404-days "$RECHECK" --export packages.json
+            --recheck-404-days "$RECHECK" --stats --export packages.json
           python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
 
       - name: Build site
