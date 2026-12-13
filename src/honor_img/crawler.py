@@ -2,6 +2,7 @@ import argparse
 import concurrent.futures
 import http.client
 import json
+import os
 import logging
 import queue
 import re
@@ -365,6 +366,7 @@ def main():
     uncommitted = 0
     processed = 0
     stats = {"404": 0, "200": 0, "full": 0, "full_skip": 0, "err": 0}
+    FAILED = set()
     last_progress = time.time()
     rate_lock = threading.Lock()
     rates = {"total": 0, "full": 0, "404": 0, "403": 0}
@@ -475,6 +477,7 @@ def main():
                         log.debug(f"[200] v{vid} 非 full")
             else:
                 stats["err"] += 1
+                FAILED.add(vid)
                 if status == 403 and STATS_MODE:
                     log.debug(f"[ERR] v{vid} status=403")
                 else:
@@ -503,13 +506,59 @@ def main():
             while pending_q and pending_q[0] in results_map:
                 old_vid = pending_q.popleft()
                 old_status = results_map.pop(old_vid)
-                if old_status == 404:
+                if old_status == 200:
+                    streak[direction] = 0
+                else:
+                    # 404 和 403 都算「这个 ID 没有包」：顶部区间大量不存在，
+                    # CDN 对不存在的 ID 有时回 404、有时回 403，只数 404 会一路探到天上。
                     streak[direction] += 1
                     if streak[direction] >= args.stop_404 and active[direction]:
                         active[direction] = False
-                        log.debug(f"[{direction}] 连续 404 达到 {args.stop_404}，停止该方向。")
-                elif old_status == 200:
-                    streak[direction] = 0
+                        log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有包（404/403），停止该方向。")
+        if FAILED:
+            log.info(f"收尾补扫 {len(FAILED)} 个失败 ID（403/5xx/超时）")
+            still = sorted(FAILED)[:2000]
+            for rnd in (1, 2, 3):
+                nxt = []
+                for vid in still:
+                    try:
+                        _, status, xml = fetch_xml(vid)
+                    except Exception:
+                        nxt.append(vid)
+                        continue
+                    if status in (200, 404):
+                        db.execute("INSERT OR IGNORE INTO scanned_ids (version_id, status) VALUES (?, ?)", (vid, status))
+                        if status == 200 and "<packageType>full</packageType>" in xml and "<packageSolution>base</packageSolution>" in xml:
+                            try:
+                                pkg = parse_full_base(vid, xml)
+                                db.execute("""
+                                    INSERT OR REPLACE INTO packages (
+                                        version_id, model, version, base_version, package_type, solution,
+                                        sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
+                                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                """, pkg)
+                                log.info(f"[FULL-RETRY] v{pkg[0]} | {pkg[1]} {pkg[2]}")
+                            except Exception as e:
+                                nxt.append(vid)
+                                log.warning(f"v{vid} 补扫解析失败: {e}")
+                    else:
+                        nxt.append(vid)
+                db.commit()
+                still = nxt
+                log.info(f"补扫第 {rnd} 轮完成，仍未成功 {len(still)} 个")
+                if not still:
+                    break
+                time.sleep(1.5 * rnd)
+            try:
+                if still:
+                    with open("blocked.json", "w", encoding="utf-8") as f:
+                        json.dump(sorted(still), f)
+                    log.info(f"未解决的 {len(still)} 个 ID 写入 blocked.json（下轮自动重试）")
+                elif os.path.exists("blocked.json"):
+                    os.remove("blocked.json")
+                    log.info("本轮没有遗留失败 ID，已清掉 blocked.json")
+            except Exception as e:
+                log.warning(f"blocked.json 写入失败: {e}")
     except KeyboardInterrupt:
         log.info("收到中断信号，正在保存并导出当前成果...")
     finally:
