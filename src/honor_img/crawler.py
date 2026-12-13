@@ -397,6 +397,57 @@ def main():
     def already_scanned(vid):
         return db.execute("SELECT 1 FROM scanned_ids WHERE version_id = ?", (vid,)).fetchone() is not None
 
+    def retry_ids(ids, rounds=3):
+        """把一批失败 ID 重新探一遍，成功的照常入库，返回仍失败的。"""
+        still = list(ids)
+        for rnd in range(1, rounds + 1):
+            nxt = []
+            for vid in still:
+                try:
+                    _, status, xml = fetch_xml(vid)
+                except Exception:
+                    nxt.append(vid)
+                    continue
+                if status in (200, 404):
+                    db.execute("INSERT OR IGNORE INTO scanned_ids (version_id, status) VALUES (?, ?)", (vid, status))
+                    if status == 200 and "<packageType>full</packageType>" in xml and "<packageSolution>base</packageSolution>" in xml:
+                        try:
+                            pkg = parse_full_base(vid, xml)
+                            db.execute("""
+                                INSERT OR REPLACE INTO packages (
+                                    version_id, model, version, base_version, package_type, solution,
+                                    sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
+                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """, pkg)
+                            log.info(f"[FULL-RETRY] v{pkg[0]} | {pkg[1]} {pkg[2]}")
+                        except Exception as e:
+                            nxt.append(vid)
+                            log.warning(f"v{vid} 补扫解析失败: {e}")
+                else:
+                    nxt.append(vid)
+            db.commit()
+            still = nxt
+            log.info(f"补扫第 {rnd} 轮：仍未成功 {len(still)} 个")
+            if not still:
+                break
+            time.sleep(1.5 * rnd)
+        return still
+
+    # 上一轮遗留的失败 ID 先补一遍
+    if os.path.exists("blocked.json"):
+        try:
+            prev = [int(x) for x in json.load(open("blocked.json", encoding="utf-8"))]
+        except Exception:
+            prev = []
+        if prev:
+            log.info(f"上轮遗留 {len(prev)} 个失败 ID，先补扫")
+            left = retry_ids(prev[:2000], 2)
+            if left:
+                with open("blocked.json", "w", encoding="utf-8") as f:
+                    json.dump(sorted(left), f)
+            else:
+                os.remove("blocked.json")
+
     def report_rates():
         while not rate_stop.wait(1.0):
             with rate_lock:
@@ -517,43 +568,12 @@ def main():
                         log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有包（404/403），停止该方向。")
         if FAILED:
             log.info(f"收尾补扫 {len(FAILED)} 个失败 ID（403/5xx/超时）")
-            still = sorted(FAILED)[:2000]
-            for rnd in (1, 2, 3):
-                nxt = []
-                for vid in still:
-                    try:
-                        _, status, xml = fetch_xml(vid)
-                    except Exception:
-                        nxt.append(vid)
-                        continue
-                    if status in (200, 404):
-                        db.execute("INSERT OR IGNORE INTO scanned_ids (version_id, status) VALUES (?, ?)", (vid, status))
-                        if status == 200 and "<packageType>full</packageType>" in xml and "<packageSolution>base</packageSolution>" in xml:
-                            try:
-                                pkg = parse_full_base(vid, xml)
-                                db.execute("""
-                                    INSERT OR REPLACE INTO packages (
-                                        version_id, model, version, base_version, package_type, solution,
-                                        sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
-                                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                                """, pkg)
-                                log.info(f"[FULL-RETRY] v{pkg[0]} | {pkg[1]} {pkg[2]}")
-                            except Exception as e:
-                                nxt.append(vid)
-                                log.warning(f"v{vid} 补扫解析失败: {e}")
-                    else:
-                        nxt.append(vid)
-                db.commit()
-                still = nxt
-                log.info(f"补扫第 {rnd} 轮完成，仍未成功 {len(still)} 个")
-                if not still:
-                    break
-                time.sleep(1.5 * rnd)
+            left = retry_ids(sorted(FAILED)[:2000], 3)
             try:
-                if still:
+                if left:
                     with open("blocked.json", "w", encoding="utf-8") as f:
-                        json.dump(sorted(still), f)
-                    log.info(f"未解决的 {len(still)} 个 ID 写入 blocked.json（下轮自动重试）")
+                        json.dump(sorted(left), f)
+                    log.info(f"未解决的 {len(left)} 个 ID 写入 blocked.json（下轮开跑先补它们）")
                 elif os.path.exists("blocked.json"):
                     os.remove("blocked.json")
                     log.info("本轮没有遗留失败 ID，已清掉 blocked.json")
