@@ -58,9 +58,13 @@ jobs:
 
       - name: Prepare db
         if: ${{ !inputs.skip_crawl }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
+          set -e
           python3 -c "import sqlite3;sqlite3.connect('honor_firmwares.db').execute('select count(*) from sqlite_master')" 2>/dev/null || rm -f honor_firmwares.db
-          python3 web/seed_db.py
+          # 优先拉上一轮扫描产出的 db artifact，把 scanned_ids 接续下来，避免重复扫描
+          python3 web/prepare_db.py
 
       - name: Crawl
         if: ${{ !inputs.skip_crawl }}
@@ -131,9 +135,18 @@ jobs:
           git init -q -b gh-pages
           git config user.name "honor-img-bot"
           git config user.email "bot@users.noreply.github.com"
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git remote add origin "$REMOTE"
+          git fetch -q --depth=1 origin gh-pages || true
+          OLD=$(git rev-parse FETCH_HEAD^{tree} 2>/dev/null || echo none)
           git add -A
+          NEW=$(git write-tree)
+          if [ "$NEW" = "$OLD" ]; then
+            echo "站点内容无变化，跳过 gh-pages 推送（省一次 Pages 构建）"
+            exit 0
+          fi
           git commit -q -m "site: $(date -u +%FT%TZ)"
-          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+          git push -f -q origin gh-pages
 
       - name: Summary
         if: always()
