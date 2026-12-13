@@ -10,11 +10,12 @@ name: Nightly
 # 手动触发：下面所有参数都补全并可透传，等同于完整控制一次扫描。
 
 on:
+  # 注意：本仓库是 fork，GitHub 对 fork 仓库的 schedule 事件在调度层不派发
+  # （实测：极简探针跨多个 5 分钟边界 0 次触发）。所以定时触发改由外部cron
+  # 调用 workflow_dispatch 实现，见 README「自动定时」一节。此处的 schedule
+  # 保留作为「仓库转为非 fork / GitHub 策略变化」时的即插即用备份。
   schedule:
-    # 【临时实测档】每 5 分钟（GitHub 最小粒度），验证 schedule→dispatch 链路。
-    # 高频敲门，由 HonorCdnFinder 的 20h gate 保证一天只真扫一次，其余都是秒级跳过。
-    # 实测看到自动 run 后会改回最终配置。
-    - cron: "*/5 * * * *"
+    - cron: "0 16 * * *"   # 北京 00:00（单一时段；fork 下不生效，靠外部 cron）
   workflow_dispatch:
     inputs:
       force:
