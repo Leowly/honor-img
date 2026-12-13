@@ -6,3 +6,5 @@ backups/
 .tmp-honor-*/
 .clash-pool/
 proxies.txt
+
+honor_firmwares.db-journal
