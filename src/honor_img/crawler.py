@@ -22,7 +22,6 @@ except ImportError:  # 直接运行 src/honor_img/crawler.py 时
 
 HOST = "update-mobile.hihonorcdn.com"
 CONTENT_HOST = HOST  # 代理/Range 使用的域名；启用代理池时会换成 update.hihonorcdn.com
-SCHEME = "https"     # 请求协议；部分 HTTP 代理不支持 CONNECT 隧道，可用 --scheme http
 UA = "curl/8.0.0"
 # 代理 filelist 和 Range 都必须用浏览器 UA：海外节点对不存在的 ID/内容用 curl UA 会 403，
 # 浏览器 UA 才会返回真正的 404/206。直连 update-mobile 的 filelist 则必须用 curl UA。
@@ -106,7 +105,7 @@ def get_http():
 
 
 def fetch_xml_via_proxy(proxy, path, host=None):
-    url = f"{SCHEME}://{host or CONTENT_HOST}{path}"
+    url = f"https://{host or CONTENT_HOST}{path}"
     opener = urllib.request.build_opener(
         urllib.request.ProxyHandler({"http": proxy, "https": proxy})
     )
@@ -132,8 +131,7 @@ def fetch_xml(vid):
                 last_status = status
                 if status in (200, 404):
                     return vid, status, body.decode("utf-8", errors="ignore")
-                if status == 403:
-                    # 空号在代理节点上普遍返回 403，属正常结果，不逐条刷屏
+                if status == 403 and STATS_MODE:
                     log.debug(f"v{vid} HTTP 403（代理），换节点重试 ({attempt + 1}/{attempts})")
                 else:
                     log.warning(f"v{vid} HTTP {status}（代理），换节点重试 ({attempt + 1}/{attempts})")
@@ -167,18 +165,6 @@ def fetch_xml(vid):
             time.sleep(0.3)
         else:
             time.sleep(1.5 * (attempt + 1))
-    if use_proxy and last_status == 403:
-        # 代理节点对空号一律回 403，分不清"真没有"和"节点被限"，用直连复核一次定论
-        try:
-            conn = get_http()
-            conn.request("GET", path, headers={"User-Agent": UA, "Connection": "keep-alive"})
-            resp = conn.getresponse()
-            body = resp.read()
-            if resp.status in (200, 404):
-                log.debug(f"v{vid} 直连复核 status={resp.status}")
-                return vid, resp.status, body.decode("utf-8", errors="ignore")
-        except Exception:
-            tls.conn = None
     return vid, last_status, ""
 
 
@@ -279,7 +265,7 @@ def parse_full_base(vid, xml):
     if ptype != "full" or sol != "base" or size < 1_000_000_000 or not spath:
         return None
 
-    url = f"{SCHEME}://{CONTENT_HOST}/TDS/data/bl/files/v{vid}/f1/full/{spath}"
+    url = f"https://{CONTENT_HOST}/TDS/data/bl/files/v{vid}/f1/full/{spath}"
     vers = read_zip_versions(url, size)
     ver_str = vers.get("VERSION.mbn", "")
     soft_str = vers.get("SOFTWARE_VER.mbn", "").replace("base_version:", "").strip()
@@ -322,15 +308,13 @@ def main():
     ap.add_argument("--proxy", action="append", default=[], help="HTTP 代理地址，可重复，如 http://127.0.0.1:20100")
     ap.add_argument("--proxy-file", help="代理列表文件，每行一个地址（或 名称<TAB>地址）")
     ap.add_argument("--host", help="覆盖 CDN 域名；默认直连用 update-mobile，启用代理池时用 update.hihonorcdn.com")
-    ap.add_argument("--scheme", choices=["https", "http"], default="https", help="请求协议（默认 https）；若代理只转发明文 HTTP、不支持 CONNECT，选 http")
     ap.add_argument("--no-proxy-check", action="store_true", help="启用代理池时跳过启动预检（默认会先剔除 403/不可用节点）")
     ap.add_argument("--no-proxy-scan", action="store_true", help="filelist 直连，仅 Range 走代理（默认 filelist 也走代理）")
     ap.add_argument("--proxy-scan", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--proxy-check-id", type=int, default=970903, help="代理预检使用的已知存在 versionId（默认 970903）")
     args = ap.parse_args()
 
-    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE, SCHEME
-    SCHEME = args.scheme
+    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE
     REQ_INTERVAL = 1.0 / max(args.rate, 0.1)
     STATS_MODE = args.stats
     proxy_urls = list(args.proxy)
@@ -342,9 +326,9 @@ def main():
     if args.host:
         HOST = args.host
         CONTENT_HOST = args.host
-    elif PROXY_POOL is not None and SCHEME == "https":
-        # 代理节点走 CONNECT 时 update-mobile 不通，改走 update.hihonorcdn.com；
-        # 明文 HTTP 模式下 update-mobile 可直接用，无需切换。
+    elif PROXY_POOL is not None:
+        # 代理节点访问 update-mobile 会 502；filelist 仍直连 update-mobile，
+        # Range 内容改走 update.hihonorcdn.com。
         CONTENT_HOST = "update.hihonorcdn.com"
     if PROXY_POOL is not None and not args.no_proxy_check:
         good = check_proxy_pool(PROXY_POOL, CONTENT_HOST, args.proxy_check_id)
