@@ -35,9 +35,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REF: ${{ github.event.repository.default_branch }}
         run: |
+          set -e
           echo "向 $REF 的 honor-cdn-finder.yml 发起 dispatch（force=false，交给 20h gate 判断）"
-          gh workflow run honor-cdn-finder.yml --ref "$REF" -f force=false
-          sleep 3
-          gh run list --workflow=honor-cdn-finder.yml --limit 3 \
-            --json databaseId,status,event,createdAt \
-            --template '{{range .}}{{.databaseId}} {{.event}} {{.status}} {{.createdAt}}{{"\n"}}{{end}}'
+          # 不 checkout，所以用 gh api 而不是 gh workflow run：
+          # 后者会在当前目录探测 git 仓库，无 .git 时直接报 "not a git repository"
+          gh api -X POST \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/honor-cdn-finder.yml/dispatches" \
+            -f "ref=$REF" -f "inputs[force]=false" --silent
+          sleep 5
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/honor-cdn-finder.yml/runs?per_page=3" \
+            --jq '.workflow_runs[] | "\(.id) \(.event) \(.status) \(.conclusion // "-") \(.created_at)"'
