@@ -97,6 +97,9 @@ jobs:
         run: |
           git config user.name "honor-img-bot"
           git config user.email "bot@users.noreply.github.com"
+          # 与远端已提交的 packages.json 取并集：本轮没扫到的旧条目（含上游数据）不会被覆盖丢失
+          git show origin/master:packages.json > /tmp/base.json 2>/dev/null || echo '[]' > /tmp/base.json
+          python3 -c "import json;b=json.load(open('/tmp/base.json'));n=json.load(open('packages.json'));i={p['version_id'] for p in n};m=n+[p for p in b if p['version_id'] not in i];json.dump(sorted(m,key=lambda x:-int(x['version_id'])),open('packages.json','w'),ensure_ascii=False);print('packages.json 合并：本轮',len(n),'远端补',len(m)-len(n),'共',len(m))"
           git add -A packages.json versionID-kernel.json
           [ -f blocked.json ] && git add blocked.json || git rm -q --cached blocked.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
