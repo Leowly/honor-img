@@ -15,7 +15,8 @@ honor-img/
 │   ├── clash_pool.py     # 可选：把 Clash 订阅转成每节点一个本地端口的 mihomo 配置
 │   ├── proxy_pool.py     # 可选：代理轮询与代理列表读取
 │   ├── fetch_boot.py     # 通过 HTTP Range 远程单抽 boot.img / init_boot.img
-│   └── kernel_index.py   # 纯内存提取内核构建字符串，批量维护 versionID-kernel.json
+│   ├── kernel_index.py   # 纯内存提取内核构建字符串，批量维护 versionID-kernel.json
+│   └── find_version_kernel.py # 按系统版本补全内核索引，并按内核构建号筛选下载链接
 ├── honor_firmwares.db    # crawler.py 生成的 SQLite 底库（含断点续传记录）
 ├── packages.json         # crawler.py 导出的干净全量主包列表（按构建去重；仅保留内核提取所需字段）
 └── versionID-kernel.json # kernel_index.py 生成的内核版本索引
@@ -156,6 +157,21 @@ uv run src/honor_img/kernel_index.py --rate 1
 ---
 
 ## 4. 快速检索与统计命令
+
+### 按系统版本批量补全内核索引，并筛选指定内核构建
+
+给定系统版本（如 `8.0.0.204`）和内核构建号（如 `ge59d9bc7b81b`），脚本会找出该版本的所有构建，把缺失的内核信息补进 `versionID-kernel.json`，然后打印匹配构建的 `versionID`、完整内核字符串和下载链接。默认把 `8.0.0.204(log)`、`8.0.0.204(SPx)` 等同一版本的变体也算进来；只想精确匹配时加 `--exact`。
+
+```bash
+# 位置参数依次为：系统版本、内核构建号（或其中一段）
+uv run src/honor_img/find_version_kernel.py 8.0.0.204 ge59d9bc7b81b
+
+# 只匹配精确版本，不包含 (log)/(SPx) 变体
+uv run src/honor_img/find_version_kernel.py 8.0.0.204 ge59d9bc7b81b --exact
+
+# 调整任务启动速度和最大并发（默认 4/s、32 个）
+uv run src/honor_img/find_version_kernel.py 8.0.0.204 ge59d9bc7b81b --rate 8 --max-active 64
+```
 
 ### 统计当前已收录的全量包总数与机型分布
 
