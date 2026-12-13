@@ -644,7 +644,7 @@ def main():
                         else:
                             reason = "未通过过滤"
                         stats["full_skip"] += 1
-                        log.warning(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
+                        log.debug(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
                     else:
                         stats["200"] += 1
                         log.debug(f"[200] v{vid} 非 full")
