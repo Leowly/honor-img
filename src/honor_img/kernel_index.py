@@ -33,9 +33,10 @@ def wait_rate_slot():
 
 
 def curl_get(url, byte_range=None):
+    url = url.replace("http://", "https://", 1)
     for i in range(3):
         wait_rate_slot()
-        cmd = ["curl", "-sL", "--retry", "3", "--max-time", "120", "-A", UA]
+        cmd = ["curl", "-sL", "--retry", "3", "--retry-all-errors", "--max-time", "120", "-A", UA]
         if byte_range:
             cmd += ["-r", byte_range]
         cmd.append(url)
@@ -124,7 +125,10 @@ def extract_kernel_str(url, p_off, m_size):
     if img[:8] != b"ANDROID!":
         return ""
     ksz = struct.unpack_from("<I", img, 8)[0]
-    k = img[4096 : 4096 + ksz]
+    # boot v0-v2 的 kernel 位于 page_size 偏移；v3/v4 固定 4096
+    page_size = struct.unpack_from("<I", img, 36)[0]
+    k_off = page_size if page_size in (2048, 4096, 8192, 16384, 32768, 65536) else 4096
+    k = img[k_off : k_off + ksz]
     if k[:2] == b"\x1f\x8b":
         k = gzip.decompress(k)
     elif k[:4].hex() in ("02214c18", "04224d18"):
@@ -158,7 +162,7 @@ def batch_from_packages(pkg_path, out_path):
     tasks = []
     for p in pkgs:
         cur = existing.get(p["version_id"], {})
-        if not all(cur.get(k) for k in FIELDS):
+        if any(k not in cur for k in FIELDS):
             tasks.append((p, cur))
 
     print(f"共 {len(pkgs)} 条，跳过已完整 {len(pkgs) - len(tasks)} 条，待处理 {len(tasks)} 条（每 {REQ_INTERVAL:.2f}s 发射一个动态线程）", flush=True)
@@ -185,7 +189,12 @@ def batch_from_packages(pkg_path, out_path):
         }
         try:
             if not item["kernel"] and p.get("payload_offset") and p.get("metadata_size"):
-                item["kernel"] = extract_kernel_str(p["url"], p["payload_offset"], p["metadata_size"])
+                try:
+                    item["kernel"] = extract_kernel_str(p["url"], p["payload_offset"], p["metadata_size"])
+                except Exception as e:
+                    print(f"v{vid} 提取失败，3s 后重试一次: {e}", flush=True)
+                    time.sleep(3)
+                    item["kernel"] = extract_kernel_str(p["url"], p["payload_offset"], p["metadata_size"])
             with LOCK:
                 done_cnt += 1
                 existing[vid] = item

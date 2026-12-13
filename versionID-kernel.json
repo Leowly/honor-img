@@ -1,5 +1,65 @@
 [
   {
+    "versionID": 975067,
+    "kernel": "Linux version 5.10.136-android12-9-g8567ef93a901 (build-user@build-host) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project/lld c935d99d7cf2",
+    "model": "ALI-LGRP1-CHN",
+    "version": "7.1.1.119"
+  },
+  {
+    "versionID": 974939,
+    "kernel": "Linux version 5.15.194-android13-8-g5d0baa8107b0 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Wed Nov 4 03:03:06 UTC 2026",
+    "model": "ELN2-LGRP11-CHN",
+    "version": "10.0.0.201(SP1)"
+  },
+  {
+    "versionID": 974830,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "PGT-LGRP2-OVS",
+    "version": "11.0.0.124"
+  },
+  {
+    "versionID": 974820,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "VER-LGRP2-OVS",
+    "version": "11.0.0.124"
+  },
+  {
+    "versionID": 974358,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "FLC-LGRP1-CHN",
+    "version": "11.0.0.125(SP3log)"
+  },
+  {
+    "versionID": 974354,
+    "kernel": "Linux version 5.15.194-android13-8-gb30f81d5e021 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Thu Dec 3 14:20:06 UTC 2026",
+    "model": "HEY3-LGRP11-CHN",
+    "version": "11.0.0.125(log)"
+  },
+  {
+    "versionID": 974194,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "FLC-LGRP1-CHN",
+    "version": "11.0.0.125(SP3)"
+  },
+  {
+    "versionID": 974149,
+    "kernel": "Linux version 5.15.194-android13-8-gb30f81d5e021 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Thu Dec 3 14:20:06 UTC 2026",
+    "model": "HEY3-LGRP11-CHN",
+    "version": "11.0.0.125"
+  },
+  {
+    "versionID": 974095,
+    "kernel": "Linux version 5.15.194-android13-8-00019-gf4321180a397-ab15212794 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Wed Apr 15 01:39:41 UTC 2026",
+    "model": "HEY4-LGRP8-OVS",
+    "version": "10.0.0.255"
+  },
+  {
+    "versionID": 973819,
+    "kernel": "Linux version 5.15.180-android13-8-g2b8dc3ca696e (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Apr 28 14:03:51 UTC 2026",
+    "model": "NDL-LGRP11-CHN",
+    "version": "10.0.0.154"
+  },
+  {
     "versionID": 973414,
     "kernel": "Linux version 6.12.81-android16-6-g890797cbdad4-abogki586174351-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Sun Nov 15 12:03",
     "model": "MLM-LGRP1-CHN",
@@ -10,6 +70,12 @@
     "kernel": "Linux version 6.18.21-android17-5-gd8d5fa48deb7-abogki586114169-4k (kleaf@build-host) (Android (15323222, +pgo, +bolt, +lto, +mlgo, based on r584948c) clang version 22.0.1 (https://android.googlesource.com/toolchain/llvm-project 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99), LLD 22.0.1 (/mnt/disks/build-disk/src/goog",
     "model": "WKL-LGRP1-CHN",
     "version": "11.0.0.130"
+  },
+  {
+    "versionID": 973271,
+    "kernel": "Linux version 6.1.57-android14-11-g9e5953bda4ed (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu Dec 12 07:32:11 UTC 2024",
+    "model": "BVL-LGRP1-ENT",
+    "version": "8.0.0.230(SP95)"
   },
   {
     "versionID": 973191,
@@ -28,6 +94,12 @@
     "kernel": "Linux version 6.1.157-android14-11-g01d7b7f7ad74 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Fri Nov  6 09:39:19 UTC 2026",
     "model": "AMG-LGRP1-CHN",
     "version": "11.0.0.125(SP1)"
+  },
+  {
+    "versionID": 973140,
+    "kernel": "Linux version 6.1.157-android14-11-g161807dd35d6 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu Dec  3 09:18:32 UTC 2026",
+    "model": "AMP-LGRP1-CHN",
+    "version": "11.0.0.125(SP1log)"
   },
   {
     "versionID": 973133,
@@ -54,6 +126,12 @@
     "version": "10.0.0.136"
   },
   {
+    "versionID": 972613,
+    "kernel": "Linux version 6.18.21-android17-5-g0e2640c903c1-ab16560873-4k (kleaf@build-host) (Android (15323222, +pgo, +bolt, +lto, +mlgo, based on r584948c) clang version 22.0.1 (https://android.googlesource.com/toolchain/llvm-project 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99), LLD 22.0.1 (/mnt/disks/build-disk/src/googleple",
+    "model": "WKL-LGRP2-OVS",
+    "version": "11.0.0.137"
+  },
+  {
     "versionID": 972588,
     "kernel": "Linux version 6.6.118-android15-8-gf17133276a57-abogki518694926-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun May 31 12:01",
     "model": "SER-LGRP7-ENT",
@@ -64,6 +142,12 @@
     "kernel": "Linux version 6.1.157-android14-11-g9064463e19df (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Mon Nov 16 12:41:52 UTC 2026",
     "model": "CLE-LGRP1-CHN",
     "version": "11.0.0.112(SP7log)"
+  },
+  {
+    "versionID": 972256,
+    "kernel": "Linux version 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Mon Jul 27 12:15:30 U",
+    "model": "BSN-LGRP8-OVS",
+    "version": "10.0.0.162"
   },
   {
     "versionID": 971792,
@@ -85,7 +169,7 @@
   },
   {
     "versionID": 971434,
-    "kernel": "",
+    "kernel": "Linux version 4.19.191+ (android@localhost) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Fri Nov 13 05:11:15",
     "model": "GIA-LGRP1-CHN",
     "version": "7.0.0.227"
   },
@@ -124,6 +208,18 @@
     "kernel": "Linux version 6.1.157-android14-11-g17aaa32c57d4 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Wed Nov 25 12:41:26 UTC 2026",
     "model": "CGL-LGRP11-CHN",
     "version": "11.0.0.125(SP1)"
+  },
+  {
+    "versionID": 970876,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "PGT20-LGRPG1-CHN",
+    "version": "11.0.0.125"
+  },
+  {
+    "versionID": 970856,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "PGT-LGRPG1-CHN",
+    "version": "11.0.0.125"
   },
   {
     "versionID": 970836,
@@ -490,6 +586,12 @@
     "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
     "model": "PGT-LGRPG1-CHN",
     "version": "11.0.0.112(SP8)"
+  },
+  {
+    "versionID": 967989,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "PGT20-LGRPG1-CHN",
+    "version": "11.0.0.112(SP8log)"
   },
   {
     "versionID": 967959,
@@ -1050,6 +1152,12 @@
     "version": "11.0.0.125"
   },
   {
+    "versionID": 963831,
+    "kernel": "Linux version 6.1.157-android14-11-gc7dd3fa941b3-ab15371444 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu May  7 23:55:",
+    "model": "DNP-LGRP2-OVS",
+    "version": "11.0.0.137(log)"
+  },
+  {
     "versionID": 963818,
     "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
     "model": "LNA-LGRP10-OVS",
@@ -1084,6 +1192,12 @@
     "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
     "model": "NLA-LGRP20-OVS",
     "version": "9.0.0.342"
+  },
+  {
+    "versionID": 963747,
+    "kernel": "Linux version 5.15.197-android13-8-00043-g3f539782b5b7-ab15577237 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jun 5 15:31:05 UTC 2026",
+    "model": "NLA-LGRP18-OVS",
+    "version": "10.0.0.197"
   },
   {
     "versionID": 963710,
@@ -1206,6 +1320,18 @@
     "version": "8.0.0.365"
   },
   {
+    "versionID": 963113,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "VER-LGRP2-OVS",
+    "version": "10.0.0.159"
+  },
+  {
+    "versionID": 963099,
+    "kernel": "Linux version 6.6.118-android15-8-gc901ea41aa32-ab15981388-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Jul 30 02:48:45 U",
+    "model": "VKJ-LGRP2-OVS",
+    "version": "11.0.0.135"
+  },
+  {
     "versionID": 963080,
     "kernel": "Linux version 6.12.38-android16-5-gfde7767f6ef6-abogki481467632-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Tue Feb  3 01:12",
     "model": "YLE-LGRP11-CHN",
@@ -1260,6 +1386,12 @@
     "version": "10.0.0.164"
   },
   {
+    "versionID": 962823,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL2-LGRP22-OVS",
+    "version": "10.0.0.183"
+  },
+  {
     "versionID": 962814,
     "kernel": "Linux version 6.6.118-android15-8-g8b54898e6705-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Mar  5 08:41:52 UTC 2026",
     "model": "JDY-LGRP10-OVS",
@@ -1290,16 +1422,82 @@
     "version": "8.0.0.367"
   },
   {
+    "versionID": 962786,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL-LGRP12-OVS",
+    "version": "10.0.0.177"
+  },
+  {
     "versionID": 962781,
     "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
     "model": "NDL-LGRP10-OVS",
     "version": "10.0.0.171"
   },
   {
+    "versionID": 962774,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL-LGRP12-OVS",
+    "version": "10.0.0.175"
+  },
+  {
+    "versionID": 962769,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL2-LGRP20-OVS",
+    "version": "10.0.0.189"
+  },
+  {
+    "versionID": 962761,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "HEY3-LGRP12-OVS",
+    "version": "10.0.0.135"
+  },
+  {
+    "versionID": 962757,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "VER-LGRP2-OVS",
+    "version": "10.0.0.160"
+  },
+  {
+    "versionID": 962752,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "VER-LGRP2-OVS",
+    "version": "10.0.0.160"
+  },
+  {
+    "versionID": 962747,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "HEY3-LGRP12-OVS",
+    "version": "10.0.0.136"
+  },
+  {
+    "versionID": 962745,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL2-LGRP20-OVS",
+    "version": "10.0.0.188"
+  },
+  {
+    "versionID": 962730,
+    "kernel": "Linux version 6.1.157-android14-11-g14047afecd8b-ab16012876 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Aug  4 11:44:",
+    "model": "ROL-LGRP6-OVS",
+    "version": "10.0.0.130"
+  },
+  {
     "versionID": 962723,
     "kernel": "Linux version 6.1.157-android14-11-gc7dd3fa941b3-ab15371444 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu May  7 23:55:",
     "model": "ROD2-LGRP6-OVS",
     "version": "10.0.0.138"
+  },
+  {
+    "versionID": 962712,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL-LGRP10-OVS",
+    "version": "10.0.0.169"
+  },
+  {
+    "versionID": 962668,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.345"
   },
   {
     "versionID": 962654,
@@ -1314,10 +1512,34 @@
     "version": "9.0.0.354"
   },
   {
+    "versionID": 962522,
+    "kernel": "Linux version 6.12.58-android16-6-gdd0193c58f11-ab15358964-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed May  6 17:56:02 U",
+    "model": "LNA-LGRP8-OVS",
+    "version": "10.0.0.208"
+  },
+  {
     "versionID": 962516,
     "kernel": "Linux version 6.12.58-android16-6-gdd0193c58f11-ab15358964-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed May  6 17:56:02 U",
     "model": "LNA-LGRP8-OVS",
     "version": "10.0.0.211"
+  },
+  {
+    "versionID": 962504,
+    "kernel": "Linux version 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Mon Jul 27 12:15:30 U",
+    "model": "BSN-LGRP8-OVS",
+    "version": "10.0.0.156"
+  },
+  {
+    "versionID": 962459,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "LAB-LGRP10-OVS",
+    "version": "10.0.0.334"
+  },
+  {
+    "versionID": 962452,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "LAB-LGRP10-OVS",
+    "version": "10.0.0.262"
   },
   {
     "versionID": 962446,
@@ -1356,10 +1578,22 @@
     "version": "10.0.0.217"
   },
   {
+    "versionID": 962382,
+    "kernel": "Linux version 6.6.118-android15-8-g8b54898e6705-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Mar  5 08:41:52 UTC 2026",
+    "model": "JDY-LGRP10-OVS",
+    "version": "10.0.0.188"
+  },
+  {
     "versionID": 962377,
     "kernel": "Linux version 6.1.157-android14-11-gc7dd3fa941b3-ab15371444 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu May  7 23:55:",
     "model": "ELP-LGRP2-OVS",
     "version": "10.0.0.180"
+  },
+  {
+    "versionID": 962372,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "HEY3-LGRP8-OVS",
+    "version": "10.0.0.136"
   },
   {
     "versionID": 962370,
@@ -1374,6 +1608,18 @@
     "version": "10.0.0.179"
   },
   {
+    "versionID": 962355,
+    "kernel": "Linux version 5.10.252-android12-9-00009-gf960ed27302b-ab15212796 (build-user@build-host) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project",
+    "model": "BRP-LGRP2-OVS",
+    "version": "10.0.0.173"
+  },
+  {
+    "versionID": 962350,
+    "kernel": "Linux version 6.1.157-android14-11-gc7dd3fa941b3-ab15371444 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu May  7 23:55:",
+    "model": "LGN-LGRP8-OVS",
+    "version": "10.0.0.165"
+  },
+  {
     "versionID": 962307,
     "kernel": "Linux version 6.6.139-android15-8-g51a21ba1eeac-abogki583315530-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun Nov  8 12:00",
     "model": "FAA-LGRP1-CHN",
@@ -1384,6 +1630,12 @@
     "kernel": "Linux version 6.12.38-android16-5-gfde7767f6ef6-abogki481467632-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Tue Feb  3 01:12",
     "model": "LDY-LGRP1-CHN",
     "version": "10.0.0.170(SP3)"
+  },
+  {
+    "versionID": 962262,
+    "kernel": "Linux version 6.12.81-android16-6-g52d15df5db87-abogki576042287-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed Oct 28 02:24",
+    "model": "FAP-LGRP1-CHN",
+    "version": "11.0.0.112(SP7)"
   },
   {
     "versionID": 962252,
@@ -1404,6 +1656,12 @@
     "version": "9.0.0.344"
   },
   {
+    "versionID": 962218,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "LNA-LGRP10-OVS",
+    "version": "10.0.0.196"
+  },
+  {
     "versionID": 962213,
     "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
     "model": "NLA-LGRP20-OVS",
@@ -1422,10 +1680,22 @@
     "version": "10.0.0.193"
   },
   {
+    "versionID": 961992,
+    "kernel": "Linux version 5.10.252-android12-9-00009-gf960ed27302b-ab15212796 (build-user@build-host) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project",
+    "model": "BRP-LGRP2-OVS",
+    "version": "10.0.0.177"
+  },
+  {
     "versionID": 961986,
     "kernel": "Linux version 5.10.252-android12-9-00009-gf960ed27302b-ab15212796 (build-user@build-host) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project",
     "model": "BRP-LGRP2-OVS",
     "version": "10.0.0.176"
+  },
+  {
+    "versionID": 961978,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.340"
   },
   {
     "versionID": 961970,
@@ -1434,10 +1704,52 @@
     "version": "8.0.0.364"
   },
   {
+    "versionID": 961966,
+    "kernel": "Linux version 6.6.118-android15-8-g893e848657cc-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Tue Mar  3 06:16:36 UTC 2026",
+    "model": "LLY-LGRP2-OVS",
+    "version": "10.0.0.182"
+  },
+  {
     "versionID": 961959,
     "kernel": "Linux version 5.15.197-android13-8-00043-g3f539782b5b7-ab15577237 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jun 5 15:31:05 UTC 2026",
     "model": "NLA-LGRP18-OVS",
     "version": "10.0.0.198"
+  },
+  {
+    "versionID": 961955,
+    "kernel": "Linux version 6.1.157-android14-11-gc7dd3fa941b3-ab15371444 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu May  7 23:55:",
+    "model": "LGN-LGRP8-OVS",
+    "version": "10.0.0.163"
+  },
+  {
+    "versionID": 961950,
+    "kernel": "Linux version 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Mon Jul 27 12:15:30 U",
+    "model": "ABR-LGRP8-OVS",
+    "version": "10.0.0.197"
+  },
+  {
+    "versionID": 961946,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "LNA-LGRP10-OVS",
+    "version": "10.0.0.191"
+  },
+  {
+    "versionID": 961940,
+    "kernel": "Linux version 6.12.58-android16-6-gdd0193c58f11-ab15358964-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed May  6 17:56:02 U",
+    "model": "LNA-LGRP8-OVS",
+    "version": "10.0.0.206"
+  },
+  {
+    "versionID": 961936,
+    "kernel": "Linux version 6.12.58-android16-6-gdd0193c58f11-ab15358964-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed May  6 17:56:02 U",
+    "model": "LNA-LGRP8-OVS",
+    "version": "10.0.0.207"
+  },
+  {
+    "versionID": 961904,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL-LGRP12-OVS",
+    "version": "10.0.0.172"
   },
   {
     "versionID": 961882,
@@ -1476,6 +1788,30 @@
     "version": "10.0.0.232"
   },
   {
+    "versionID": 961671,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.232(log)"
+  },
+  {
+    "versionID": 961668,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.232"
+  },
+  {
+    "versionID": 961659,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.232"
+  },
+  {
+    "versionID": 961654,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.231(log)"
+  },
+  {
     "versionID": 961651,
     "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
     "model": "MRK-LGRP8-OVS",
@@ -1494,6 +1830,12 @@
     "version": "7.1.0.230"
   },
   {
+    "versionID": 961581,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "NDL-LGRP10-OVS",
+    "version": "10.0.0.170"
+  },
+  {
     "versionID": 961477,
     "kernel": "Linux version 6.6.118-android15-8-gc901ea41aa32-ab15981388-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Jul 30 02:48:45 U",
     "model": "LBU-LGRP20-OVS",
@@ -1504,6 +1846,12 @@
     "kernel": "Linux version 6.6.118-android15-8-gc901ea41aa32-ab15981388-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Jul 30 02:48:45 U",
     "model": "LBU-LGRP20-OVS",
     "version": "10.0.0.216"
+  },
+  {
+    "versionID": 961456,
+    "kernel": "Linux version 5.4.295-qgki-g572a92298ad8 (android@localhost) (Android (6877366 based on r383902b1) clang version 11.0.2 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.2 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b78217",
+    "model": "WDYN-LGRP7-CHN",
+    "version": "7.1.0.626"
   },
   {
     "versionID": 961428,
@@ -1530,10 +1878,22 @@
     "version": "10.0.0.162(log)"
   },
   {
+    "versionID": 961270,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "MRK-LGRP10-OVS",
+    "version": "10.0.0.162"
+  },
+  {
     "versionID": 961259,
     "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
     "model": "MRK-LGRP10-OVS",
     "version": "10.0.0.164(log)"
+  },
+  {
+    "versionID": 961252,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "MRK-LGRP10-OVS",
+    "version": "10.0.0.164"
   },
   {
     "versionID": 961246,
@@ -1552,6 +1912,12 @@
     "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
     "model": "MRK-LGRP10-OVS",
     "version": "10.0.0.165(log)"
+  },
+  {
+    "versionID": 961231,
+    "kernel": "Linux version 5.15.194-android13-8-00038-g853eb7b6b965-ab15936612 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Jul 24 14:10:46 UTC 2026",
+    "model": "MRK-LGRP10-OVS",
+    "version": "10.0.0.165"
   },
   {
     "versionID": 960949,
@@ -1602,6 +1968,12 @@
     "version": "11.0.0.112(SP3)"
   },
   {
+    "versionID": 960815,
+    "kernel": "Linux version 5.15.194-android13-8-g1f75ce7c7a9e (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Thu Nov 12 10:34:03 UTC 2026",
+    "model": "HEY4-LGRP7-CHN",
+    "version": "11.0.0.112(SP5log)"
+  },
+  {
     "versionID": 960808,
     "kernel": "Linux version 5.15.194-android13-8-g1f75ce7c7a9e (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Thu Nov 12 10:34:03 UTC 2026",
     "model": "HEY4-LGRP7-CHN",
@@ -1632,10 +2004,22 @@
     "version": "11.0.0.112(SP6)"
   },
   {
+    "versionID": 960700,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "VER-LGRPG1-CHN",
+    "version": "11.0.0.112(SP2log)"
+  },
+  {
     "versionID": 960690,
     "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
     "model": "VER-LGRPG1-CHN",
     "version": "11.0.0.112(SP2)"
+  },
+  {
+    "versionID": 960668,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "PGT20-LGRPG1-CHN",
+    "version": "11.0.0.112(SP6log)"
   },
   {
     "versionID": 960656,
@@ -1666,5 +2050,263 @@
     "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
     "model": "PGS-LGRPG1-CHN",
     "version": "11.0.0.112(SP6)"
+  },
+  {
+    "versionID": 960560,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "MAG-LGRP1-CHN",
+    "version": "11.0.0.112(SP3log)"
+  },
+  {
+    "versionID": 960556,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "MAG-LGRP1-CHN",
+    "version": "11.0.0.112(SP3)"
+  },
+  {
+    "versionID": 960551,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "MAP-LGRP1-CHN",
+    "version": "11.0.0.112(SP3log)"
+  },
+  {
+    "versionID": 960545,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "MAP-LGRP1-CHN",
+    "version": "11.0.0.112(SP3)"
+  },
+  {
+    "versionID": 960544,
+    "kernel": "Linux version 6.12.58-android16-6-g142ddad31e60-abogki576095858-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Thu Oct 22 15:45",
+    "model": "BSN-LGRP7-CHN",
+    "version": "11.0.0.112(SP36log)"
+  },
+  {
+    "versionID": 960536,
+    "kernel": "Linux version 6.12.58-android16-6-g142ddad31e60-abogki576095858-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Thu Oct 22 15:45",
+    "model": "BSN-LGRP7-CHN",
+    "version": "11.0.0.112(SP6log)"
+  },
+  {
+    "versionID": 960512,
+    "kernel": "Linux version 6.12.58-android16-6-g142ddad31e60-abogki576095858-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Thu Oct 22 15:45",
+    "model": "BSN-LGRP7-CHN",
+    "version": "11.0.0.112(SP36)"
+  },
+  {
+    "versionID": 960506,
+    "kernel": "Linux version 6.12.58-android16-6-g142ddad31e60-abogki576095858-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Thu Oct 22 15:45",
+    "model": "BSN-LGRP7-CHN",
+    "version": "11.0.0.112(SP6)"
+  },
+  {
+    "versionID": 960447,
+    "kernel": "Linux version 6.1.157-android14-11-g08de1e2b38ba (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Nov  3 11:42:36 UTC 2026",
+    "model": "AMG-LGRP1-CHN",
+    "version": "11.0.0.112(SP3log)"
+  },
+  {
+    "versionID": 960440,
+    "kernel": "Linux version 6.1.157-android14-11-g08de1e2b38ba (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Nov  3 11:42:36 UTC 2026",
+    "model": "AMG-LGRP1-CHN",
+    "version": "11.0.0.112(SP3)"
+  },
+  {
+    "versionID": 960433,
+    "kernel": "Linux version 6.1.157-android14-11-g08de1e2b38ba (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Nov  3 11:42:36 UTC 2026",
+    "model": "AMP-LGRP1-CHN",
+    "version": "11.0.0.112(SP3log)"
+  },
+  {
+    "versionID": 960426,
+    "kernel": "Linux version 6.1.157-android14-11-g08de1e2b38ba (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Nov  3 11:42:36 UTC 2026",
+    "model": "AMP-LGRP1-CHN",
+    "version": "11.0.0.112(SP3)"
+  },
+  {
+    "versionID": 960400,
+    "kernel": "Linux version 5.15.194-android13-8-gef70c8ac1ab0 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:38:53 UTC 2026",
+    "model": "AMM-LGRP1-CHN",
+    "version": "11.0.0.112(SP4log)"
+  },
+  {
+    "versionID": 960393,
+    "kernel": "Linux version 5.15.194-android13-8-gef70c8ac1ab0 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:38:53 UTC 2026",
+    "model": "AMM-LGRP1-CHN",
+    "version": "11.0.0.112(SP4)"
+  },
+  {
+    "versionID": 960058,
+    "kernel": "Linux version 5.15.194-android13-8-gfdd1bccc32be (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Nov 20 06:31:45 UTC 2026",
+    "model": "DVD-LGRP1-CHN",
+    "version": "11.0.0.112(SP5log)"
+  },
+  {
+    "versionID": 960046,
+    "kernel": "Linux version 5.15.194-android13-8-gfdd1bccc32be (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Fri Nov 20 06:31:45 UTC 2026",
+    "model": "DVD-LGRP1-CHN",
+    "version": "11.0.0.112(SP5)"
+  },
+  {
+    "versionID": 960037,
+    "kernel": "Linux version 6.12.81-android16-6-g52d15df5db87-abogki576042287-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed Oct 28 02:24",
+    "model": "FAP-LGRP1-CHN",
+    "version": "11.0.0.112(SP8)"
+  },
+  {
+    "versionID": 960028,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "FLC-LGRP1-CHN",
+    "version": "11.0.0.112(SP3log)"
+  },
+  {
+    "versionID": 960023,
+    "kernel": "Linux version 5.15.194-android13-8-gd1cdcc28f0f7 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Tue Nov 3 08:40:08 UTC 2026",
+    "model": "FLC-LGRP1-CHN",
+    "version": "11.0.0.112(SP3)"
+  },
+  {
+    "versionID": 960015,
+    "kernel": "Linux version 6.1.157-android14-11-gce4e205aeafb (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Nov  3 11:43:57 UTC 2026",
+    "model": "ELP-LGRP1-CHN",
+    "version": "11.0.0.112(SP1log)"
+  },
+  {
+    "versionID": 960004,
+    "kernel": "Linux version 6.1.157-android14-11-gce4e205aeafb (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Tue Nov  3 11:43:57 UTC 2026",
+    "model": "ELP-LGRP1-CHN",
+    "version": "11.0.0.112(SP1)"
+  },
+  {
+    "versionID": 959771,
+    "kernel": "Linux version 6.12.38-android16-5-gfde7767f6ef6-abogki481467632-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Tue Feb  3 01:12",
+    "model": "ABR-LGRP7-CHN",
+    "version": "10.0.0.576"
+  },
+  {
+    "versionID": 959766,
+    "kernel": "Linux version 6.12.38-android16-5-gfde7767f6ef6-abogki481467632-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Tue Feb  3 01:12",
+    "model": "ABR-LGRP7-CHN",
+    "version": "10.0.0.176"
+  },
+  {
+    "versionID": 959763,
+    "kernel": "Linux version 6.6.139-android15-8-g51a21ba1eeac-abogki583315530-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun Nov  8 12:00",
+    "model": "FAS-LGRP7-CHN",
+    "version": "11.0.0.112(SP6)"
+  },
+  {
+    "versionID": 959749,
+    "kernel": "Linux version 5.15.194-android13-8-g2cd559051314 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Mon Aug 24 03:47:30 UTC 2026",
+    "model": "ONL-LGRP21-CHN",
+    "version": "10.0.0.161"
+  },
+  {
+    "versionID": 959725,
+    "kernel": "Linux version 6.6.139-android15-8-g51a21ba1eeac-abogki583315530-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun Nov  8 12:00",
+    "model": "FAA-LGRP1-CHN",
+    "version": "11.0.0.112(SP6)"
+  },
+  {
+    "versionID": 959708,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.227(log)"
+  },
+  {
+    "versionID": 959704,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.227"
+  },
+  {
+    "versionID": 959699,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.220(log)"
+  },
+  {
+    "versionID": 959692,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.220"
+  },
+  {
+    "versionID": 959691,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.219(log)"
+  },
+  {
+    "versionID": 959676,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP8-OVS",
+    "version": "10.0.0.219"
+  },
+  {
+    "versionID": 959671,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP18-OVS",
+    "version": "10.0.0.226(log)"
+  },
+  {
+    "versionID": 959658,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP18-OVS",
+    "version": "10.0.0.210(log)"
+  },
+  {
+    "versionID": 959657,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP18-OVS",
+    "version": "10.0.0.226(log)"
+  },
+  {
+    "versionID": 959647,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP18-OVS",
+    "version": "10.0.0.226"
+  },
+  {
+    "versionID": 959638,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP18-OVS",
+    "version": "10.0.0.226"
+  },
+  {
+    "versionID": 959637,
+    "kernel": "Linux version 6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Fri May 22 09:39:08 U",
+    "model": "MRK-LGRP18-OVS",
+    "version": "10.0.0.210"
+  },
+  {
+    "versionID": 959612,
+    "kernel": "Linux version 6.18.21-android17-5-g52885947a517-ab16374447-4k (kleaf@build-host) (Android (15323222, +pgo, +bolt, +lto, +mlgo, based on r584948c) clang version 22.0.1 (https://android.googlesource.com/toolchain/llvm-project 2d65e4108033380e6fe8e08b1f1826cd2bfb0c99), LLD 22.0.1 (/mnt/disks/build-disk/src/googleple",
+    "model": "WKL-LGRP2-OVS",
+    "version": "11.0.0.129"
+  },
+  {
+    "versionID": 959592,
+    "kernel": "Linux version 6.6.118-android15-8-gf17133276a57-abogki518694926-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun May 31 12:01",
+    "model": "LAB-LGRP7-CHN",
+    "version": "10.0.0.170"
+  },
+  {
+    "versionID": 959582,
+    "kernel": "Linux version 6.12.81-android16-6-g52d15df5db87-abogki576042287-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Wed Oct 28 02:24",
+    "model": "FAP-LGRP1-CHN",
+    "version": "11.0.0.112(SP5)"
+  },
+  {
+    "versionID": 959576,
+    "kernel": "Linux version 6.6.139-android15-8-g51a21ba1eeac-abogki583315530-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun Nov  8 12:00",
+    "model": "FAS-LGRP7-CHN",
+    "version": "11.0.0.112(SP5)"
+  },
+  {
+    "versionID": 959564,
+    "kernel": "Linux version 6.6.139-android15-8-g51a21ba1eeac-abogki583315530-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun Nov  8 12:00",
+    "model": "FAA-LGRP1-CHN",
+    "version": "11.0.0.112(SP5)"
   }
 ]

@@ -1,2 +1,4 @@
 .python-version
 crawler.log
+backups/
+*.pyc

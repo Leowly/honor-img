@@ -161,17 +161,18 @@ def parse_full_base(vid, xml):
     if ptype != "full" or sol != "base" or size < 1_000_000_000 or not spath:
         return None
 
-    url = f"http://{HOST}/TDS/data/bl/files/v{vid}/f1/full/{spath}"
+    url = f"https://{HOST}/TDS/data/bl/files/v{vid}/f1/full/{spath}"
     vers = read_zip_versions(url, size)
     ver_str = vers.get("VERSION.mbn", "")
     soft_str = vers.get("SOFTWARE_VER.mbn", "").replace("base_version:", "").strip()
+    soft_str = soft_str.splitlines()[0].strip() if soft_str else ""
     parts = ver_str.split(None, 1)
     model = parts[0] if parts else ""
     version = parts[1] if len(parts) > 1 else ver_str
 
     return (
         vid, model, version, soft_str, ptype, sol,
-        tag("sdkVersion"), tag("securityPatch"), spath, size, tag("sha256"),
+        tag("sdkVersion"), tag("securityPatch"), spath, size, tag("sha256").lower(),
         int(tag("payloadOffset") or 0), int(tag("metadataSize") or 0), url,
     )
 
