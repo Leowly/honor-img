@@ -189,6 +189,11 @@ def batch_from_packages(pkg_path, out_path, existing_path=None):
 
     print(f"共 {len(pkgs)} 条，本分片 {SHARD}/{SHARDS} 待处理 {len(tasks)} 条（并发上限 {WORKERS}，每 {TASK_INTERVAL:.2f}s 启动一个）", flush=True)
     if not tasks:
+        # 没有待解析项也要产出分片文件（空数组），否则上传 artifact 找不到文件，
+        # 下游 merge 作业会拿不到任何分片而失败。
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump([], f)
+        print(f"本分片无待解析项，已写出空分片 {out_path}", flush=True)
         return
 
     def save_atomic():

@@ -98,7 +98,10 @@ jobs:
 
       - name: Merge kernel index
         run: |
-          ls -la shards
+          # 分片可能一个都没上传（全部无待解析项时 upload-artifact 会跳过），
+          # 这里先兜底建目录，缺分片由 merge_kernel.py 按空数组处理，不能让 ls 把作业搞挂。
+          mkdir -p shards
+          ls -la shards || true
           python3 web/merge_kernel.py --existing versionID-kernel.json --out versionID-kernel.json \
             shards/kernel-shard-0.json shards/kernel-shard-1.json shards/kernel-shard-2.json shards/kernel-shard-3.json
 
