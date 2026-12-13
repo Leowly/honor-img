@@ -41,6 +41,11 @@ jobs:
           key: db-${{ github.run_id }}
           restore-keys: db-
 
+      - name: Prepare db
+        run: |
+          python3 -c "import sqlite3;sqlite3.connect('honor_firmwares.db').execute('select count(*) from sqlite_master')" 2>/dev/null || rm -f honor_firmwares.db
+          python3 web/seed_db.py
+
       - name: Crawl
         run: |
           set -e
