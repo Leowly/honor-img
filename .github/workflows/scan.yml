@@ -29,6 +29,10 @@ on:
         description: "连续多少个 404 停止"
         type: number
         default: 8000
+      recheck_404_days:
+        description: "404 记录多少天后允许重查"
+        type: number
+        default: 7
       kernel_rate:
         description: "内核补全每秒请求数"
         type: number
@@ -68,6 +72,7 @@ jobs:
           START: ${{ inputs.start }}
           RATE: ${{ inputs.rate || 30 }}
           STOP404: ${{ inputs.stop_404 || 2000 }}
+          RECHECK: ${{ inputs.recheck_404_days || 7 }}
         run: |
           set -e
           TOP=$(python3 -c "import json;d=json.load(open('packages.json'));print(max(x['version_id'] for x in d))")
@@ -81,7 +86,8 @@ jobs:
           esac
           echo "crawl --start $S $FLAGS --rate $RATE --stop-404 $STOP404"
           python3 src/honor_img/crawler.py --start "$S" $FLAGS \
-            --rate "$RATE" --batch 200 --stop-404 "$STOP404" --export packages.json
+            --rate "$RATE" --batch 200 --stop-404 "$STOP404" \
+            --recheck-404-days "$RECHECK" --export packages.json
           python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
 
       - name: Upload crawler db

@@ -532,6 +532,7 @@ def main():
     processed = 0
     stats = {"404": 0, "200": 0, "full": 0, "full_skip": 0, "err": 0}
     FAILED = set()
+    FAIL_CODES = {}  # 失败原因计数：403 只在这里结账，不逐条刷屏
     last_progress = time.time()
     rate_lock = threading.Lock()
     rates = {"total": 0, "full": 0, "404": 0, "403": 0}
@@ -716,7 +717,8 @@ def main():
             else:
                 stats["err"] += 1
                 FAILED.add(vid)
-                if status == 403 and STATS_MODE:
+                FAIL_CODES[status] = FAIL_CODES.get(status, 0) + 1
+                if status == 403:
                     log.debug(f"[ERR] v{vid} status=403")
                 else:
                     log.warning(f"[ERR] v{vid} status={status}")
@@ -769,7 +771,10 @@ def main():
                         active[direction] = False
                         log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有包（404/403），停止该方向。")
         if FAILED:
-            log.info(f"收尾补扫 {len(FAILED)} 个失败 ID（403/5xx/超时）")
+            parts = []
+            for code, n in sorted(FAIL_CODES.items(), key=lambda x: -x[1]):
+                parts.append(f"{'超时/连接异常' if code in (-1, None) else f'HTTP {code}'}×{n}")
+            log.info(f"收尾补扫 {len(FAILED)} 个失败 ID（" + "，".join(parts) + "）")
             left = retry_ids(sorted(FAILED), 3)
             try:
                 if left:
