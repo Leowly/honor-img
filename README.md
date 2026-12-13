@@ -1,6 +1,10 @@
-# honor-img
+# HonorOtaFinder
 
 荣耀官方 CDN（`update-mobile.hihonorcdn.com` / `update.hihonorcdn.com`）全量固件索引、远程单分区提取（无需下载完整 9 GB 压缩包）与内核构建版本检索工具集。
+
+在线站点：<https://lovelisy.github.io/honor-img/>（筛选 / 排序 / 详情 / 直链下载）
+
+两条独立工作流：**HonorCdnFinder**（CDN 扫描，`scan.yml`）与 **Kernel index**（内核补全，`kernel.yml`），后者由前者在扫描成功后自动触发。
 
 > 依赖说明：所有脚本均只使用 Python 标准库与系统 `curl`，配合 `uv run` 可零依赖直接运行。
 
@@ -11,15 +15,28 @@
 ```text
 honor-img/
 ├── src/honor_img/
-│   ├── crawler.py        # 扫描 versionId 区间，过滤并建立全量包 SQLite 索引与 packages.json
-│   ├── clash_pool.py     # 可选：把 Clash 订阅转成每节点一个本地端口的 mihomo 配置
-│   ├── proxy_pool.py     # 可选：代理轮询与代理列表读取
-│   ├── fetch_boot.py     # 通过 HTTP Range 远程单抽 boot.img / init_boot.img
-│   ├── kernel_index.py   # 纯内存提取内核构建字符串，批量维护 versionID-kernel.json
-│   └── find_version_kernel.py # 按系统版本补全内核索引，并按内核构建号筛选下载链接
-├── honor_firmwares.db    # crawler.py 生成的 SQLite 底库（含断点续传记录）
-├── packages.json         # crawler.py 导出的干净全量主包列表（按构建去重；仅保留内核提取所需字段）
-└── versionID-kernel.json # kernel_index.py 生成的内核版本索引
+│   ├── crawler.py             # 扫描 versionId 区间，过滤出全量包并写 SQLite 底库与 packages.json
+│   ├── kernel_index.py        # 内存提取内核构建字符串，批量/分片维护 versionID-kernel.json
+│   ├── adb_device.py          # 用 adb 读 prop + uname 反查设备对应的全量包
+│   ├── fetch_boot.py          # HTTP Range 远程单抽 boot.img / init_boot.img
+│   ├── find_version_kernel.py # 按系统版本补全内核索引并按内核构建号筛选
+│   ├── find_max.py            # 探测当前 CDN 的最高 versionId
+│   ├── clash_pool.py          # 可选：Clash 订阅转每节点一个本地端口的 mihomo 配置
+│   └── proxy_pool.py          # 可选：代理轮询与代理列表读取
+├── web/
+│   ├── index.html             # HonorOtaFinder 单文件前端（筛选 / 排序 / 详情 / 直链下载）
+│   ├── build.py               # 由 db 与 json 生成 site/ 静态站点
+│   ├── prepare_db.py          # 从上一轮 honor-db-* artifact 恢复数据库状态
+│   ├── seed_db.py             # 无 db 时从 packages.json 重建最小底库
+│   └── merge_kernel.py        # 合并多分片内核结果，按 versionID 取并集
+├── .github/workflows/
+│   ├── scan.yml               # 「HonorCdnFinder」：CDN 扫描 → 建站 → 提交索引 → 上传 db artifact → 触发内核
+│   └── kernel.yml             # 「Kernel index」：4 分片补全内核 → merge 发布
+├── honor_firmwares.db         # SQLite 底库（packages 表 + scanned_ids 探测记录，含断点续传）
+├── packages.json              # 干净全量主包列表（按构建去重）
+├── versionID-kernel.json      # versionID → 内核版本索引
+├── blocked.json               # 3 轮重试仍失败的 versionId，下一轮优先补扫
+└── site/                      # build.py 产物，发布到 gh-pages
 ```
 
 ---
