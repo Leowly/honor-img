@@ -10,7 +10,7 @@ on:
       mode:
         description: "扫描方式"
         type: choice
-        default: incremental
+        default: up
         options:
           - incremental
           - up
@@ -18,17 +18,17 @@ on:
           - both
           - full
       start:
-        description: "起始 versionId（留空自动）"
+        description: "起始 versionId（留空=从头按方式默认）"
         type: string
-        default: ""
+        default: "0"
       rate:
         description: "每秒请求数（越大越快，403 越多）"
         type: number
-        default: 30
+        default: 80
       stop_404:
         description: "连续多少个 404 停止"
         type: number
-        default: 2000
+        default: 40000
       kernel_rate:
         description: "内核补全每秒请求数"
         type: number
@@ -82,7 +82,7 @@ jobs:
           echo "库里最高 versionId: $TOP"
           case "$MODE" in
             incremental) S=${START:-$TOP}; FLAGS="--up-only" ;;
-            up)          S=${START:-$TOP}; FLAGS="--up-only" ;;
+            up)          S=${START:-0}; FLAGS="--up-only" ;;
             down)        S=${START:-$TOP}; FLAGS="" ;;
             both)        S=${START:-$TOP}; FLAGS="--both" ;;
             full)        S=${START:-1050000}; FLAGS="" ;;
