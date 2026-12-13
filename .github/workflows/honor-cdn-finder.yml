@@ -154,15 +154,28 @@ jobs:
         run: |
           python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
           import json, os
-          if os.path.exists("site/packages.json"):
-              d = json.load(open("site/packages.json"))
-              print("| 项 | 值 |\n|---|---|")
-              print("| 全量包 | %s |" % d["count"])
-              print("| 机型 | %s |" % d["models"])
-              print("| 内核已解析 | %s |" % d["kernel_resolved"])
-              print("| 最高 id | %s |" % d["head_id"])
-          else:
+          if not os.path.exists("site/packages.json"):
               print("no site/packages.json")
+              raise SystemExit(0)
+          d = json.load(open("site/packages.json"))
+          if isinstance(d, dict):          # 兼容旧的 schema 2 对象格式
+              count, models = d.get("count"), d.get("models")
+              resolved, head = d.get("kernel_resolved"), d.get("head_id")
+          else:                            # 原版：纯数组
+              count = len(d)
+              models = len({str(p.get("model") or "").split("-")[0] for p in d if p.get("model")})
+              head = max((int(p.get("version_id") or 0) for p in d), default=0)
+              km = {}
+              if os.path.exists("site/versionID-kernel.json"):
+                  for e in json.load(open("site/versionID-kernel.json")):
+                      if isinstance(e, dict) and e.get("kernel"):
+                          km[e.get("versionID")] = e["kernel"]
+              resolved = sum(1 for p in d if km.get(p.get("version_id")))
+          print("| 项 | 值 |\n|---|---|")
+          print("| 全量包 | %s |" % count)
+          print("| 机型 | %s |" % models)
+          print("| 内核已解析 | %s |" % resolved)
+          print("| 最高 id | %s |" % head)
           PY
 
       - name: Trigger Kernel index
