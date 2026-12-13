@@ -1,7 +1,7 @@
 name: Kernel index
 
-# 只由 scan 在「CDN 全量扫描成功、并提交 db/packages.json、发布站点」之后主动派发，
-# 也可以在 Actions 页面手动触发，只跑内核这一步。scan 失败或取消不会拉起本工作流。
+# 只由 HonorCdnFinder 在「CDN 全量扫描成功、并提交 db/packages.json、发布站点」之后主动派发，
+# 也可以在 Actions 页面手动触发，只跑内核这一步。HonorCdnFinder 失败或取消不会拉起本工作流。
 #
 # 提速思路：把待解析的包按取模切成 4 片，4 个 job 同时跑（每片一台机器、各自有并发上限），
 # 每片跑完上传 artifact，最后 merge 任务合成一份 versionID-kernel.json 再提交并发布。

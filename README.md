@@ -4,7 +4,7 @@
 
 在线站点：<https://lovelisy.github.io/honor-img/>（筛选 / 排序 / 详情 / 直链下载）
 
-两条独立工作流：**HonorCdnFinder**（CDN 扫描，`scan.yml`）与 **Kernel index**（内核补全，`kernel.yml`），后者由前者在扫描成功后自动触发。
+两条独立工作流：**HonorCdnFinder**（CDN 扫描，`honor-cdn-finder.yml`）与 **Kernel index**（内核补全，`kernel.yml`），后者由前者在扫描成功后自动触发。
 
 > 依赖说明：所有脚本均只使用 Python 标准库与系统 `curl`，配合 `uv run` 可零依赖直接运行。
 
@@ -30,7 +30,7 @@ honor-img/
 │   ├── seed_db.py             # 无 db 时从 packages.json 重建最小底库
 │   └── merge_kernel.py        # 合并多分片内核结果，按 versionID 取并集
 ├── .github/workflows/
-│   ├── scan.yml               # 「HonorCdnFinder」：CDN 扫描 → 建站 → 提交索引 → 上传 db artifact → 触发内核
+│   ├── honor-cdn-finder.yml   # 「HonorCdnFinder」：CDN 扫描 → 建站 → 提交索引 → 上传 db artifact → 触发内核
 │   └── kernel.yml             # 「Kernel index」：4 分片补全内核 → merge 发布
 ├── honor_firmwares.db         # SQLite 底库（packages 表 + scanned_ids 探测记录，含断点续传）
 ├── packages.json              # 干净全量主包列表（按构建去重）

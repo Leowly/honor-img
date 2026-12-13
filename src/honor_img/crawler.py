@@ -471,9 +471,9 @@ def main():
     ap.add_argument("--proxy-check-missing", default="970904,970906", help="预检要求返回可信 404 的已知不存在 versionId，逗号分隔")
     ap.add_argument("--proxy-check-id", type=int, default=None, help=argparse.SUPPRESS)  # 兼容旧参数：作为额外存在 ID
     args = ap.parse_args()
-    MAX_ID = args.max_id
 
     global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE, RECHECK_404_DAYS, MAX_ID
+    MAX_ID = args.max_id
     REQ_INTERVAL = 1.0 / max(args.rate, 0.1)
     STATS_MODE = args.stats
     RECHECK_404_DAYS = max(1, args.recheck_404_days)
