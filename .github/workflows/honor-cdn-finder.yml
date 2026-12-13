@@ -1,16 +1,17 @@
 name: HonorCdnFinder
 
-# 每天 00:00（北京时间）自动增量追新；手动运行时参数都是按钮/输入框，不用敲命令行。
+# 本工作流只负责"干活"：手动按钮，或被 Nightly（nightly.yml）定时 dispatch。
+# 定时器单独放在 nightly.yml，好处是这个 350 分钟的大 job 不再绑定 schedule，
+# 改档位/改时间只动那个几行的调度器，不碰这里的历史与超时配置。
+# 是否真的扫描由下面的 Should run 按 scan-state.json 判断（距上次满 20h）。
 
 on:
-  schedule:
-    # GitHub 的定时触发时间不保证准点（实测可能漂移数小时，偶发跳过），
-    # 所以每 6 小时自检一次，由 job 内的 Should run 判断距上次成功扫描是否
-    # 已满 20 小时：满了才真扫，没满直接跳过。这样即便 00:00(北京) 那一档
-    # 被推迟或漏掉，当天后续档位也能补上，语义仍是"每天一次"。
-    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
+      force:
+        description: "忽略 20h 间隔立即扫描（手动点击默认开；Nightly 会显式关掉）"
+        type: boolean
+        default: true
       mode:
         description: "扫描方式"
         type: choice
@@ -61,17 +62,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      # 定时触发可能被 GitHub 推迟或跳过，这里按"距上次成功扫描是否满 20h"决定跑不跑。
-      # 上次时间取自 scan-state.json（每次真扫完由 Commit index 写入并提交），
-      # 这样手动"只重建发布"、或扫描失败都不会被误认为一次成功扫描。
+      # Nightly 可能一次 dispatch 多档，真正的"每天只扫一次"由这里保证：
+      # 距上次成功扫描满 20h 才跑。上次时间取自 scan-state.json（每次真扫完由
+      # Commit index 写入并提交），手动"只重建发布"或扫描失败都不会被误算。
       - name: Should run
         id: gate
         env:
-          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ]; then
+          if [ "$FORCE" != "false" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "手动触发，直接运行"
+            echo "force=$FORCE，直接运行"
             exit 0
           fi
           LAST=$(python3 -c "import json;print(json.load(open('scan-state.json'))['last_scan'])" 2>/dev/null || true)
