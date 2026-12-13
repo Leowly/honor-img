@@ -50,6 +50,7 @@ NEXT_REQ_TIME: dict[str | None, float] = {}
 REQ_INTERVAL = 0.1  # 默认每秒 10 个请求，main() 会按 --rate 覆盖
 PROXY_POOL: ProxyPool | None = None
 PROXY_SCAN = False  # main() 在启用代理池时默认置 True；--no-proxy-scan 可关闭
+MAX_ID = None  # UP 方向探测上限（--max-id）
 STATS_MODE = False  # --stats：只保留每秒汇总，抑制逐包 [FULL] 和 403 日志
 RECHECK_404_DAYS = 7  # 404 记录多久后允许重查，main() 会按 --recheck-404-days 覆盖
 
@@ -456,6 +457,7 @@ def main():
     ap.add_argument("--rate", type=float, default=10.0, help="每秒最多发起多少次 HTTP 请求；启用代理池后为每个节点各自的速率（默认 10.0）")
     ap.add_argument("--stats", action="store_true", help="每秒打印一次吞吐：包/s、full包/s、404包/s、403包/s")
     ap.add_argument("--stop-404", type=int, default=2000, help="连续多少个404停止该方向")
+    ap.add_argument("--max-id", type=int, default=None, help="UP 方向探测上限：versionId 超过它就停止向上（默认不限，只靠 stop-404 刹车）")
     ap.add_argument("--recheck-404-days", type=int, default=7, help="404 记录多少天后允许重查（默认 7 天）")
     ap.add_argument("--export", default="packages.json", help="导出JSON路径")
     ap.add_argument("--export-only", action="store_true", help="仅从数据库导出JSON不扫描")
@@ -469,8 +471,9 @@ def main():
     ap.add_argument("--proxy-check-missing", default="970904,970906", help="预检要求返回可信 404 的已知不存在 versionId，逗号分隔")
     ap.add_argument("--proxy-check-id", type=int, default=None, help=argparse.SUPPRESS)  # 兼容旧参数：作为额外存在 ID
     args = ap.parse_args()
+    MAX_ID = args.max_id
 
-    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE, RECHECK_404_DAYS
+    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE, RECHECK_404_DAYS, MAX_ID
     REQ_INTERVAL = 1.0 / max(args.rate, 0.1)
     STATS_MODE = args.stats
     RECHECK_404_DAYS = max(1, args.recheck_404_days)
@@ -655,6 +658,11 @@ def main():
                 if direction is None:
                     break
                 vid = next_id[direction]
+                if direction == "UP" and MAX_ID is not None and vid > MAX_ID:
+                    if active["UP"]:
+                        log.info(f"UP 到达设定上限 {MAX_ID}，结束向上探测")
+                    active["UP"] = False
+                    continue
                 if direction == "DOWN" and vid <= 0:
                     active[direction] = False
                     continue

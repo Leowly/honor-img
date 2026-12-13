@@ -59,7 +59,7 @@ jobs:
           set -e
           python3 -c "import json;print('待解析包数', len(json.load(open('packages.json'))))"
           python3 src/honor_img/kernel_index.py \
-            --packages packages.json --out kernel-shard-${{ matrix.shard }}.json \
+            --packages packages.json --out kernel-shard-${{ matrix.shard }}.json --existing versionID-kernel.json \
             --shard ${{ matrix.shard }} --shards 4 \
             --rate "$KRATE" --workers "$WORKERS" \
             ${{ inputs.force && '--force' || '' }}

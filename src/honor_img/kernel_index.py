@@ -169,11 +169,12 @@ def query_single(vid):
     print(f"v{vid} => {kver or '未提取到内核版本'}")
 
 
-def batch_from_packages(pkg_path, out_path):
+def batch_from_packages(pkg_path, out_path, existing_path=None):
     pkgs = json.load(open(pkg_path, encoding="utf-8"))
     existing = {}
-    if os.path.exists(out_path):
-        for row in json.load(open(out_path, encoding="utf-8")):
+    src = existing_path or out_path
+    if os.path.exists(src):
+        for row in json.load(open(src, encoding="utf-8")):
             if "versionID" in row:
                 existing[row["versionID"]] = row
 
@@ -258,6 +259,7 @@ def main():
     ap.add_argument("--id", type=int, help="单查指定 versionID，不写任何文件")
     ap.add_argument("--packages", default="packages.json", help="输入的 packages.json 路径")
     ap.add_argument("--out", default="versionID-kernel.json", help="输出 JSON 路径")
+    ap.add_argument("--existing", default="versionID-kernel.json", help="已解析结果来源：读这个文件判断哪些包可以跳过（默认 versionID-kernel.json）")
     ap.add_argument("--rate", type=float, default=1.0, help="每秒启动多少个全量包解析任务（默认 1.0；任务内部 HTTP 请求不再额外限速）")
     ap.add_argument("--workers", type=int, default=24, help="同时在跑的任务上限（默认 24，防线程膨胀把 CPU/内存吃满）")
     ap.add_argument("--shard", type=int, default=0, help="当前分片编号（0 起）")
@@ -273,7 +275,7 @@ def main():
     if args.id:
         query_single(args.id)
     else:
-        batch_from_packages(args.packages, args.out)
+        batch_from_packages(args.packages, args.out, args.existing)
 
 
 if __name__ == "__main__":
