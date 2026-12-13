@@ -1,12 +1,17 @@
-# HonorOtaFinder
+# honor-img
 
 荣耀官方 CDN（`update-mobile.hihonorcdn.com` / `update.hihonorcdn.com`）全量固件索引、远程单分区提取（无需下载完整 9 GB 压缩包）与内核构建版本检索工具集。
 
-在线站点：<https://lovelisy.github.io/honor-img/>（筛选 / 排序 / 详情 / 直链下载）
-
-两条独立工作流：**HonorCdnFinder**（CDN 扫描，`honor-cdn-finder.yml`）与 **Kernel index**（内核补全，`kernel.yml`），后者由前者在扫描成功后自动触发。
-
 > 依赖说明：所有脚本均只使用 Python 标准库与系统 `curl`，配合 `uv run` 可零依赖直接运行。
+
+---
+
+## 在线站点与自动化
+
+- 站点：<https://lovelisy.github.io/honor-img/>，数据源就是本仓库的 `packages.json` 与 `versionID-kernel.json`，前端在 `web/index.html`，构建脚本在 `web/build.py`
+- `HonorCdnFinder`（`.github/workflows/honor-cdn-finder.yml`）：扫描 CDN → 构建站点 → 提交索引 → 上传 db artifact → 触发内核补全
+- `Nightly`（`.github/workflows/nightly.yml`）：纯定时器，只负责 dispatch 上面的 HonorCdnFinder；档位按北京 22/00/03/06 点冗余，是否真扫由 `scan-state.json` 的 20 小时间隔决定
+- `Kernel index`（`.github/workflows/kernel.yml`）：4 分片并行提取内核构建号，合并后发布
 
 ---
 
@@ -15,28 +20,15 @@
 ```text
 honor-img/
 ├── src/honor_img/
-│   ├── crawler.py             # 扫描 versionId 区间，过滤出全量包并写 SQLite 底库与 packages.json
-│   ├── kernel_index.py        # 内存提取内核构建字符串，批量/分片维护 versionID-kernel.json
-│   ├── adb_device.py          # 用 adb 读 prop + uname 反查设备对应的全量包
-│   ├── fetch_boot.py          # HTTP Range 远程单抽 boot.img / init_boot.img
-│   ├── find_version_kernel.py # 按系统版本补全内核索引并按内核构建号筛选
-│   ├── find_max.py            # 探测当前 CDN 的最高 versionId
-│   ├── clash_pool.py          # 可选：Clash 订阅转每节点一个本地端口的 mihomo 配置
-│   └── proxy_pool.py          # 可选：代理轮询与代理列表读取
-├── web/
-│   ├── index.html             # HonorOtaFinder 单文件前端（筛选 / 排序 / 详情 / 直链下载）
-│   ├── build.py               # 由 db 与 json 生成 site/ 静态站点
-│   ├── prepare_db.py          # 从上一轮 honor-db-* artifact 恢复数据库状态
-│   ├── seed_db.py             # 无 db 时从 packages.json 重建最小底库
-│   └── merge_kernel.py        # 合并多分片内核结果，按 versionID 取并集
-├── .github/workflows/
-│   ├── honor-cdn-finder.yml   # 「HonorCdnFinder」：CDN 扫描 → 建站 → 提交索引 → 上传 db artifact → 触发内核
-│   └── kernel.yml             # 「Kernel index」：4 分片补全内核 → merge 发布
-├── honor_firmwares.db         # SQLite 底库（packages 表 + scanned_ids 探测记录，含断点续传）
-├── packages.json              # 干净全量主包列表（按构建去重）
-├── versionID-kernel.json      # versionID → 内核版本索引
-├── blocked.json               # 3 轮重试仍失败的 versionId，下一轮优先补扫
-└── site/                      # build.py 产物，发布到 gh-pages
+│   ├── crawler.py        # 扫描 versionId 区间，过滤并建立全量包 SQLite 索引与 packages.json
+│   ├── clash_pool.py     # 可选：把 Clash 订阅转成每节点一个本地端口的 mihomo 配置
+│   ├── proxy_pool.py     # 可选：代理轮询与代理列表读取
+│   ├── fetch_boot.py     # 通过 HTTP Range 远程单抽 boot.img / init_boot.img
+│   ├── kernel_index.py   # 纯内存提取内核构建字符串，批量维护 versionID-kernel.json
+│   └── find_version_kernel.py # 按系统版本补全内核索引，并按内核构建号筛选下载链接
+├── honor_firmwares.db    # crawler.py 生成的 SQLite 底库（含断点续传记录）
+├── packages.json         # crawler.py 导出的干净全量主包列表（按构建去重；仅保留内核提取所需字段）
+└── versionID-kernel.json # kernel_index.py 生成的内核版本索引
 ```
 
 ---
@@ -218,26 +210,3 @@ for r in json.load(open('versionID-kernel.json', encoding='utf-8')):
         print('  url:', urls.get(r['versionID'], ''))
 "
 ```
-
-## 5. `adb_device.py` —— 用 adb 反查本机对应的全量包
-
-插上手机（开启 USB 调试、弹窗点“允许”），一条命令就能看到这台机器当前版本对应的全量包，以及同机型的其它候选版本。只依赖 `adb` 命令和标准库。
-
-```bash
-# 联网取线上 packages.json，自动选第一台设备
-uv run honor-adb
-
-# 多设备时指定序列号；也可以完全离线用本地文件
-uv run honor-adb --serial ABC123 --packages ./packages.json --kernel ./versionID-kernel.json
-
-# 机器可读输出，便于脚本/前端调用
-uv run honor-adb --json
-```
-
-输出内容：
-
-- 设备信息：机型名、型号、产品名、MagicOS 版本、版本号、Android/SDK、安全补丁、内核版本（`uname -r`）
-- 候选全量包：按“同型号 + 版本一致”加权排序，`★` 表示与你机器当前版本号完全一致的那一条，直接给出 `versionID`、体积、下载链接
-- 内核反查：拿 `uname -r` 去 `versionID-kernel.json` 里匹配，列出同内核的其它 versionID
-
-匹配规则很轻：先把设备 prop（`ro.product.model` / `ro.product.name` / `ro.product.device` / `ro.build.product`）与包的 `model` 做前缀比对，再叠加版本号完全一致的加分，所以 `LYN-AN00` 会命中 `LYN-LGRP7-CHN 9.0.0.235(SP1)` 这类同族包。

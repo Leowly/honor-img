@@ -11,7 +11,6 @@ dependencies = []
 
 [project.scripts]
 honor-img = "honor_img:main"
-honor-adb = "honor_img.adb_device:main"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]

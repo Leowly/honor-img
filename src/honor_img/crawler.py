@@ -2,7 +2,6 @@ import argparse
 import concurrent.futures
 import http.client
 import json
-import os
 import logging
 import queue
 import re
@@ -32,7 +31,7 @@ BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101
 # 而 curl UA 返回 404 NoSuchKey；若 curl UA 被拦，再回退浏览器 UA。
 XML_UA = UA
 DB_PATH = "honor_firmwares.db"
-# packages.json 输出字段与上游原版完全一致（honor-ota-img/honor-img）；数据库仍保存完整字段。
+# packages.json 只保留内核提取和 versionID-kernel 维护所需字段；数据库仍保存完整字段。
 EXPORT_FIELDS = ("version_id", "model", "version", "url", "payload_offset", "metadata_size")
 
 logging.basicConfig(
@@ -49,7 +48,6 @@ NEXT_REQ_TIME: dict[str | None, float] = {}
 REQ_INTERVAL = 0.1  # 默认每秒 10 个请求，main() 会按 --rate 覆盖
 PROXY_POOL: ProxyPool | None = None
 PROXY_SCAN = False  # main() 在启用代理池时默认置 True；--no-proxy-scan 可关闭
-MAX_ID = None  # UP 方向探测上限（--max-id）
 STATS_MODE = False  # --stats：只保留每秒汇总，抑制逐包 [FULL] 和 403 日志
 RECHECK_404_DAYS = 7  # 404 记录多久后允许重查，main() 会按 --recheck-404-days 覆盖
 
@@ -456,7 +454,6 @@ def main():
     ap.add_argument("--rate", type=float, default=10.0, help="每秒最多发起多少次 HTTP 请求；启用代理池后为每个节点各自的速率（默认 10.0）")
     ap.add_argument("--stats", action="store_true", help="每秒打印一次吞吐：包/s、full包/s、404包/s、403包/s")
     ap.add_argument("--stop-404", type=int, default=2000, help="连续多少个404停止该方向")
-    ap.add_argument("--max-id", type=int, default=None, help="UP 方向探测上限：versionId 超过它就停止向上（默认不限，只靠 stop-404 刹车）")
     ap.add_argument("--recheck-404-days", type=int, default=7, help="404 记录多少天后允许重查（默认 7 天）")
     ap.add_argument("--export", default="packages.json", help="导出JSON路径")
     ap.add_argument("--export-only", action="store_true", help="仅从数据库导出JSON不扫描")
@@ -471,8 +468,7 @@ def main():
     ap.add_argument("--proxy-check-id", type=int, default=None, help=argparse.SUPPRESS)  # 兼容旧参数：作为额外存在 ID
     args = ap.parse_args()
 
-    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE, RECHECK_404_DAYS, MAX_ID
-    MAX_ID = args.max_id
+    global REQ_INTERVAL, PROXY_POOL, PROXY_SCAN, HOST, CONTENT_HOST, STATS_MODE, RECHECK_404_DAYS
     REQ_INTERVAL = 1.0 / max(args.rate, 0.1)
     STATS_MODE = args.stats
     RECHECK_404_DAYS = max(1, args.recheck_404_days)
@@ -533,7 +529,6 @@ def main():
     uncommitted = 0
     processed = 0
     stats = {"404": 0, "200": 0, "full": 0, "full_skip": 0, "err": 0}
-    FAILED = set()
     last_progress = time.time()
     rate_lock = threading.Lock()
     rates = {"total": 0, "full": 0, "404": 0, "403": 0}
@@ -575,68 +570,6 @@ def main():
         ).fetchone()
         return row is not None
 
-    def retry_ids(ids, rounds=3):
-        """把一批失败 ID 重新探一遍，成功的照常入库，返回仍失败的。"""
-        still = list(ids)
-        for rnd in range(1, rounds + 1):
-            nxt = []
-            for vid in still:
-                try:
-                    _, status, xml = fetch_xml(vid)
-                except Exception:
-                    nxt.append(vid)
-                    continue
-                if status in (200, 404):
-                    recheck = (datetime.now(timezone.utc) + timedelta(days=RECHECK_404_DAYS)).strftime("%Y-%m-%d %H:%M:%S") if status == 404 else None
-                    db.execute(
-                        """
-                        INSERT INTO scanned_ids (version_id, status, recheck_after, updated_at)
-                        VALUES (?, ?, ?, CURRENT_TIMESTAMP)
-                        ON CONFLICT(version_id) DO UPDATE SET
-                            status = excluded.status,
-                            recheck_after = excluded.recheck_after,
-                            updated_at = CURRENT_TIMESTAMP
-                        """,
-                        (vid, status, recheck),
-                    )
-                    if status == 200 and "<packageType>full</packageType>" in xml and "<packageSolution>base</packageSolution>" in xml:
-                        try:
-                            pkg = parse_full_base(vid, xml)
-                            db.execute("""
-                                INSERT OR REPLACE INTO packages (
-                                    version_id, model, version, base_version, package_type, solution,
-                                    sdk, patch, spath, size, sha256, payload_offset, metadata_size, url
-                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                            """, pkg)
-                            log.info(f"[FULL-RETRY] v{pkg[0]} | {pkg[1]} {pkg[2]}")
-                        except Exception as e:
-                            nxt.append(vid)
-                            log.warning(f"v{vid} 补扫解析失败: {e}")
-                else:
-                    nxt.append(vid)
-            db.commit()
-            still = nxt
-            log.info(f"补扫第 {rnd} 轮：仍未成功 {len(still)} 个")
-            if not still:
-                break
-            time.sleep(1.5 * rnd)
-        return still
-
-    # 上一轮遗留的失败 ID 先补一遍
-    if os.path.exists("blocked.json"):
-        try:
-            prev = [int(x) for x in json.load(open("blocked.json", encoding="utf-8"))]
-        except Exception:
-            prev = []
-        if prev:
-            log.info(f"上轮遗留 {len(prev)} 个失败 ID，先补扫")
-            left = retry_ids(prev, 2)
-            if left:
-                with open("blocked.json", "w", encoding="utf-8") as f:
-                    json.dump(sorted(left), f)
-            else:
-                os.remove("blocked.json")
-
     def report_rates():
         while not rate_stop.wait(1.0):
             with rate_lock:
@@ -657,11 +590,6 @@ def main():
                 if direction is None:
                     break
                 vid = next_id[direction]
-                if direction == "UP" and MAX_ID is not None and vid > MAX_ID:
-                    if active["UP"]:
-                        log.info(f"UP 到达设定上限 {MAX_ID}，结束向上探测")
-                    active["UP"] = False
-                    continue
                 if direction == "DOWN" and vid <= 0:
                     active[direction] = False
                     continue
@@ -698,11 +626,6 @@ def main():
                     rates["full"] += 1
 
             is_full = status == 200 and "<packageType>full</packageType>" in xml
-            # 高位区间 CDN 会对不存在的 ID 回 200 + 残缺 filelist（只有 ota.bin，
-            # 没有 packageType），这种响应不能当成"这个 ID 存在"，否则 streak
-            # 永远清不到 0，向上扫描就会一路探到天上。只有带 packageType 的
-            # 200 才算真实存在的包（含增量包）。
-            has_type = status == 200 and "<packageType>" in (xml or "")
             if status == 404:
                 stats["404"] += 1
                 log.debug(f"[404] v{vid}")
@@ -724,22 +647,17 @@ def main():
                         log.debug(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
                     else:
                         stats["200"] += 1
-                        log.debug(f"[200] v{vid} 非 full" + ("" if has_type else "（残缺响应，无 packageType）"))
+                        log.debug(f"[200] v{vid} 非 full")
             else:
                 stats["err"] += 1
-                FAILED.add(vid)
                 if status == 403 and STATS_MODE:
                     log.debug(f"[ERR] v{vid} status=403")
                 else:
                     log.warning(f"[ERR] v{vid} status={status}")
 
-            # 残缺的 200（无 packageType）按「本次没有包」入库，并留着 7 天后重查；
-            # 记成 200 会让它永远不再被扫，万一以后真上线就漏了。
-            blank_200 = status == 200 and not has_type
-            if status == 404 or status == 200:
-                recorded = 404 if blank_200 else 200
+            if status in (200, 404):
                 recheck_after = None
-                if recorded == 404:
+                if status == 404:
                     recheck_after = (
                         datetime.now(timezone.utc) + timedelta(days=RECHECK_404_DAYS)
                     ).strftime("%Y-%m-%d %H:%M:%S")
@@ -752,7 +670,7 @@ def main():
                         recheck_after = excluded.recheck_after,
                         updated_at = CURRENT_TIMESTAMP
                     """,
-                    (vid, recorded, recheck_after),
+                    (vid, status, recheck_after),
                 )
                 uncommitted += 1
             if pkg is not None:
@@ -770,6 +688,10 @@ def main():
                 uncommitted = 0
 
             # 按 ID 顺序推进连续 404 计数，避免乱序结果误判
+            # 唯一的本地改动（其余与上游一致）：判定「有包」要求真的拿到 full 包。
+            # 上游只在 404 时计数、200 时清零，但高位区间 CDN 会对大量不存在的 ID
+            # 回 200（残缺 filelist 或别处的增量包），streak 被反复清零，
+            # 于是每天自动扫描会从最高版本一路空扫到 100 万才停（实测 4 分 40 秒）。
             results_map[vid] = (status, pkg is not None)
             pending_q = pending_ids[direction]
             while pending_q and pending_q[0] in results_map:
@@ -778,27 +700,10 @@ def main():
                 if old_status == 200 and old_has_full:
                     streak[direction] = 0
                 else:
-                    # 「没有包」包括：404、403、200 但残缺（无 packageType）、
-                    # 以及 200 但只是增量包。实测高位区间 CDN 会对大量不存在的 ID
-                    # 回 200 + 某个增量包的 filelist，若把这种也当成"存在"，
-                    # streak 永远清不到 0，向上扫描会一路探到天上（曾扫到 100 万）。
                     streak[direction] += 1
                     if streak[direction] >= args.stop_404 and active[direction]:
                         active[direction] = False
                         log.info(f"[{direction}] 连续 {streak[direction]} 个 ID 没有新的 full 包，停止该方向。")
-        if FAILED:
-            log.info(f"收尾补扫 {len(FAILED)} 个失败 ID")
-            left = retry_ids(sorted(FAILED), 3)
-            try:
-                if left:
-                    with open("blocked.json", "w", encoding="utf-8") as f:
-                        json.dump(sorted(left), f)
-                    log.info(f"未解决的 {len(left)} 个 ID 写入 blocked.json（下轮开跑先补它们）")
-                elif os.path.exists("blocked.json"):
-                    os.remove("blocked.json")
-                    log.info("本轮没有遗留失败 ID，已清掉 blocked.json")
-            except Exception as e:
-                log.warning(f"blocked.json 写入失败: {e}")
     except KeyboardInterrupt:
         log.info("收到中断信号，正在保存并导出当前成果...")
     finally:
