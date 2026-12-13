@@ -6,3 +6,4 @@ backups/
 .tmp-honor-*/
 .clash-pool/
 proxies.txt
+site/

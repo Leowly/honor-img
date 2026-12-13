@@ -1,0 +1,92 @@
+name: scan
+
+# 每天增量：从库里最新的 versionId 往上追新；
+# 每周日全量重扫一遍 250,000 → 1,050,000 的区间，捡回之前漏掉的包。
+# 扫完补内核 → 生成 Web 页 → 发布 Pages。
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "全量重扫（忽略增量）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore crawler db
+        uses: actions/cache@v4
+        with:
+          path: honor_firmwares.db
+          key: db-${{ github.run_id }}
+          restore-keys: db-
+
+      - name: Crawl
+        run: |
+          set -e
+          TOP=$(python3 -c "import json;d=json.load(open('packages.json'));print(max(x['version_id'] for x in d))")
+          echo "库里最高 versionId: $TOP"
+          if [ "${{ github.event.inputs.full }}" = "true" ] || [ "$(date -u +%u)" = "7" ]; then
+            echo "全量重扫 250000 → 1050000"
+            python3 src/honor_img/crawler.py --start 1050000 --stop-404 2000 --rate 40 --export packages.json
+          else
+            echo "增量追新 +$TOP 起"
+            python3 src/honor_img/crawler.py --start "$TOP" --up-only --stop-404 2000 --rate 30 --export packages.json
+          fi
+          python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
+
+      - name: Kernel index
+        run: python3 src/honor_img/kernel_index.py --packages packages.json --out versionID-kernel.json --rate 8
+
+      - name: Build site
+        run: python3 web/build.py
+
+      - name: Commit index
+        run: |
+          git config user.name "honor-img-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add packages.json versionID-kernel.json
+          git diff --cached --quiet || git commit -m "data: $(date -u +%FT%TZ) $(python3 -c "import json;print(json.load(open('packages.json')).__len__())") packages"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v4
+
+      - name: Summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json, os
+          if os.path.exists("site/packages.json"):
+              d = json.load(open("site/packages.json"))
+              print("| 项 | 值 |\n|---|---|")
+              print("| 全量包 | %s |" % d["count"])
+              print("| 机型 | %s |" % d["models"])
+              print("| 内核已解析 | %s |" % d["kernel_resolved"])
+              print("| 最高 id | %s |" % d["head_id"])
+          else:
+              print("no site/packages.json")
+          PY
