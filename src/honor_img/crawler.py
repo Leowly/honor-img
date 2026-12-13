@@ -221,7 +221,7 @@ def fetch_xml(vid):
                     log.warning(f"v{vid} 404 响应不可信（代理），换节点重试 ({attempt + 1}/{attempts})")
                 else:
                     last_status = status
-                    if status == 403 and STATS_MODE:
+                    if status == 403:
                         log.debug(f"v{vid} HTTP 403（代理），换节点重试 ({attempt + 1}/{attempts})")
                     elif attempt + 1 < 3:
                         log.debug(f"v{vid} HTTP {status}（代理），换节点重试 ({attempt + 1}/{attempts})")
@@ -242,7 +242,7 @@ def fetch_xml(vid):
                     log.warning(f"v{vid} HTTP {resp.status} 响应内容异常，退避重试 ({attempt + 1}/{attempts})")
                 else:
                     last_status = resp.status
-                    if resp.status == 403 and STATS_MODE:
+                    if resp.status == 403:
                         log.debug(f"v{vid} HTTP 403，退避重试 ({attempt + 1}/{attempts})")
                     elif attempt + 1 < 3:
                         log.debug(f"v{vid} HTTP {resp.status}，退避重试 ({attempt + 1}/{attempts})")
