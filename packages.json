@@ -88376,6 +88376,14 @@
     "metadata_size": 358248
   },
   {
+    "version_id": 283644,
+    "model": "ELZ-LGRPG3-CHN",
+    "version": "8.0.0.100(log)",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v283644/f1/full/update_full_base.zip",
+    "payload_offset": 829,
+    "metadata_size": 243400
+  },
+  {
     "version_id": 283634,
     "model": "ELZ-LGRPG3-CHN",
     "version": "8.0.0.100",
@@ -88488,6 +88496,14 @@
     "metadata_size": 216372
   },
   {
+    "version_id": 282689,
+    "model": "RKY-LGRP10-OVS",
+    "version": "6.1.0.253",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282689/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 216372
+  },
+  {
     "version_id": 282684,
     "model": "RKY-LGRP10-OVS",
     "version": "6.1.0.252",
@@ -88534,5 +88550,213 @@
     "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v282620/f1/full/update_full_base.zip",
     "payload_offset": 828,
     "metadata_size": 304773
+  },
+  {
+    "version_id": 282536,
+    "model": "GDI-LGRP5-CHN",
+    "version": "7.2.0.139",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282536/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 286812
+  },
+  {
+    "version_id": 282269,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282269/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286570
+  },
+  {
+    "version_id": 282267,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282267/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286529
+  },
+  {
+    "version_id": 282265,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282265/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286659
+  },
+  {
+    "version_id": 282263,
+    "model": "ELZ-LGRP1-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282263/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286457
+  },
+  {
+    "version_id": 282261,
+    "model": "ELZ-LGRP1-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282261/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286416
+  },
+  {
+    "version_id": 282259,
+    "model": "ELZ-LGRP1-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282259/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286546
+  },
+  {
+    "version_id": 282250,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282250/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 301769
+  },
+  {
+    "version_id": 282248,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282248/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 301728
+  },
+  {
+    "version_id": 282246,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282246/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 301858
+  },
+  {
+    "version_id": 282244,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282244/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286570
+  },
+  {
+    "version_id": 282242,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282242/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286529
+  },
+  {
+    "version_id": 282240,
+    "model": "ELZ-LGRP3-CHN",
+    "version": "7.0.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282240/f1/full/update_full_combine.zip",
+    "payload_offset": 775,
+    "metadata_size": 286659
+  },
+  {
+    "version_id": 282143,
+    "model": "VNE-LGRP10-OVS",
+    "version": "6.1.0.287",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282143/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 210362
+  },
+  {
+    "version_id": 282138,
+    "model": "FNE-LGRP2-OVS",
+    "version": "7.1.0.309",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282138/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 286037
+  },
+  {
+    "version_id": 282118,
+    "model": "REA-LGRP2-OVS",
+    "version": "7.1.0.197",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282118/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 304773
+  },
+  {
+    "version_id": 282081,
+    "model": "PGT-LGRP2-OVS",
+    "version": "7.1.0.205",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v282081/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 317535
+  },
+  {
+    "version_id": 281949,
+    "model": "MGI-LGRP1-CHN",
+    "version": "7.0.0.135",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281949/f1/full/update_full_combine.zip",
+    "payload_offset": 774,
+    "metadata_size": 319384
+  },
+  {
+    "version_id": 281947,
+    "model": "MGI-LGRP1-CHN",
+    "version": "7.0.0.135",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281947/f1/full/update_full_combine.zip",
+    "payload_offset": 774,
+    "metadata_size": 319237
+  },
+  {
+    "version_id": 281872,
+    "model": "LLY-LGRP10-OVS",
+    "version": "7.2.0.134",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281872/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 231499
+  },
+  {
+    "version_id": 281821,
+    "model": "VER-LGRPG1-CHN",
+    "version": "7.2.0.131(SP51)",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281821/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 358341
+  },
+  {
+    "version_id": 281818,
+    "model": "CLK-LGRP10-OVS",
+    "version": "7.2.0.153",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281818/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 225244
+  },
+  {
+    "version_id": 281532,
+    "model": "REA-LGRP1-CHN",
+    "version": "7.1.0.189",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281532/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301664
+  },
+  {
+    "version_id": 281427,
+    "model": "LGE-LGRPG1-CHN",
+    "version": "8.0.0.103(SP7)",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281427/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 269615
+  },
+  {
+    "version_id": 281423,
+    "model": "LGS-LGRPG1-CHN",
+    "version": "8.0.0.103(SP7)",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281423/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 269378
+  },
+  {
+    "version_id": 281388,
+    "model": "GIA-LGRP1-CHN",
+    "version": "7.0.0.203",
+    "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v281388/f1/full/update_full_base.zip",
+    "payload_offset": 772,
+    "metadata_size": 239938
   }
 ]
