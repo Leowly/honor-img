@@ -17,6 +17,10 @@ on:
         description: "同时解析的包数上限（防 CPU/内存打满）"
         type: number
         default: 16
+      force:
+        description: "强制重解全部内核（默认只补缺失和空内核的）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,12 +49,14 @@ jobs:
         env:
           KRATE: ${{ inputs.rate || 8 }}
           WORKERS: ${{ inputs.workers || 16 }}
+          FORCE: ${{ inputs.force }}
         run: |
           set -e
           python3 -c "import json;print('待解析包数', len(json.load(open('packages.json'))))"
           python3 src/honor_img/kernel_index.py \
             --packages packages.json --out versionID-kernel.json \
-            --rate "$KRATE" --workers "$WORKERS"
+            --rate "$KRATE" --workers "$WORKERS" \
+            ${{ inputs.force && '--force' || '' }}
           python3 -c "import json;d=json.load(open('versionID-kernel.json'));print('内核条目',len(d),'| 已解析',sum(1 for x in d if x.get('kernel')))"
 
       - name: Build site
