@@ -111,8 +111,15 @@ jobs:
           git add packages.json versionID-kernel.json
           git diff --cached --quiet && exit 0
           git commit -m "data: $(date -u +%FT%TZ) $(python3 -c "import json;print(len(json.load(open('packages.json'))))") packages"
-          git pull --rebase --autostash -q || true
-          git push
+          for i in 1 2 3 4; do
+            git fetch -q origin master
+            if ! git rebase --autostash origin/master; then
+              git rebase --abort || true
+              git merge -X ours -m "merge: 保留本次扫描结果" origin/master || true
+            fi
+            if git push -q; then echo "pushed"; break; fi
+            sleep 5
+          done
 
       - uses: actions/upload-pages-artifact@v3
         with:
