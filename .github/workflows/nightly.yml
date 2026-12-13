@@ -1,18 +1,53 @@
 name: Nightly
 
-# 纯定时器：只负责按档位 dispatch HonorCdnFinder，不做任何扫描逻辑。
+# 纯调度器：只负责按档位 dispatch HonorCdnFinder，不做任何扫描逻辑。
 # 拆出来的原因：
-#   1. GitHub 的 schedule 会漂移几小时甚至偶发跳过，所以这里放多档冗余，
-#      真正的"每天只扫一次"由 HonorCdnFinder 的 Should run（20h gate）保证；
-#   2. HonorCdnFinder 是 350 分钟的大 job，不再绑定 schedule，改时间/档位
-#      只动这个文件，不碰主工作流的历史、超时与并发配置。
-# 档位按 UTC 写，注释是对应的北京时间。
+#   1. GitHub 的 schedule 会漂移几小时甚至偶发跳过，HonorCdnFinder 内嵌的
+#      20h gate 才是"每天只扫一次"的真正保证；
+#   2. HonorCdnFinder 是长 job，不绑 schedule，改时段只动这个小文件。
+#
+# 定时触发：固定 force=false，交给 20h gate 判断要不要真扫。
+# 手动触发：下面所有参数都补全并可透传，等同于完整控制一次扫描。
 
 on:
   schedule:
-    # 临时测试档：20:30 UTC = 北京 04:30，验证完改回 0 16 * * *（北京 00:00）
-    - cron: "30 20 * * *"
-  workflow_dispatch:        # 手动验证调度链路用
+    - cron: "0 16 * * *"   # 北京 00:00（唯一时段）
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "忽略 20h 间隔立即扫描（定时固定关；手动默认关，可打开）"
+        type: boolean
+        default: false
+      mode:
+        description: "扫描方式"
+        type: choice
+        default: incremental
+        options:
+          - incremental
+          - up
+          - down
+          - both
+          - full
+      start:
+        description: "起始 versionId（留空=自动）"
+        type: string
+        default: ""
+      rate:
+        description: "每秒请求数（越大越快，403 越多）"
+        type: number
+        default: 200
+      stop_404:
+        description: "连续多少个 ID 没有新的 full 包就停止"
+        type: number
+        default: 3000
+      recheck_404_days:
+        description: "404 记录多少天后允许重查"
+        type: number
+        default: 7
+      skip_crawl:
+        description: "跳过扫描，只重建前端并发布"
+        type: boolean
+        default: false
 
 permissions:
   actions: write            # dispatch 其它工作流
@@ -32,14 +67,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REF: ${{ github.event.repository.default_branch }}
+          FORCE: ${{ inputs.force || 'false' }}
+          MODE: ${{ inputs.mode || 'incremental' }}
+          START: ${{ inputs.start || '' }}
+          RATE: ${{ inputs.rate || '200' }}
+          STOP404: ${{ inputs.stop_404 || '3000' }}
+          RECHECK: ${{ inputs.recheck_404_days || '7' }}
+          SKIP: ${{ inputs.skip_crawl || 'false' }}
         run: |
           set -e
-          echo "向 $REF 的 honor-cdn-finder.yml 发起 dispatch（force=false，交给 20h gate 判断）"
+          echo "向 $REF 的 honor-cdn-finder.yml 发起 dispatch"
+          echo "force=$FORCE mode=$MODE start=$START rate=$RATE stop_404=$STOP404 recheck=$RECHECK skip_crawl=$SKIP"
           # 不 checkout，所以用 gh api 而不是 gh workflow run：
           # 后者会在当前目录探测 git 仓库，无 .git 时直接报 "not a git repository"
           gh api -X POST \
             "repos/$GITHUB_REPOSITORY/actions/workflows/honor-cdn-finder.yml/dispatches" \
-            -f "ref=$REF" -f "inputs[force]=false" --silent
+            -f "ref=$REF" \
+            -f "inputs[force]=$FORCE" \
+            -f "inputs[mode]=$MODE" \
+            -f "inputs[start]=$START" \
+            -f "inputs[rate]=$RATE" \
+            -f "inputs[stop_404]=$STOP404" \
+            -f "inputs[recheck_404_days]=$RECHECK" \
+            -f "inputs[skip_crawl]=$SKIP" \
+            --silent
           sleep 5
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/honor-cdn-finder.yml/runs?per_page=3" \
             --jq '.workflow_runs[] | "\(.id) \(.event) \(.status) \(.conclusion // "-") \(.created_at)"'
