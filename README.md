@@ -202,7 +202,7 @@ for r in json.load(open('versionID-kernel.json', encoding='utf-8')):
 "
 ```
 
-## 4. `adb_device.py` —— 用 adb 反查本机对应的全量包
+## 5. `adb_device.py` —— 用 adb 反查本机对应的全量包
 
 插上手机（开启 USB 调试、弹窗点“允许”），一条命令就能看到这台机器当前版本对应的全量包，以及同机型的其它候选版本。只依赖 `adb` 命令和标准库。
 
