@@ -221,6 +221,8 @@ def fetch_xml(vid):
                     last_status = status
                     if status == 403 and STATS_MODE:
                         log.debug(f"v{vid} HTTP 403（代理），换节点重试 ({attempt + 1}/{attempts})")
+                    elif attempt + 1 < 3:
+                        log.debug(f"v{vid} HTTP {status}（代理），换节点重试 ({attempt + 1}/{attempts})")
                     else:
                         log.warning(f"v{vid} HTTP {status}（代理），换节点重试 ({attempt + 1}/{attempts})")
             else:
@@ -240,14 +242,22 @@ def fetch_xml(vid):
                     last_status = resp.status
                     if resp.status == 403 and STATS_MODE:
                         log.debug(f"v{vid} HTTP 403，退避重试 ({attempt + 1}/{attempts})")
+                    elif attempt + 1 < 3:
+                        log.debug(f"v{vid} HTTP {resp.status}，退避重试 ({attempt + 1}/{attempts})")
                     else:
                         log.warning(f"v{vid} HTTP {resp.status}，退避重试 ({attempt + 1}/{attempts})")
         except Exception as e:
             last_status = -1
             if proxy is not None:
-                log.warning(f"v{vid} 代理请求异常: {e}，换节点重试 ({attempt + 1}/{attempts})")
+                if attempt + 1 < 3:
+                    log.debug(f"v{vid} 代理请求异常: {e}，换节点重试 ({attempt + 1}/{attempts})")
+                else:
+                    log.warning(f"v{vid} 代理请求异常: {e}，换节点重试 ({attempt + 1}/{attempts})")
             else:
-                log.warning(f"v{vid} 请求异常: {e}，重置连接 ({attempt + 1}/{attempts})")
+                if attempt + 1 < 3:
+                    log.debug(f"v{vid} 请求异常: {e}，重置连接 ({attempt + 1}/{attempts})")
+                else:
+                    log.warning(f"v{vid} 请求异常: {e}，重置连接 ({attempt + 1}/{attempts})")
                 try:
                     tls.conn.close()
                 except Exception:
@@ -634,7 +644,7 @@ def main():
                         else:
                             reason = "未通过过滤"
                         stats["full_skip"] += 1
-                        log.debug(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
+                        log.warning(f"[FULL-SKIP] v{vid} | solution={sol or '空'} | {size / 1e9:.2f}GB | spath={spath or '空'} | {reason}")
                     else:
                         stats["200"] += 1
                         log.debug(f"[200] v{vid} 非 full")
