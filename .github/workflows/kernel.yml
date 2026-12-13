@@ -1,4 +1,4 @@
-name: kernel
+name: Kernel index
 
 # 扫描（scan）跑完并提交 packages.json 之后，自动接着补全内核信息并重建站点。
 # 也可以手动触发，只跑内核这一步。
