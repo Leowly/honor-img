@@ -18,9 +18,9 @@ on:
           - both
           - full
       start:
-        description: "起始 versionId（留空=从头按方式默认）"
+        description: "起始 versionId（留空=按方式默认；已有全量包从 281343 开始）"
         type: string
-        default: "200000"
+        default: "281343"
       rate:
         description: "每秒请求数（越大越快，403 越多）"
         type: number
@@ -76,7 +76,7 @@ jobs:
           echo "库里最高 versionId: $TOP"
           case "$MODE" in
             incremental) S=${START:-$TOP}; FLAGS="--up-only" ;;
-            up)          S=${START:-200000}; FLAGS="--up-only" ;;
+            up)          S=${START:-281343}; FLAGS="--up-only" ;;
             down)        S=${START:-$TOP}; FLAGS="" ;;
             both)        S=${START:-$TOP}; FLAGS="--both" ;;
             full)        S=${START:-1050000}; FLAGS="" ;;
