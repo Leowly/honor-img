@@ -6,7 +6,7 @@ name: scan
 
 on:
   schedule:
-    - cron: "0 20 * * *"
+    - cron: "0 16 * * *"   # 每天 00:00 北京时间
   workflow_dispatch:
     inputs:
       full:
