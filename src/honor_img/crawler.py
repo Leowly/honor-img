@@ -68,23 +68,18 @@ def choose_proxy() -> str | None:
     return PROXY_POOL.next()
 
 
-def choose_other_proxy(exclude: set[str]) -> str | None:
-    """轮询取出一个不在 exclude 里的代理；只有一个代理时返回 None。"""
-    if PROXY_POOL is None or len(PROXY_POOL) <= 1:
-        return None
-    for _ in range(len(PROXY_POOL)):
-        proxy = PROXY_POOL.next()
-        if proxy not in exclude:
-            return proxy
-    return None
-
-
 def parse_id_list(text: str) -> list[int]:
     return [int(item) for item in re.split(r"[,\s]+", text.strip()) if item]
 
 
 def is_valid_filelist(xml: str) -> bool:
-    """判断 200 响应是不是完整的包文件列表，而不是 WAF/截断页面。"""
+    """判断 200 响应是不是完整的 filelist，而不是 WAF/截断页面。
+
+    荣耀的 filelist 有两种结构：
+    - 标准包列表：<root><packageType>...</packageType><files><file>...</file></files></root>
+    - 单文件列表：<root><file>...</file></root>（如 update-ota.ufw）
+    这里只判断 XML 是否完整；是否 full/base 由 parse_full_base 再过滤。
+    """
     if not xml or len(xml.strip()) < 20:
         return False
     low = xml.lower()
@@ -92,15 +87,9 @@ def is_valid_filelist(xml: str) -> bool:
         return False
     if "<root" not in low or "</root>" not in low:
         return False
-    if "<packagetype>" in low:
-        return (
-            "</packagetype>" in low
-            and "<packagesolution>" in low
-            and "</packagesolution>" in low
-        )
-    if "<files>" in low:
-        return "</files>" in low and "<file>" in low and "</file>" in low
-    return False
+    # 至少要有一个完整的 <file> 条目；不要求 packageType/packageSolution，
+    # 因为插件包和单文件包也可能返回合法的 200 filelist。
+    return "<file>" in low and "</file>" in low
 
 
 def is_nosuchkey(text: str) -> bool:
@@ -123,17 +112,6 @@ def is_valid_404(text: str) -> bool:
     if "403 forbidden" in low or "access denied" in low:
         return False
     return "404 not found" in low and "<html" in low
-
-
-def fetch_xml_direct(path: str, host: str | None = None) -> tuple[int, bytes]:
-    """独立连接直连取 filelist，用于 404 复核（不占用线程本地 keep-alive 连接）。"""
-    conn = http.client.HTTPConnection(host or HOST, timeout=8)
-    try:
-        conn.request("GET", path, headers={"User-Agent": UA, "Connection": "close"})
-        resp = conn.getresponse()
-        return resp.status, resp.read()
-    finally:
-        conn.close()
 
 
 def init_db(db_path):
@@ -217,48 +195,6 @@ def fetch_xml_via_proxy(proxy, path, host=None, ua=XML_UA):
     return status, body
 
 
-def verify_404(vid, path, first_proxy):
-    """代理返回 404 时，换另一个节点复核；仍不确定再直连 mobile。
-
-    返回 (200, xml) 表示包其实存在，(404, xml) 表示确认不存在，
-    (-1, "") 表示无法确认，调用方不应把该 ID 写入 scanned_ids。
-    """
-    tried = {first_proxy}
-    if PROXY_POOL is not None:
-        for _ in range(min(2, max(0, len(PROXY_POOL) - 1))):
-            proxy = choose_other_proxy(tried)
-            if proxy is None:
-                break
-            tried.add(proxy)
-            try:
-                wait_rate_slot(proxy)
-                status, raw = fetch_xml_via_proxy(proxy, path)
-                text = raw.decode("utf-8", errors="ignore")
-                if status == 200 and is_valid_filelist(text):
-                    log.debug(f"v{vid} 404 复核：节点 {proxy} 返回 200，包存在")
-                    return 200, text
-                if status == 404 and is_valid_404(text):
-                    log.debug(f"v{vid} 404 复核：节点 {proxy} 也返回可信 404")
-                    return 404, text
-            except Exception as e:
-                log.debug(f"v{vid} 404 复核节点 {proxy} 异常: {e}")
-
-    # 最后用直连 mobile 复核。这里故意不用 CONTENT_HOST，确保复核目标独立于代理域名。
-    try:
-        wait_rate_slot(None)
-        status, raw = fetch_xml_direct(path, MOBILE_HOST)
-        text = raw.decode("utf-8", errors="ignore")
-        if status == 200 and is_valid_filelist(text):
-            log.debug(f"v{vid} 404 复核：直连 mobile 返回 200，包存在")
-            return 200, text
-        if status == 404 and is_valid_404(text):
-            log.debug(f"v{vid} 404 复核：直连 mobile 也返回可信 404")
-            return 404, text
-    except Exception as e:
-        log.debug(f"v{vid} 404 复核直连 mobile 异常: {e}")
-    return -1, ""
-
-
 def fetch_xml(vid):
     path = f"/TDS/data/bl/files/v{vid}/f1/full/filelist.xml"
     last_status = -1
@@ -275,17 +211,12 @@ def fetch_xml(vid):
                     if is_valid_filelist(text):
                         return vid, 200, text
                     last_status = -1
-                    log.warning(f"v{vid} 200 XML 不完整（代理），换节点重试 ({attempt + 1}/{attempts})")
+                    log.warning(f"v{vid} 200 响应不是完整 filelist（代理），换节点重试 ({attempt + 1}/{attempts})")
                 elif status == 404:
-                    if not is_valid_404(text):
-                        last_status = -1
-                        log.warning(f"v{vid} 404 响应不可信（代理），换节点重试 ({attempt + 1}/{attempts})")
-                    else:
-                        vstatus, vtext = verify_404(vid, path, proxy)
-                        if vstatus in (200, 404):
-                            return vid, vstatus, vtext
-                        last_status = -1
-                        log.warning(f"v{vid} 404 复核失败，换节点重试 ({attempt + 1}/{attempts})")
+                    if is_valid_404(text):
+                        return vid, 404, text
+                    last_status = -1
+                    log.warning(f"v{vid} 404 响应不可信（代理），换节点重试 ({attempt + 1}/{attempts})")
                 else:
                     last_status = status
                     if status == 403 and STATS_MODE:

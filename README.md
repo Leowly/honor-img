@@ -95,7 +95,7 @@ uv run src/honor_img/crawler.py \
 为避免把节点抖动误记成“包不存在”：
 
 - 启动预检要求 `--proxy-check-existing` 里的 ID 全部返回 `200` 且 XML 完整，`--proxy-check-missing` 里的 ID 全部返回可信 `404`（`NoSuchKey` 或正常 nginx 404），两项都通过才保留节点；默认多测 3 个存在 ID 和 2 个不存在 ID。
-- 代理返回 `404` 时，会换另一个节点复核，仍不确定再直连 `update-mobile`；复核无法确认的 ID 不写 `scanned_ids`，下次会重试。
+- 代理返回 `404` 时，只要响应体通过可信 404 判断（`NoSuchKey` 或正常 nginx 404）就直接记录，不再逐 ID 换节点复核；`403`、超时、XML 不完整等仍不写 `scanned_ids`，下次会重试。
 - `200` 响应必须是完整 XML（含 `packageType/packageSolution` 或 `files/file` 结构），WAF/截断页面不写 `scanned_ids`。
 - `404` 记录默认 7 天后允许重查（`--recheck-404-days`），`200` 记录仍永久跳过。
 

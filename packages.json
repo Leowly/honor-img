@@ -40584,6 +40584,14 @@
     "metadata_size": 248384
   },
   {
+    "version_id": 677537,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.170",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v677537/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374523
+  },
+  {
     "version_id": 677528,
     "model": "CGL-LGRP11-CHN",
     "version": "10.0.0.111(SP2log)",
@@ -40614,5 +40622,4221 @@
     "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v677339/f1/full/update_full_base.zip",
     "payload_offset": 828,
     "metadata_size": 269411
+  },
+  {
+    "version_id": 677332,
+    "model": "VER-LGRP2-OVS",
+    "version": "9.0.0.178",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v677332/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 373374
+  },
+  {
+    "version_id": 677287,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.183",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v677287/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344702
+  },
+  {
+    "version_id": 677270,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.111(SP2log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v677270/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 413088
+  },
+  {
+    "version_id": 677269,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.111(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v677269/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 413069
+  },
+  {
+    "version_id": 676933,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.111(SP9)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676933/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368790
+  },
+  {
+    "version_id": 676660,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.283",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676660/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241399
+  },
+  {
+    "version_id": 676643,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.304",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676643/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 676628,
+    "model": "WDY-LGRP10-OVS",
+    "version": "8.0.0.300",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676628/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217946
+  },
+  {
+    "version_id": 676626,
+    "model": "ABR-LGRP10-OVS",
+    "version": "9.0.0.215",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676626/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 298092
+  },
+  {
+    "version_id": 676535,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.173",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676535/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342927
+  },
+  {
+    "version_id": 676524,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.172",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676524/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374520
+  },
+  {
+    "version_id": 676517,
+    "model": "DNP-LGRP2-OVS",
+    "version": "10.0.0.123",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676517/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374486
+  },
+  {
+    "version_id": 676508,
+    "model": "DNY-LGRP2-OVS",
+    "version": "10.0.0.123",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676508/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342982
+  },
+  {
+    "version_id": 676498,
+    "model": "CRT-LGRP8-OVS",
+    "version": "9.0.0.159",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676498/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 228177
+  },
+  {
+    "version_id": 676493,
+    "model": "CLK-LGRP8-OVS",
+    "version": "9.0.0.165",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676493/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 234702
+  },
+  {
+    "version_id": 676401,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.111(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676401/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384375
+  },
+  {
+    "version_id": 676396,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.111(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676396/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 387994
+  },
+  {
+    "version_id": 676385,
+    "model": "PGT-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676385/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 319614
+  },
+  {
+    "version_id": 676367,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.197",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676367/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363185
+  },
+  {
+    "version_id": 676358,
+    "model": "CLK-LGRP10-OVS",
+    "version": "8.0.0.343",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676358/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 225343
+  },
+  {
+    "version_id": 676280,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.507",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676280/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270688
+  },
+  {
+    "version_id": 676120,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.303",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676120/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 676115,
+    "model": "CLK-LGRP10-OVS",
+    "version": "8.0.0.344",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676115/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 225343
+  },
+  {
+    "version_id": 676101,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.285",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676101/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241400
+  },
+  {
+    "version_id": 676095,
+    "model": "CRT-LGRP10-OVS",
+    "version": "8.0.0.294",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676095/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217955
+  },
+  {
+    "version_id": 676093,
+    "model": "LLY-LGRP2-OVS",
+    "version": "9.0.0.159",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676093/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 264753
+  },
+  {
+    "version_id": 676083,
+    "model": "MTN-LGRP8-OVS",
+    "version": "9.0.0.125",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676083/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315915
+  },
+  {
+    "version_id": 676055,
+    "model": "ELP-LGRP2-OVS",
+    "version": "9.0.0.179",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676055/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 400526
+  },
+  {
+    "version_id": 676049,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.318",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676049/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248384
+  },
+  {
+    "version_id": 676038,
+    "model": "WDY-LGRP10-OVS",
+    "version": "8.0.0.299",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676038/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217945
+  },
+  {
+    "version_id": 676032,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.281",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676032/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241401
+  },
+  {
+    "version_id": 676027,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.317",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v676027/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248384
+  },
+  {
+    "version_id": 675978,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.187",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675978/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270688
+  },
+  {
+    "version_id": 675973,
+    "model": "CLK-LGRP8-OVS",
+    "version": "9.0.0.164",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675973/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 234702
+  },
+  {
+    "version_id": 675965,
+    "model": "CRT-LGRP10-OVS",
+    "version": "8.0.0.295",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675965/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217955
+  },
+  {
+    "version_id": 675960,
+    "model": "RKY-LGRP10-OVS",
+    "version": "8.0.0.284",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675960/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217806
+  },
+  {
+    "version_id": 675941,
+    "model": "LGN-LGRP18-OVS",
+    "version": "9.0.0.130",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675941/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 312531
+  },
+  {
+    "version_id": 675917,
+    "model": "VER-LGRPG1-CHN",
+    "version": "10.0.0.111(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675917/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 361142
+  },
+  {
+    "version_id": 675880,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.177",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675880/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342929
+  },
+  {
+    "version_id": 675855,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.176",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675855/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342929
+  },
+  {
+    "version_id": 675834,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.171",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675834/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374527
+  },
+  {
+    "version_id": 675829,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.187",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675829/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416190
+  },
+  {
+    "version_id": 675774,
+    "model": "MTN-LGRP8-OVS",
+    "version": "9.0.0.122",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675774/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315916
+  },
+  {
+    "version_id": 675608,
+    "model": "MBH-LGRP2-OVS",
+    "version": "9.0.1.160",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675608/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 435864
+  },
+  {
+    "version_id": 675591,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.143",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675591/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300229
+  },
+  {
+    "version_id": 675527,
+    "model": "NDL-LGRP11-CHN",
+    "version": "8.0.0.172",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675527/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 260992
+  },
+  {
+    "version_id": 675485,
+    "model": "LLY-LGRP2-OVS",
+    "version": "9.0.0.158",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675485/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 264752
+  },
+  {
+    "version_id": 675464,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.111(SP7)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675464/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368790
+  },
+  {
+    "version_id": 675450,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675450/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368208
+  },
+  {
+    "version_id": 675414,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.111(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675414/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388940
+  },
+  {
+    "version_id": 675400,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.282",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675400/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241398
+  },
+  {
+    "version_id": 675398,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.133",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675398/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285742
+  },
+  {
+    "version_id": 675394,
+    "model": "CLK-LGRP8-OVS",
+    "version": "9.0.0.163",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675394/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 234748
+  },
+  {
+    "version_id": 675389,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.134",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675389/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285723
+  },
+  {
+    "version_id": 675379,
+    "model": "NDL-LGRP10-OVS",
+    "version": "8.0.0.194",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675379/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 262039
+  },
+  {
+    "version_id": 675373,
+    "model": "CLK-LGRP10-OVS",
+    "version": "8.0.0.342",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675373/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 225336
+  },
+  {
+    "version_id": 675371,
+    "model": "CLK-LGRP8-OVS",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675371/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 234747
+  },
+  {
+    "version_id": 675361,
+    "model": "ELP-LGRP2-OVS",
+    "version": "9.0.0.178",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675361/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 400522
+  },
+  {
+    "version_id": 675358,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.316",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675358/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248384
+  },
+  {
+    "version_id": 675356,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.135",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675356/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285742
+  },
+  {
+    "version_id": 675257,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v675257/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624234
+  },
+  {
+    "version_id": 674947,
+    "model": "FCP-LGRP1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674947/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602401
+  },
+  {
+    "version_id": 674941,
+    "model": "FCP-LGRP1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674941/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602375
+  },
+  {
+    "version_id": 674930,
+    "model": "FLC-LGRP1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674930/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 465707
+  },
+  {
+    "version_id": 674923,
+    "model": "FLC-LGRP1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674923/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 465673
+  },
+  {
+    "version_id": 674907,
+    "model": "FRS-LGRP2-OVS",
+    "version": "10.0.0.40",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674907/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301578
+  },
+  {
+    "version_id": 674846,
+    "model": "VER-LGRPG1-CHN",
+    "version": "10.0.0.111",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674846/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 361119
+  },
+  {
+    "version_id": 674827,
+    "model": "PGT20-LGRPG1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674827/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315958
+  },
+  {
+    "version_id": 674816,
+    "model": "PGT20-LGRPG1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674816/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315935
+  },
+  {
+    "version_id": 674805,
+    "model": "PGT-LGRPG1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674805/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315872
+  },
+  {
+    "version_id": 674795,
+    "model": "PGT-LGRPG1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674795/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315853
+  },
+  {
+    "version_id": 674784,
+    "model": "PGS-LGRPG1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674784/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315849
+  },
+  {
+    "version_id": 674774,
+    "model": "PGS-LGRPG1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674774/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315824
+  },
+  {
+    "version_id": 674708,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674708/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424469
+  },
+  {
+    "version_id": 674699,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674699/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424438
+  },
+  {
+    "version_id": 674684,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674684/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398446
+  },
+  {
+    "version_id": 674674,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674674/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398430
+  },
+  {
+    "version_id": 674596,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674596/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 411253
+  },
+  {
+    "version_id": 674591,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674591/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 411237
+  },
+  {
+    "version_id": 674563,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.111(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674563/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 413081
+  },
+  {
+    "version_id": 674556,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.111(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674556/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 413063
+  },
+  {
+    "version_id": 674528,
+    "model": "ROL-LGRP5-CHN",
+    "version": "9.0.0.176",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674528/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 358389
+  },
+  {
+    "version_id": 674511,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.148",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674511/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300228
+  },
+  {
+    "version_id": 674494,
+    "model": "HEY3-LGRP11-CHN",
+    "version": "9.0.0.134",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674494/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 338972
+  },
+  {
+    "version_id": 674262,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.111(SP20)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674262/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412843
+  },
+  {
+    "version_id": 674138,
+    "model": "YLP-LGRP11-CHN",
+    "version": "10.0.0.110(SP20)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v674138/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 507055
+  },
+  {
+    "version_id": 673970,
+    "model": "ALI-LGRP2-OVS",
+    "version": "9.0.0.177",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673970/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 284585
+  },
+  {
+    "version_id": 673965,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.184",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673965/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344706
+  },
+  {
+    "version_id": 673879,
+    "model": "YLP-LGRP11-CHN",
+    "version": "10.0.0.110",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673879/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 507029
+  },
+  {
+    "version_id": 673493,
+    "model": "ELP-LGRP1-CHN",
+    "version": "9.0.0.195(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673493/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 428315
+  },
+  {
+    "version_id": 673399,
+    "model": "ABR-LGRP10-OVS",
+    "version": "9.0.0.213",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673399/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 298093
+  },
+  {
+    "version_id": 673367,
+    "model": "NIC-LGRP7-ENT",
+    "version": "9.0.0.117",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673367/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 253031
+  },
+  {
+    "version_id": 673247,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.130",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v673247/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285743
+  },
+  {
+    "version_id": 672934,
+    "model": "MAG-LGRP1-CHN",
+    "version": "9.0.0.195(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672934/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 341365
+  },
+  {
+    "version_id": 672898,
+    "model": "MAP-LGRP1-CHN",
+    "version": "9.0.0.195(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672898/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 362313
+  },
+  {
+    "version_id": 672886,
+    "model": "ELI-LGRP1-CHN",
+    "version": "9.0.0.195",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672886/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 386283
+  },
+  {
+    "version_id": 672807,
+    "model": "MAA-LGRP1-CHN",
+    "version": "9.0.0.195(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672807/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 360299
+  },
+  {
+    "version_id": 672748,
+    "model": "DVD-LGRP1-CHN",
+    "version": "9.0.0.171",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672748/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 355869
+  },
+  {
+    "version_id": 672512,
+    "model": "PTP-LGRP1-ENT",
+    "version": "9.0.0.129",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672512/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 472354
+  },
+  {
+    "version_id": 672506,
+    "model": "PTP-LGRP1-ENT",
+    "version": "9.0.0.127",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672506/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 472355
+  },
+  {
+    "version_id": 672324,
+    "model": "ELP-LGRP1-CHN",
+    "version": "9.0.0.195",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672324/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 428288
+  },
+  {
+    "version_id": 672311,
+    "model": "LRA-LGRP1-CHN",
+    "version": "9.0.0.195",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672311/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424584
+  },
+  {
+    "version_id": 672155,
+    "model": "DNY-LGRP2-OVS",
+    "version": "10.0.0.123(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672155/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 343004
+  },
+  {
+    "version_id": 672145,
+    "model": "DNP-LGRP2-OVS",
+    "version": "10.0.0.123(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672145/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374514
+  },
+  {
+    "version_id": 672107,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.137",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672107/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259510
+  },
+  {
+    "version_id": 672104,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.136",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v672104/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259510
+  },
+  {
+    "version_id": 671820,
+    "model": "AGI-LGRP1-CHN",
+    "version": "9.0.0.195",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v671820/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 373085
+  },
+  {
+    "version_id": 671756,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.110(SP3)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v671756/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368256
+  },
+  {
+    "version_id": 671380,
+    "model": "MBH-LGRP1-ENT",
+    "version": "9.0.1.111",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v671380/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 468288
+  },
+  {
+    "version_id": 671312,
+    "model": "YLP-LGRP11-CHN",
+    "version": "10.0.0.105(SP30)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v671312/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 506272
+  },
+  {
+    "version_id": 671303,
+    "model": "NIC-LGRP17-CHN",
+    "version": "9.0.0.190",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v671303/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 252662
+  },
+  {
+    "version_id": 670879,
+    "model": "FNE-LGRP1-CHN",
+    "version": "8.0.0.210(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670879/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 256754
+  },
+  {
+    "version_id": 670611,
+    "model": "NDL-LGRP11-CHN",
+    "version": "8.0.0.577",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670611/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 260867
+  },
+  {
+    "version_id": 670544,
+    "model": "FCP-LGRP1-CHN",
+    "version": "10.0.0.110(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670544/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602402
+  },
+  {
+    "version_id": 670538,
+    "model": "FCP-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670538/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602371
+  },
+  {
+    "version_id": 670460,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670460/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277829
+  },
+  {
+    "version_id": 670199,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.110(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670199/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424462
+  },
+  {
+    "version_id": 670187,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670187/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424432
+  },
+  {
+    "version_id": 670175,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.110(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670175/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398451
+  },
+  {
+    "version_id": 670161,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670161/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398433
+  },
+  {
+    "version_id": 670137,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.110(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670137/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 411264
+  },
+  {
+    "version_id": 670131,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.110",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670131/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 411236
+  },
+  {
+    "version_id": 670123,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.110(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670123/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 413092
+  },
+  {
+    "version_id": 670116,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.110",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670116/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 413072
+  },
+  {
+    "version_id": 670101,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670101/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624233
+  },
+  {
+    "version_id": 670086,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.110(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670086/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 387997
+  },
+  {
+    "version_id": 670017,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.110(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v670017/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624279
+  },
+  {
+    "version_id": 669992,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669992/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388944
+  },
+  {
+    "version_id": 669981,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669981/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424463
+  },
+  {
+    "version_id": 669971,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669971/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424433
+  },
+  {
+    "version_id": 669960,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669960/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398451
+  },
+  {
+    "version_id": 669947,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669947/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398433
+  },
+  {
+    "version_id": 669932,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669932/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384376
+  },
+  {
+    "version_id": 669790,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.110(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669790/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368259
+  },
+  {
+    "version_id": 669662,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.196",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669662/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282669
+  },
+  {
+    "version_id": 669469,
+    "model": "FCP-LGRP1-CHN",
+    "version": "10.0.0.110(SP2log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669469/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602402
+  },
+  {
+    "version_id": 669462,
+    "model": "FCP-LGRP1-CHN",
+    "version": "10.0.0.110(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669462/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602371
+  },
+  {
+    "version_id": 669450,
+    "model": "SDY-LGRP1-CHN",
+    "version": "8.0.0.210",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669450/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 266667
+  },
+  {
+    "version_id": 669445,
+    "model": "HPB-LGRP1-CHN",
+    "version": "8.0.0.210",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669445/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 266570
+  },
+  {
+    "version_id": 669434,
+    "model": "FNE-LGRP1-CHN",
+    "version": "8.0.0.210",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669434/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 256752
+  },
+  {
+    "version_id": 669082,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669082/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398363
+  },
+  {
+    "version_id": 669074,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v669074/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398336
+  },
+  {
+    "version_id": 668986,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.110(SP2log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668986/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624278
+  },
+  {
+    "version_id": 668976,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.110(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668976/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624232
+  },
+  {
+    "version_id": 668936,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP7log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668936/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384409
+  },
+  {
+    "version_id": 668933,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP7)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668933/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384393
+  },
+  {
+    "version_id": 668923,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668923/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384376
+  },
+  {
+    "version_id": 668852,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP9log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668852/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624278
+  },
+  {
+    "version_id": 668842,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP9)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668842/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624232
+  },
+  {
+    "version_id": 668348,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668348/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388944
+  },
+  {
+    "version_id": 668344,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP7log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668344/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388987
+  },
+  {
+    "version_id": 668339,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP7)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668339/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388959
+  },
+  {
+    "version_id": 668170,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.110(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668170/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424463
+  },
+  {
+    "version_id": 668158,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.110",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668158/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424434
+  },
+  {
+    "version_id": 668142,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.110(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668142/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398442
+  },
+  {
+    "version_id": 668131,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.110",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668131/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398424
+  },
+  {
+    "version_id": 668093,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668093/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 387997
+  },
+  {
+    "version_id": 668087,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.109BETA(SP7log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v668087/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388034
+  },
+  {
+    "version_id": 667952,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.124",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667952/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313673
+  },
+  {
+    "version_id": 667860,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.194",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667860/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363186
+  },
+  {
+    "version_id": 667858,
+    "model": "LLY-LGRP2-OVS",
+    "version": "9.0.0.154",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667858/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 264753
+  },
+  {
+    "version_id": 667833,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667833/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282672
+  },
+  {
+    "version_id": 667831,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.169",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667831/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342926
+  },
+  {
+    "version_id": 667821,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.168",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667821/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342926
+  },
+  {
+    "version_id": 667770,
+    "model": "MBH-LGRP2-OVS",
+    "version": "10.0.0.115(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667770/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342889
+  },
+  {
+    "version_id": 667762,
+    "model": "MBH-LGRP2-OVS",
+    "version": "10.0.0.115",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667762/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342863
+  },
+  {
+    "version_id": 667701,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.193",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667701/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363176
+  },
+  {
+    "version_id": 667678,
+    "model": "ABR-LGRP10-OVS",
+    "version": "9.0.0.214",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667678/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 298090
+  },
+  {
+    "version_id": 667670,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.188",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667670/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282669
+  },
+  {
+    "version_id": 667584,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.502",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667584/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313673
+  },
+  {
+    "version_id": 667358,
+    "model": "ALP-LGRPH1-CHN",
+    "version": "8.0.0.217",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667358/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 307974
+  },
+  {
+    "version_id": 667354,
+    "model": "BVL-LGRP1-ENT",
+    "version": "8.0.0.230(SP40)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667354/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624708
+  },
+  {
+    "version_id": 667285,
+    "model": "HEY3-LGRP8-OVS",
+    "version": "9.0.0.141",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667285/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342034
+  },
+  {
+    "version_id": 667269,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.233",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667269/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452465
+  },
+  {
+    "version_id": 667179,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.110(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v667179/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368257
+  },
+  {
+    "version_id": 666916,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.279",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666916/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241398
+  },
+  {
+    "version_id": 666231,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.149",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666231/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259551
+  },
+  {
+    "version_id": 666222,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.148",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666222/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259551
+  },
+  {
+    "version_id": 666214,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.147",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666214/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259551
+  },
+  {
+    "version_id": 666211,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.145",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666211/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259551
+  },
+  {
+    "version_id": 666196,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.146",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666196/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259551
+  },
+  {
+    "version_id": 666154,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.109(SP20)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666154/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 411203
+  },
+  {
+    "version_id": 666009,
+    "model": "NIC-LGRP7-CHN",
+    "version": "9.0.0.190",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v666009/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 253396
+  },
+  {
+    "version_id": 665985,
+    "model": "BKQ-LGRP1-CHN",
+    "version": "10.0.0.109(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665985/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 368255
+  },
+  {
+    "version_id": 665900,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.141",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665900/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300154
+  },
+  {
+    "version_id": 665849,
+    "model": "MTN-LGRP7-CHN",
+    "version": "9.0.0.137",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665849/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 314425
+  },
+  {
+    "version_id": 665798,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.109BETA(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665798/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624213
+  },
+  {
+    "version_id": 665793,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.109BETA",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665793/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624174
+  },
+  {
+    "version_id": 665561,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.315",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665561/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248384
+  },
+  {
+    "version_id": 665553,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.313",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665553/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248384
+  },
+  {
+    "version_id": 665545,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.109BETA(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665545/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424390
+  },
+  {
+    "version_id": 665537,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.109BETA",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665537/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424348
+  },
+  {
+    "version_id": 665529,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.109BETA(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665529/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398361
+  },
+  {
+    "version_id": 665521,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.109BETA",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665521/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398330
+  },
+  {
+    "version_id": 665500,
+    "model": "ELP-LGRP2-OVS",
+    "version": "9.0.0.177",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665500/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 400522
+  },
+  {
+    "version_id": 665479,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.186",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665479/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270710
+  },
+  {
+    "version_id": 665474,
+    "model": "CGL-LGRP11-CHN",
+    "version": "9.0.1.103(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665474/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 410818
+  },
+  {
+    "version_id": 665468,
+    "model": "CGL-LGRP11-CHN",
+    "version": "9.0.1.103",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665468/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 410799
+  },
+  {
+    "version_id": 665362,
+    "model": "HEY3-LGRP11-CHN",
+    "version": "9.0.0.132",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665362/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 338972
+  },
+  {
+    "version_id": 665311,
+    "model": "ABR-LGRP7-CHN",
+    "version": "9.0.0.168",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665311/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 280757
+  },
+  {
+    "version_id": 665079,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.195",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665079/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363176
+  },
+  {
+    "version_id": 665074,
+    "model": "ALI-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v665074/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 284584
+  },
+  {
+    "version_id": 664986,
+    "model": "FCP-LGRP2-OVS",
+    "version": "9.0.0.181",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664986/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444885
+  },
+  {
+    "version_id": 664977,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.180",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664977/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344714
+  },
+  {
+    "version_id": 664962,
+    "model": "HEY2-LGRP8-OVS",
+    "version": "8.0.0.216",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664962/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 274157
+  },
+  {
+    "version_id": 664939,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.182",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664939/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344711
+  },
+  {
+    "version_id": 664880,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664880/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384366
+  },
+  {
+    "version_id": 664797,
+    "model": "ROD2-LGRP5-CHN",
+    "version": "9.0.0.188",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664797/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 431762
+  },
+  {
+    "version_id": 664770,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.123",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664770/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300114
+  },
+  {
+    "version_id": 664745,
+    "model": "LGN-LGRP18-OVS",
+    "version": "9.0.0.111",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664745/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 312459
+  },
+  {
+    "version_id": 664735,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.302",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664735/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 664733,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.511",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664733/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263589
+  },
+  {
+    "version_id": 664722,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.524",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664722/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241399
+  },
+  {
+    "version_id": 664710,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.523",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664710/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241400
+  },
+  {
+    "version_id": 664686,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.122",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664686/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300114
+  },
+  {
+    "version_id": 664683,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.121",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664683/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300114
+  },
+  {
+    "version_id": 664482,
+    "model": "ELN-LGRP11-CHN",
+    "version": "7.1.0.223",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664482/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 216913
+  },
+  {
+    "version_id": 664477,
+    "model": "ELNN-LGRP11-CHN",
+    "version": "7.1.0.223",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664477/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 216226
+  },
+  {
+    "version_id": 664437,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.191",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664437/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282672
+  },
+  {
+    "version_id": 664429,
+    "model": "BRC-LGRP2-OVS",
+    "version": "9.0.0.164",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664429/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 271820
+  },
+  {
+    "version_id": 664419,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.186",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664419/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416191
+  },
+  {
+    "version_id": 664414,
+    "model": "FCP-LGRP2-OVS",
+    "version": "9.0.0.179",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664414/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444885
+  },
+  {
+    "version_id": 664395,
+    "model": "ALI-LGRP2-OVS",
+    "version": "9.0.0.171",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664395/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 284584
+  },
+  {
+    "version_id": 664367,
+    "model": "HEY2-LGRP12-OVS",
+    "version": "8.0.0.221",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664367/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 269488
+  },
+  {
+    "version_id": 664332,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.314",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664332/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248384
+  },
+  {
+    "version_id": 664196,
+    "model": "AMG-LGRP1-CHN",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664196/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412388
+  },
+  {
+    "version_id": 664193,
+    "model": "AMP-LGRP1-CHN",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664193/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 420093
+  },
+  {
+    "version_id": 664190,
+    "model": "AMM-LGRP1-CHN",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664190/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 380050
+  },
+  {
+    "version_id": 664161,
+    "model": "GIA-LGRP1-CHN",
+    "version": "7.0.0.220",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664161/f1/full/update_full_base.zip",
+    "payload_offset": 772,
+    "metadata_size": 240378
+  },
+  {
+    "version_id": 664156,
+    "model": "ELN2-LGRP10-OVS",
+    "version": "9.0.0.168",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664156/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277433
+  },
+  {
+    "version_id": 664102,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.230",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v664102/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452410
+  },
+  {
+    "version_id": 663991,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.135",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663991/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259518
+  },
+  {
+    "version_id": 663759,
+    "model": "BVL-LGRP1-ENT",
+    "version": "8.0.0.230(SP65)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663759/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624701
+  },
+  {
+    "version_id": 663539,
+    "model": "CLE-LGRP1-CHN",
+    "version": "9.0.1.125(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663539/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 494859
+  },
+  {
+    "version_id": 663526,
+    "model": "ELN2-LGRP10-OVS",
+    "version": "9.0.0.504",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663526/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277431
+  },
+  {
+    "version_id": 663452,
+    "model": "REA-LGRP2-OVS",
+    "version": "9.0.0.176",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663452/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 306680
+  },
+  {
+    "version_id": 663363,
+    "model": "HEY2-LGRP7-ENT",
+    "version": "8.0.0.190",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663363/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 299656
+  },
+  {
+    "version_id": 663240,
+    "model": "PTP-LGRP2-OVS",
+    "version": "10.0.0.111",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663240/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 361530
+  },
+  {
+    "version_id": 663222,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.222",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663222/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263586
+  },
+  {
+    "version_id": 663217,
+    "model": "WDY-LGRP10-OVS",
+    "version": "8.0.0.297",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663217/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217947
+  },
+  {
+    "version_id": 663206,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.223",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663206/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263587
+  },
+  {
+    "version_id": 663204,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.225",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663204/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263591
+  },
+  {
+    "version_id": 663200,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.192",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663200/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282675
+  },
+  {
+    "version_id": 663184,
+    "model": "HEY2-LGRP12-OVS",
+    "version": "8.0.0.220",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663184/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 269412
+  },
+  {
+    "version_id": 663179,
+    "model": "ALI-LGRP2-OVS",
+    "version": "9.0.0.173",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663179/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 284585
+  },
+  {
+    "version_id": 663170,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.182",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663170/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416191
+  },
+  {
+    "version_id": 663164,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.528",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663164/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416191
+  },
+  {
+    "version_id": 663159,
+    "model": "HEY2-LGRP8-OVS",
+    "version": "8.0.0.217",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663159/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 274157
+  },
+  {
+    "version_id": 663154,
+    "model": "FCP-LGRP2-OVS",
+    "version": "9.0.0.180",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v663154/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444885
+  },
+  {
+    "version_id": 662733,
+    "model": "ANY-LGRP1-CHN",
+    "version": "7.1.0.234",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662733/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 236424
+  },
+  {
+    "version_id": 662699,
+    "model": "WDYN-LGRP7-CHN",
+    "version": "7.1.0.222",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662699/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 237292
+  },
+  {
+    "version_id": 662684,
+    "model": "WDY-LGRP7-CHN",
+    "version": "7.1.0.222",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662684/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 238020
+  },
+  {
+    "version_id": 662663,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.178",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662663/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344704
+  },
+  {
+    "version_id": 662647,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.159",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662647/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277813
+  },
+  {
+    "version_id": 662553,
+    "model": "PGT20-LGRPG1-CHN",
+    "version": "9.0.0.189(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662553/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315918
+  },
+  {
+    "version_id": 662549,
+    "model": "PGS-LGRPG1-CHN",
+    "version": "9.0.0.189(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662549/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315798
+  },
+  {
+    "version_id": 662545,
+    "model": "PGT-LGRPG1-CHN",
+    "version": "9.0.0.189(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662545/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315815
+  },
+  {
+    "version_id": 662449,
+    "model": "NDL-LGRP12-OVS",
+    "version": "8.0.0.174",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662449/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259146
+  },
+  {
+    "version_id": 662444,
+    "model": "NDL-LGRP10-OVS",
+    "version": "8.0.0.193",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662444/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 261942
+  },
+  {
+    "version_id": 662436,
+    "model": "LLY-LGRP2-OVS",
+    "version": "9.0.0.156",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662436/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 264752
+  },
+  {
+    "version_id": 662425,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.278",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662425/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241397
+  },
+  {
+    "version_id": 662406,
+    "model": "DVD-LGRP1-ENT",
+    "version": "9.0.0.111",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662406/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 355928
+  },
+  {
+    "version_id": 662379,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.275",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662379/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241401
+  },
+  {
+    "version_id": 662369,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.224",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662369/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263586
+  },
+  {
+    "version_id": 662362,
+    "model": "WDY-LGRP10-OVS",
+    "version": "8.0.0.298",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662362/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217946
+  },
+  {
+    "version_id": 662303,
+    "model": "RMO-LGRP1-CHN",
+    "version": "7.1.0.210",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662303/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 246515
+  },
+  {
+    "version_id": 662092,
+    "model": "MBH-LGRP2-OVS",
+    "version": "9.0.1.155",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662092/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 435833
+  },
+  {
+    "version_id": 662049,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.121",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662049/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313673
+  },
+  {
+    "version_id": 662010,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP6)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662010/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384351
+  },
+  {
+    "version_id": 662001,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v662001/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384393
+  },
+  {
+    "version_id": 661943,
+    "model": "RBN-LGRP8-OVS",
+    "version": "8.0.0.223",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661943/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 236860
+  },
+  {
+    "version_id": 661938,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP6)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661938/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 387968
+  },
+  {
+    "version_id": 661930,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661930/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388018
+  },
+  {
+    "version_id": 661898,
+    "model": "MBH-LGRP2-OVS",
+    "version": "10.0.0.113",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661898/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342867
+  },
+  {
+    "version_id": 661786,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661786/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624201
+  },
+  {
+    "version_id": 661778,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661778/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624168
+  },
+  {
+    "version_id": 661756,
+    "model": "LLY-LGRP2-OVS",
+    "version": "9.0.0.155",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661756/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 264749
+  },
+  {
+    "version_id": 661749,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP2log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661749/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624201
+  },
+  {
+    "version_id": 661743,
+    "model": "BVL-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661743/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624168
+  },
+  {
+    "version_id": 661718,
+    "model": "RBN-LGRP8-OVS",
+    "version": "8.0.0.224",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661718/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 236788
+  },
+  {
+    "version_id": 661710,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.220",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661710/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263586
+  },
+  {
+    "version_id": 661702,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.226",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661702/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263587
+  },
+  {
+    "version_id": 661697,
+    "model": "ABR-LGRP10-OVS",
+    "version": "9.0.0.211",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661697/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 297909
+  },
+  {
+    "version_id": 661695,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.190",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661695/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282675
+  },
+  {
+    "version_id": 661683,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.280",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661683/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241401
+  },
+  {
+    "version_id": 661654,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661654/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388957
+  },
+  {
+    "version_id": 661642,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP6)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661642/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388916
+  },
+  {
+    "version_id": 661634,
+    "model": "REA-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661634/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 306680
+  },
+  {
+    "version_id": 661623,
+    "model": "ELP-LGRP2-OVS",
+    "version": "9.0.0.176",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661623/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 400520
+  },
+  {
+    "version_id": 661588,
+    "model": "ELN2-LGRP10-OVS",
+    "version": "9.0.0.167",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661588/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277279
+  },
+  {
+    "version_id": 661579,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.185",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661579/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282672
+  },
+  {
+    "version_id": 661571,
+    "model": "ALI-LGRP2-OVS",
+    "version": "9.0.0.172",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661571/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 284584
+  },
+  {
+    "version_id": 661562,
+    "model": "RMO-LGRP8-OVS",
+    "version": "7.1.0.329",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661562/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 236338
+  },
+  {
+    "version_id": 661555,
+    "model": "RMO-LGRP8-OVS",
+    "version": "7.1.0.330",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661555/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 236338
+  },
+  {
+    "version_id": 661532,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.185",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661532/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416191
+  },
+  {
+    "version_id": 661527,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.277",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661527/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241400
+  },
+  {
+    "version_id": 661517,
+    "model": "ALI-LGRP2-OVS",
+    "version": "9.0.0.174",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661517/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 284584
+  },
+  {
+    "version_id": 661497,
+    "model": "MBH-LGRP2-OVS",
+    "version": "10.0.0.113(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661497/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342889
+  },
+  {
+    "version_id": 661467,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.184(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661467/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270712
+  },
+  {
+    "version_id": 661463,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.184",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661463/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270710
+  },
+  {
+    "version_id": 661182,
+    "model": "HEY3-LGRP11-CHN",
+    "version": "9.0.0.131",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661182/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 338983
+  },
+  {
+    "version_id": 661067,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v661067/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388936
+  },
+  {
+    "version_id": 660989,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660989/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398357
+  },
+  {
+    "version_id": 660977,
+    "model": "DNN-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660977/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398318
+  },
+  {
+    "version_id": 660923,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP1log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660923/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424373
+  },
+  {
+    "version_id": 660913,
+    "model": "DNP-LGRP1-CHN",
+    "version": "10.0.0.108BETA(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660913/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424347
+  },
+  {
+    "version_id": 660714,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.312",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660714/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248385
+  },
+  {
+    "version_id": 660701,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.221",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660701/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263591
+  },
+  {
+    "version_id": 660681,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.276",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660681/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241398
+  },
+  {
+    "version_id": 660669,
+    "model": "WDY-LGRP10-OVS",
+    "version": "8.0.0.295",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660669/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217947
+  },
+  {
+    "version_id": 660658,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.274",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660658/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241399
+  },
+  {
+    "version_id": 660644,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.108BETA(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660644/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 410764
+  },
+  {
+    "version_id": 660583,
+    "model": "CGL-LGRP11-CHN",
+    "version": "10.0.0.108BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660583/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 410790
+  },
+  {
+    "version_id": 660478,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.183",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660478/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416191
+  },
+  {
+    "version_id": 660400,
+    "model": "CLE-LGRP1-CHN",
+    "version": "9.0.1.125",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660400/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 494858
+  },
+  {
+    "version_id": 660322,
+    "model": "ELN2-LGRP11-CHN",
+    "version": "9.0.0.159",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660322/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 257409
+  },
+  {
+    "version_id": 660103,
+    "model": "FCP-LGRP2-OVS",
+    "version": "10.0.0.106(SP53log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660103/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 445024
+  },
+  {
+    "version_id": 660097,
+    "model": "FCP-LGRP2-OVS",
+    "version": "10.0.0.106(SP53)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660097/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444995
+  },
+  {
+    "version_id": 660086,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.108BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660086/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412678
+  },
+  {
+    "version_id": 660077,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.108BETA(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v660077/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412645
+  },
+  {
+    "version_id": 659950,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.187",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659950/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282664
+  },
+  {
+    "version_id": 659929,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.131",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659929/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285745
+  },
+  {
+    "version_id": 659926,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.192",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659926/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363190
+  },
+  {
+    "version_id": 659920,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.507",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659920/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285721
+  },
+  {
+    "version_id": 659919,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.186",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659919/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282669
+  },
+  {
+    "version_id": 659720,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.179",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659720/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344704
+  },
+  {
+    "version_id": 659344,
+    "model": "BRC-LGRP1-CHN",
+    "version": "9.0.0.188(SP3)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659344/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 290413
+  },
+  {
+    "version_id": 659080,
+    "model": "BRT-LGRP5-CHN",
+    "version": "6.1.0.246",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659080/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 226408
+  },
+  {
+    "version_id": 659071,
+    "model": "HEY-LGRP11-CHN",
+    "version": "6.1.0.246",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659071/f1/full/update_full_base.zip",
+    "payload_offset": 772,
+    "metadata_size": 208372
+  },
+  {
+    "version_id": 659064,
+    "model": "KRJ2-LGRP3-CHN",
+    "version": "6.1.0.141",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659064/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 218763
+  },
+  {
+    "version_id": 659059,
+    "model": "KRJ2-LGRP1-CHN",
+    "version": "6.1.0.141",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v659059/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 218768
+  },
+  {
+    "version_id": 658853,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.506",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658853/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270685
+  },
+  {
+    "version_id": 658770,
+    "model": "ELN2-LGRP10-OVS",
+    "version": "9.0.0.166",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658770/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277436
+  },
+  {
+    "version_id": 658760,
+    "model": "ROL-LGRP6-OVS",
+    "version": "9.0.0.180",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658760/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 292457
+  },
+  {
+    "version_id": 658693,
+    "model": "ABR-LGRP10-OVS",
+    "version": "9.0.0.212",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658693/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 298085
+  },
+  {
+    "version_id": 658472,
+    "model": "BRC-LGRP2-OVS",
+    "version": "9.0.0.163",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658472/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 271820
+  },
+  {
+    "version_id": 658466,
+    "model": "ELP-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658466/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 400526
+  },
+  {
+    "version_id": 658099,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.231",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658099/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452410
+  },
+  {
+    "version_id": 658055,
+    "model": "GIA-LGRP1-CHN",
+    "version": "7.0.0.219",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658055/f1/full/update_full_base.zip",
+    "payload_offset": 772,
+    "metadata_size": 240387
+  },
+  {
+    "version_id": 658038,
+    "model": "FRS-LGRP2-OVS",
+    "version": "9.0.0.160",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658038/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301607
+  },
+  {
+    "version_id": 658003,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.139",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v658003/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300247
+  },
+  {
+    "version_id": 657980,
+    "model": "ABR-LGRP10-OVS",
+    "version": "9.0.0.210",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657980/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 298092
+  },
+  {
+    "version_id": 657934,
+    "model": "BRC-LGRP1-CHN",
+    "version": "9.0.0.188(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657934/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 290413
+  },
+  {
+    "version_id": 657893,
+    "model": "DVD-LGRP1-CHN",
+    "version": "9.0.0.170",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657893/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 355869
+  },
+  {
+    "version_id": 657726,
+    "model": "MTN-LGRP7-ENT",
+    "version": "9.0.0.115",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657726/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 314538
+  },
+  {
+    "version_id": 657626,
+    "model": "MBH-LGRP2-OVS",
+    "version": "9.0.1.159",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657626/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 435854
+  },
+  {
+    "version_id": 657599,
+    "model": "MTN-LGRP8-OVS",
+    "version": "9.0.0.500",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657599/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315861
+  },
+  {
+    "version_id": 657502,
+    "model": "BVL-LGRP1-CHN",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657502/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624285
+  },
+  {
+    "version_id": 657467,
+    "model": "PTP-LGRP2-OVS",
+    "version": "10.0.0.109BETA(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657467/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 361489
+  },
+  {
+    "version_id": 657373,
+    "model": "VCA-LGRPG1-CHN",
+    "version": "8.0.0.213",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v657373/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 326434
+  },
+  {
+    "version_id": 656987,
+    "model": "CGL-LGRP11-CHN",
+    "version": "9.0.1.142",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v656987/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 410926
+  },
+  {
+    "version_id": 656832,
+    "model": "CGA-LGRP6-OVS",
+    "version": "9.0.1.145",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v656832/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 362531
+  },
+  {
+    "version_id": 656799,
+    "model": "CGA-LGRP5-CHN",
+    "version": "9.0.1.143",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v656799/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412780
+  },
+  {
+    "version_id": 656793,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.122",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v656793/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313673
+  },
+  {
+    "version_id": 656181,
+    "model": "BRT-LGRP3-CHN",
+    "version": "6.1.0.150",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v656181/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 226411
+  },
+  {
+    "version_id": 656174,
+    "model": "BRT-LGRP1-CHN",
+    "version": "6.1.0.150",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v656174/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 226417
+  },
+  {
+    "version_id": 655870,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.116",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655870/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313635
+  },
+  {
+    "version_id": 655864,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.501",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655864/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313635
+  },
+  {
+    "version_id": 655745,
+    "model": "DNP-LGRP1-CHN",
+    "version": "9.0.0.163",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655745/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 424515
+  },
+  {
+    "version_id": 655544,
+    "model": "BRP-LGRP1-CHN",
+    "version": "9.0.0.188",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655544/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 323402
+  },
+  {
+    "version_id": 655533,
+    "model": "DVD-LGRP1-ENT",
+    "version": "9.0.0.109",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655533/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 355369
+  },
+  {
+    "version_id": 655423,
+    "model": "DNN-LGRP1-CHN",
+    "version": "9.0.0.162",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655423/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398369
+  },
+  {
+    "version_id": 655063,
+    "model": "MBH-LGRP1-CHN",
+    "version": "9.0.1.156",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655063/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 468579
+  },
+  {
+    "version_id": 655001,
+    "model": "LGN-LGRP18-OVS",
+    "version": "9.0.0.108",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v655001/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 312459
+  },
+  {
+    "version_id": 654180,
+    "model": "FCP-LGRP1-CHN",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v654180/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 602306
+  },
+  {
+    "version_id": 654173,
+    "model": "FLC-LGRP1-CHN",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v654173/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 465550
+  },
+  {
+    "version_id": 654041,
+    "model": "NIC-LGRP7-CHN",
+    "version": "9.0.0.169",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v654041/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 253343
+  },
+  {
+    "version_id": 654009,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.165",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v654009/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374525
+  },
+  {
+    "version_id": 653118,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.106BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v653118/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384196
+  },
+  {
+    "version_id": 653113,
+    "model": "MBH-LGRP1-CHN",
+    "version": "10.0.0.106BETA(SP7log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v653113/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 384209
+  },
+  {
+    "version_id": 653088,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.106BETA(SP7log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v653088/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388865
+  },
+  {
+    "version_id": 653042,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.106BETA(SP20log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v653042/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412636
+  },
+  {
+    "version_id": 653026,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.106BETA(SP20)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v653026/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412618
+  },
+  {
+    "version_id": 652993,
+    "model": "PTP-LGRP1-CHN",
+    "version": "10.0.0.106BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652993/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 388822
+  },
+  {
+    "version_id": 652941,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.106BETA(SP8)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652941/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 387867
+  },
+  {
+    "version_id": 652936,
+    "model": "PPG-LGRP1-CHN",
+    "version": "10.0.0.106BETA(SP7log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652936/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 387887
+  },
+  {
+    "version_id": 652865,
+    "model": "FRS-LGRP2-OVS",
+    "version": "9.0.0.158",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652865/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301608
+  },
+  {
+    "version_id": 652849,
+    "model": "FRS-LGRP2-OVS",
+    "version": "9.0.0.159",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652849/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301607
+  },
+  {
+    "version_id": 652513,
+    "model": "MBH-LGRP1-CHN",
+    "version": "9.0.1.154",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652513/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 468582
+  },
+  {
+    "version_id": 652428,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.106BETA(SP5log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652428/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412625
+  },
+  {
+    "version_id": 652423,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.106BETA(SP5)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652423/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412607
+  },
+  {
+    "version_id": 652366,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.162",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652366/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374521
+  },
+  {
+    "version_id": 652360,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.162",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652360/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342927
+  },
+  {
+    "version_id": 652148,
+    "model": "NDL-LGRP9-ENT",
+    "version": "8.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652148/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 263732
+  },
+  {
+    "version_id": 652113,
+    "model": "WDYN-LGRP7-CHN",
+    "version": "7.1.0.618",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652113/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 236950
+  },
+  {
+    "version_id": 652108,
+    "model": "WDY-LGRP7-CHN",
+    "version": "7.1.0.618",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652108/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 237686
+  },
+  {
+    "version_id": 652093,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.500",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652093/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313635
+  },
+  {
+    "version_id": 652046,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.179",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v652046/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270685
+  },
+  {
+    "version_id": 651964,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.106BETA(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651964/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412624
+  },
+  {
+    "version_id": 651954,
+    "model": "CGA-LGRP5-CHN",
+    "version": "10.0.0.106BETA",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651954/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412610
+  },
+  {
+    "version_id": 651588,
+    "model": "BRC-LGRP1-ENT",
+    "version": "8.0.0.118",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651588/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 289639
+  },
+  {
+    "version_id": 651446,
+    "model": "PTP-LGRP1-ENT",
+    "version": "9.0.0.100(SP34)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651446/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 472430
+  },
+  {
+    "version_id": 651375,
+    "model": "HEY2-LGRP7-ENT",
+    "version": "8.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651375/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 299656
+  },
+  {
+    "version_id": 651349,
+    "model": "CGA-LGRP5-CHN",
+    "version": "9.0.1.136(SP20log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651349/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412797
+  },
+  {
+    "version_id": 651346,
+    "model": "CGA-LGRP5-CHN",
+    "version": "9.0.1.136(SP20)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v651346/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412775
+  },
+  {
+    "version_id": 650952,
+    "model": "ABR-LGRP7-CHN",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v650952/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 280744
+  },
+  {
+    "version_id": 650574,
+    "model": "ANY-LGRP1-CHN",
+    "version": "7.1.0.231",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v650574/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 236428
+  },
+  {
+    "version_id": 649906,
+    "model": "NDL-LGRP11-ENT",
+    "version": "8.0.0.171",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649906/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 260982
+  },
+  {
+    "version_id": 649721,
+    "model": "ELN2-LGRP11-CHN",
+    "version": "9.0.0.155",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649721/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 257384
+  },
+  {
+    "version_id": 649695,
+    "model": "CGA-LGRP6-OVS",
+    "version": "9.0.1.141",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649695/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 362530
+  },
+  {
+    "version_id": 649665,
+    "model": "LGN-LGRP18-OVS",
+    "version": "9.0.0.105",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649665/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 312459
+  },
+  {
+    "version_id": 649632,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.177(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649632/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270688
+  },
+  {
+    "version_id": 649516,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.165(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649516/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342940
+  },
+  {
+    "version_id": 649501,
+    "model": "HEY3-LGRP8-OVS",
+    "version": "9.0.0.501",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649501/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342028
+  },
+  {
+    "version_id": 649366,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.153",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649366/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277795
+  },
+  {
+    "version_id": 649357,
+    "model": "PTP-LGRP1-ENT",
+    "version": "9.0.0.113",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649357/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 472416
+  },
+  {
+    "version_id": 649351,
+    "model": "BVL-LGRP1-ENT",
+    "version": "8.0.0.230(SP63)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649351/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 624696
+  },
+  {
+    "version_id": 649251,
+    "model": "NDL-LGRP12-OVS",
+    "version": "8.0.0.310",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649251/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259199
+  },
+  {
+    "version_id": 649195,
+    "model": "FNE-LGRP2-OVS",
+    "version": "8.0.0.246",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v649195/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 287150
+  },
+  {
+    "version_id": 648697,
+    "model": "DNN-LGRP1-CHN",
+    "version": "9.0.0.156",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648697/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 398336
+  },
+  {
+    "version_id": 648572,
+    "model": "ALP-LGRPH1-CHN",
+    "version": "8.0.0.216",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648572/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 307968
+  },
+  {
+    "version_id": 648566,
+    "model": "HEY3-LGRP8-OVS",
+    "version": "9.0.0.136",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648566/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342027
+  },
+  {
+    "version_id": 648563,
+    "model": "HEY3-LGRP12-OVS",
+    "version": "9.0.0.139",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648563/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 336821
+  },
+  {
+    "version_id": 648561,
+    "model": "HEY3-LGRP12-OVS",
+    "version": "9.0.0.136",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648561/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 336821
+  },
+  {
+    "version_id": 648419,
+    "model": "GFY-LGRP10-OVS",
+    "version": "8.0.0.272",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648419/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 241399
+  },
+  {
+    "version_id": 648295,
+    "model": "FNE-LGRP2-OVS",
+    "version": "8.0.0.250",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648295/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 287084
+  },
+  {
+    "version_id": 648289,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.132",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648289/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259508
+  },
+  {
+    "version_id": 648282,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.131",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648282/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259508
+  },
+  {
+    "version_id": 648273,
+    "model": "FNE-LGRP2-OVS",
+    "version": "8.0.0.249",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648273/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 287150
+  },
+  {
+    "version_id": 648225,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.112",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648225/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300115
+  },
+  {
+    "version_id": 648064,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.152",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648064/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277795
+  },
+  {
+    "version_id": 648050,
+    "model": "PTP-LGRP1-CHN",
+    "version": "9.0.0.187(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648050/f1/full/update_full_base.zip",
+    "payload_offset": 838,
+    "metadata_size": 529282
+  },
+  {
+    "version_id": 648049,
+    "model": "PTP-LGRP1-CHN",
+    "version": "9.0.0.187(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648049/f1/full/update_full_base.zip",
+    "payload_offset": 838,
+    "metadata_size": 529399
+  },
+  {
+    "version_id": 648048,
+    "model": "PTP-LGRP1-CHN",
+    "version": "9.0.0.187(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648048/f1/full/update_full_base.zip",
+    "payload_offset": 838,
+    "metadata_size": 529338
+  },
+  {
+    "version_id": 648019,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.219",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v648019/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263590
+  },
+  {
+    "version_id": 647945,
+    "model": "MTN-LGRP8-OVS",
+    "version": "9.0.0.107",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647945/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315861
+  },
+  {
+    "version_id": 647761,
+    "model": "MTN-LGRP7-ENT",
+    "version": "9.0.0.102",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647761/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 314115
+  },
+  {
+    "version_id": 647757,
+    "model": "BRP-LGRP1-ENT",
+    "version": "8.0.0.123",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647757/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 322946
+  },
+  {
+    "version_id": 647753,
+    "model": "BRC-LGRP1-ENT",
+    "version": "8.0.0.123",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647753/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 290068
+  },
+  {
+    "version_id": 647476,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.127",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647476/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259510
+  },
+  {
+    "version_id": 647468,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.126",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647468/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259510
+  },
+  {
+    "version_id": 647275,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.165",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647275/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342922
+  },
+  {
+    "version_id": 647001,
+    "model": "RMO-LGRP8-OVS",
+    "version": "7.1.0.328",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v647001/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 236544
+  },
+  {
+    "version_id": 646872,
+    "model": "CGA-LGRP6-OVS",
+    "version": "9.0.1.138",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646872/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 362534
+  },
+  {
+    "version_id": 646798,
+    "model": "FCP-LGRP2-OVS",
+    "version": "9.0.0.176",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646798/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444885
+  },
+  {
+    "version_id": 646739,
+    "model": "FCP-LGRP2-OVS",
+    "version": "9.0.0.178",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646739/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444885
+  },
+  {
+    "version_id": 646734,
+    "model": "FCP-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646734/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 444885
+  },
+  {
+    "version_id": 646678,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.129",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646678/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259508
+  },
+  {
+    "version_id": 646675,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.128",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646675/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259507
+  },
+  {
+    "version_id": 646419,
+    "model": "HEY2-LGRP12-OVS",
+    "version": "8.0.0.218",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646419/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 269411
+  },
+  {
+    "version_id": 646350,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.300",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646350/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231353
+  },
+  {
+    "version_id": 646344,
+    "model": "FNE-LGRP2-OVS",
+    "version": "8.0.0.253",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646344/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 287264
+  },
+  {
+    "version_id": 646339,
+    "model": "CRT-LGRP10-OVS",
+    "version": "8.0.0.292",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646339/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217954
+  },
+  {
+    "version_id": 646310,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.516",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646310/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248383
+  },
+  {
+    "version_id": 646299,
+    "model": "LYN-LGRP7-CHN",
+    "version": "9.0.0.587(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646299/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 286953
+  },
+  {
+    "version_id": 646281,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.129",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646281/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285741
+  },
+  {
+    "version_id": 646267,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.311",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646267/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248382
+  },
+  {
+    "version_id": 646261,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.301",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646261/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 646229,
+    "model": "CGA-LGRP6-OVS",
+    "version": "9.0.1.137",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646229/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 362503
+  },
+  {
+    "version_id": 646176,
+    "model": "FNE-LGRP2-OVS",
+    "version": "8.0.0.251",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646176/f1/full/update_full_base.zip",
+    "payload_offset": 827,
+    "metadata_size": 287084
+  },
+  {
+    "version_id": 646167,
+    "model": "NIC-LGRP10-OVS",
+    "version": "9.0.0.177",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646167/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 270686
+  },
+  {
+    "version_id": 646147,
+    "model": "FLC-LGRP1-CHN",
+    "version": "9.0.0.187(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646147/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 465579
+  },
+  {
+    "version_id": 646117,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.151",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646117/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277795
+  },
+  {
+    "version_id": 646050,
+    "model": "VER-LGRP2-OVS",
+    "version": "9.0.0.177",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v646050/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 373377
+  },
+  {
+    "version_id": 645960,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.116",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645960/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300115
+  },
+  {
+    "version_id": 645956,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.109",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645956/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300115
+  },
+  {
+    "version_id": 645934,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645934/f1/full/update_full_base.zip",
+    "payload_offset": 830,
+    "metadata_size": 524362
+  },
+  {
+    "version_id": 645933,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645933/f1/full/update_full_base.zip",
+    "payload_offset": 830,
+    "metadata_size": 491654
+  },
+  {
+    "version_id": 645879,
+    "model": "LGN-LGRP10-OVS",
+    "version": "9.0.0.119",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645879/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 300111
+  },
+  {
+    "version_id": 645865,
+    "model": "CGL-LGRP11-CHN",
+    "version": "9.0.1.135",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645865/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 410875
+  },
+  {
+    "version_id": 645834,
+    "model": "CLE-LGRP1-CHN",
+    "version": "9.0.1.116",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645834/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 494853
+  },
+  {
+    "version_id": 645785,
+    "model": "NDL-LGRP10-OVS",
+    "version": "8.0.0.310",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645785/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 262061
+  },
+  {
+    "version_id": 645755,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.104",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645755/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313635
+  },
+  {
+    "version_id": 645680,
+    "model": "KOZCM-LGRP9-CHN",
+    "version": "6.1.0.199(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645680/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 198199
+  },
+  {
+    "version_id": 645671,
+    "model": "CGA-LGRP5-CHN",
+    "version": "9.0.1.136",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645671/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 412775
+  },
+  {
+    "version_id": 645446,
+    "model": "DNY-LGRP2-OVS",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645446/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 342930
+  },
+  {
+    "version_id": 645405,
+    "model": "PPG-LGRP1-CHN",
+    "version": "9.0.0.136(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645405/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 471655
+  },
+  {
+    "version_id": 645400,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.111",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645400/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313635
+  },
+  {
+    "version_id": 645366,
+    "model": "PTP-LGRP2-OVS",
+    "version": "10.0.0.105BETA(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645366/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 361280
+  },
+  {
+    "version_id": 645287,
+    "model": "DNP-LGRP2-OVS",
+    "version": "9.0.0.161",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645287/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 374525
+  },
+  {
+    "version_id": 645272,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.150(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645272/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277822
+  },
+  {
+    "version_id": 645269,
+    "model": "LGN-LGRP7-CHN",
+    "version": "9.0.0.150",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645269/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 277795
+  },
+  {
+    "version_id": 645155,
+    "model": "ALT-LGRP8-OVS",
+    "version": "9.0.0.127",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645155/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 285741
+  },
+  {
+    "version_id": 645152,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.182",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645152/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282670
+  },
+  {
+    "version_id": 645141,
+    "model": "BVL-LGRP2-OVS",
+    "version": "9.0.0.178",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645141/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 416191
+  },
+  {
+    "version_id": 645031,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.189",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645031/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363191
+  },
+  {
+    "version_id": 645023,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.508",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645023/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363191
+  },
+  {
+    "version_id": 645010,
+    "model": "CRT-LGRP8-OVS",
+    "version": "9.0.0.151(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v645010/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 228181
+  },
+  {
+    "version_id": 644889,
+    "model": "VNE-LGRP1-CHN",
+    "version": "6.1.0.187",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644889/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 236773
+  },
+  {
+    "version_id": 644835,
+    "model": "KOZDM-LGRP9-CHN",
+    "version": "6.1.0.121",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644835/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 198188
+  },
+  {
+    "version_id": 644830,
+    "model": "KOZCM-LGRP9-CHN",
+    "version": "6.1.0.199",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644830/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 198175
+  },
+  {
+    "version_id": 644793,
+    "model": "LGE-LGRP2-OVS",
+    "version": "9.0.0.156",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644793/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301123
+  },
+  {
+    "version_id": 644705,
+    "model": "DIO-LGRP1-CHN",
+    "version": "6.1.0.552",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644705/f1/full/update_full_base.zip",
+    "payload_offset": 772,
+    "metadata_size": 222419
+  },
+  {
+    "version_id": 644698,
+    "model": "DIO-LGRP1-CHN",
+    "version": "6.1.0.192",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644698/f1/full/update_full_base.zip",
+    "payload_offset": 772,
+    "metadata_size": 222424
+  },
+  {
+    "version_id": 644435,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.183",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644435/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282672
+  },
+  {
+    "version_id": 644383,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.308",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644383/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248383
+  },
+  {
+    "version_id": 644315,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.227",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644315/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452346
+  },
+  {
+    "version_id": 644311,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.228",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644311/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452410
+  },
+  {
+    "version_id": 644273,
+    "model": "GIA-LGRP1-CHN",
+    "version": "6.1.0.170",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644273/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 218828
+  },
+  {
+    "version_id": 644238,
+    "model": "PGS-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644238/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 319675
+  },
+  {
+    "version_id": 644220,
+    "model": "NLA-LGRP20-OVS",
+    "version": "9.0.0.116",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644220/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 259508
+  },
+  {
+    "version_id": 644145,
+    "model": "CRT-LGRP10-OVS",
+    "version": "8.0.0.291",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644145/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217954
+  },
+  {
+    "version_id": 644126,
+    "model": "ELI-LGRP2-OVS",
+    "version": "9.0.0.175",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644126/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 344702
+  },
+  {
+    "version_id": 644112,
+    "model": "CRT-LGRP10-OVS",
+    "version": "8.0.0.293",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644112/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 217954
+  },
+  {
+    "version_id": 644102,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.309",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644102/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248383
+  },
+  {
+    "version_id": 644096,
+    "model": "BRP-LGRP2-OVS",
+    "version": "9.0.0.188",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644096/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 363184
+  },
+  {
+    "version_id": 644089,
+    "model": "LLY-LGRP2-OVS",
+    "version": "9.0.0.153",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644089/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 264755
+  },
+  {
+    "version_id": 644079,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.295",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644079/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 644074,
+    "model": "ALT-LGRP10-OVS",
+    "version": "8.0.0.217",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644074/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 263590
+  },
+  {
+    "version_id": 644068,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.180",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644068/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282674
+  },
+  {
+    "version_id": 644062,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.299",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644062/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 644056,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.296",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644056/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231359
+  },
+  {
+    "version_id": 644051,
+    "model": "JDY-LGRP10-OVS",
+    "version": "8.0.0.310",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644051/f1/full/update_full_base.zip",
+    "payload_offset": 808,
+    "metadata_size": 248383
+  },
+  {
+    "version_id": 644037,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.298",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v644037/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 643797,
+    "model": "LYN-LGRP7-CHN",
+    "version": "9.0.0.187(log)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643797/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 286953
+  },
+  {
+    "version_id": 643783,
+    "model": "DVD-LGRP1-ENT",
+    "version": "9.0.0.120",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643783/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 355440
+  },
+  {
+    "version_id": 643676,
+    "model": "LGE-LGRP2-OVS",
+    "version": "9.0.0.154",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643676/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 301126
+  },
+  {
+    "version_id": 643666,
+    "model": "CLK-LGRP8-OVS",
+    "version": "9.0.0.160",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643666/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 234748
+  },
+  {
+    "version_id": 643624,
+    "model": "LYN-LGRP7-CHN",
+    "version": "9.0.0.587",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643624/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 286928
+  },
+  {
+    "version_id": 643614,
+    "model": "LYN-LGRP7-CHN",
+    "version": "9.0.0.187",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643614/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 286928
+  },
+  {
+    "version_id": 643538,
+    "model": "PTP-LGRP1-CHN",
+    "version": "9.0.0.187(SP1)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643538/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 472639
+  },
+  {
+    "version_id": 643514,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.108",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643514/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313634
+  },
+  {
+    "version_id": 643507,
+    "model": "LGN-LGRP8-OVS",
+    "version": "9.0.0.112",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643507/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 313634
+  },
+  {
+    "version_id": 643499,
+    "model": "MTN-LGRP8-OVS",
+    "version": "9.0.0.105",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643499/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 315855
+  },
+  {
+    "version_id": 643426,
+    "model": "PTP-LGRP1-CHN",
+    "version": "9.0.0.187(SP2)",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643426/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 472638
+  },
+  {
+    "version_id": 643395,
+    "model": "MBH-LGRP1-CHN",
+    "version": "9.0.1.149",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643395/f1/full/update_full_base.zip",
+    "payload_offset": 836,
+    "metadata_size": 468553
+  },
+  {
+    "version_id": 643327,
+    "model": "JLH-LGRP1-CHN",
+    "version": "6.1.0.162",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643327/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 218443
+  },
+  {
+    "version_id": 643029,
+    "model": "NTX-LGRP1-CHN",
+    "version": "6.1.0.185",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v643029/f1/full/update_full_base.zip",
+    "payload_offset": 771,
+    "metadata_size": 218537
+  },
+  {
+    "version_id": 642987,
+    "model": "REA-LGRP2-OVS",
+    "version": "9.0.0.166",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642987/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 306680
+  },
+  {
+    "version_id": 642838,
+    "model": "RKY-LGRP7-CHN",
+    "version": "6.1.0.282",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642838/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 208928
+  },
+  {
+    "version_id": 642830,
+    "model": "RKY-LGRP7-CHN",
+    "version": "6.1.0.281",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642830/f1/full/update_full_base.zip",
+    "payload_offset": 752,
+    "metadata_size": 208928
+  },
+  {
+    "version_id": 642706,
+    "model": "MBH-LGRP2-OVS",
+    "version": "9.0.1.145",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642706/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 435830
+  },
+  {
+    "version_id": 642641,
+    "model": "LLY-LGRP10-OVS",
+    "version": "8.0.0.297",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642641/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 231360
+  },
+  {
+    "version_id": 642618,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.224",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642618/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452410
+  },
+  {
+    "version_id": 642611,
+    "model": "PTP-LGRP2-OVS",
+    "version": "9.0.0.225",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642611/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 452410
+  },
+  {
+    "version_id": 642589,
+    "model": "ABR-LGRP7-CHN",
+    "version": "9.0.0.156",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642589/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 280757
+  },
+  {
+    "version_id": 642513,
+    "model": "ABR-LGRP8-OVS",
+    "version": "9.0.0.184",
+    "url": "https://update.hihonorcdn.com/TDS/data/bl/files/v642513/f1/full/update_full_base.zip",
+    "payload_offset": 828,
+    "metadata_size": 282672
   }
 ]
