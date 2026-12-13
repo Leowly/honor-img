@@ -18,6 +18,10 @@ FIELDS = ("versionID", "kernel", "model", "version")
 
 LOCK = threading.Lock()
 TASK_INTERVAL = 1.0  # 默认每秒启动 1 个全量包解析任务
+WORKERS = 24  # 同时在跑的包解析任务上限，防止线程无限膨胀把 CPU/内存吃满
+SHARD = 0
+SHARDS = 1
+FORCE = False
 
 
 def _is_html_body(body):
@@ -45,9 +49,9 @@ def curl_get(url, byte_range=None):
         candidates.append(alt)
     # 这里不再做请求级限速；节流只由批量任务启动间隔控制。
     # 前 3 次用原 host，后 3 次换备用 host；两者都遇到 CDN 的 HTML 错误页时才放弃。
-    for i in range(6):
-        target = candidates[0] if i < 3 or len(candidates) == 1 else candidates[1]
-        cmd = ["curl", "-sL", "--fail-with-body", "--retry", "3", "--retry-all-errors", "--max-time", "120", "-A", UA]
+    for i in range(4):
+        target = candidates[0] if i < 2 or len(candidates) == 1 else candidates[1]
+        cmd = ["curl", "-sL", "--fail-with-body", "--retry", "1", "--retry-all-errors", "--max-time", "90", "-A", UA]
         if byte_range:
             cmd += ["-r", byte_range]
         cmd.append(target)
@@ -57,9 +61,9 @@ def curl_get(url, byte_range=None):
                 raise RuntimeError("CDN 返回 HTML 错误页")
             return body
         except (subprocess.CalledProcessError, RuntimeError):
-            if i == 5:
+            if i == 3:
                 raise
-            time.sleep(2 * ((i % 3) + 1))
+            time.sleep(i + 1)
 
 
 def read_varint(buf, pos):
@@ -174,12 +178,15 @@ def batch_from_packages(pkg_path, out_path):
                 existing[row["versionID"]] = row
 
     tasks = []
-    for p in pkgs:
-        cur = existing.get(p["version_id"], {})
-        if any(k not in cur for k in FIELDS):
+    for idx, p in enumerate(pkgs):
+        if SHARDS > 1 and idx % SHARDS != SHARD:
+            continue
+        cur = {} if FORCE else existing.get(p["version_id"], {})
+        # 四个字段齐且 kernel 非空才算真解析过；空内核要重试
+        if any(k not in cur for k in FIELDS) or not cur.get("kernel"):
             tasks.append((p, cur))
 
-    print(f"共 {len(pkgs)} 条，跳过已完整 {len(pkgs) - len(tasks)} 条，待处理 {len(tasks)} 条（每 {TASK_INTERVAL:.2f}s 启动一个包解析任务）", flush=True)
+    print(f"共 {len(pkgs)} 条，本分片 {SHARD}/{SHARDS} 待处理 {len(tasks)} 条（并发上限 {WORKERS}，每 {TASK_INTERVAL:.2f}s 启动一个）", flush=True)
     if not tasks:
         return
 
@@ -219,10 +226,12 @@ def batch_from_packages(pkg_path, out_path):
                 done_cnt += 1
                 print(f"[{done_cnt}/{len(tasks)}] v{vid} 失败: {e}", flush=True)
 
+    sem = threading.BoundedSemaphore(max(1, WORKERS))
     threads = []
     try:
         for p, cur in tasks:
-            t = threading.Thread(target=worker, args=(p, cur), daemon=True)
+            sem.acquire()
+            t = threading.Thread(target=_guarded(worker, sem, p, cur), daemon=True)
             t.start()
             threads.append(t)
             time.sleep(TASK_INTERVAL)  # 只控制任务启动间隔；任务内部的 HTTP 请求不再额外限速
@@ -234,14 +243,31 @@ def batch_from_packages(pkg_path, out_path):
         print("全部线程已收尾退出。", flush=True)
 
 
+def _guarded(fn, sem, *args):
+    def run():
+        try:
+            fn(*args)
+        finally:
+            sem.release()
+    return run
+
+
 def main():
-    global TASK_INTERVAL
+    global TASK_INTERVAL, WORKERS, SHARD, SHARDS, FORCE
     ap = argparse.ArgumentParser(description="动态线程 + 按包限速提取荣耀内核版本")
     ap.add_argument("--id", type=int, help="单查指定 versionID，不写任何文件")
     ap.add_argument("--packages", default="packages.json", help="输入的 packages.json 路径")
     ap.add_argument("--out", default="versionID-kernel.json", help="输出 JSON 路径")
-    ap.add_argument("--rate", type=float, default=1.0, help="每秒启动多少个全量包解析任务（默认 1.0，即每秒 1 个包；任务内部 HTTP 请求不再额外限速）")
+    ap.add_argument("--rate", type=float, default=1.0, help="每秒启动多少个全量包解析任务（默认 1.0；任务内部 HTTP 请求不再额外限速）")
+    ap.add_argument("--workers", type=int, default=24, help="同时在跑的任务上限（默认 24，防线程膨胀把 CPU/内存吃满）")
+    ap.add_argument("--shard", type=int, default=0, help="当前分片编号（0 起）")
+    ap.add_argument("--shards", type=int, default=1, help="总分片数；按 packages 顺序取模切分，多个 job 并行跑")
+    ap.add_argument("--force", action="store_true", help="忽略已有内核，全部重新解析（默认只补缺失/空内核的）")
     args = ap.parse_args()
+    WORKERS = max(1, args.workers)
+    SHARD = max(0, args.shard)
+    SHARDS = max(1, args.shards)
+    FORCE = args.force
 
     TASK_INTERVAL = 1.0 / max(args.rate, 0.1)
     if args.id:
