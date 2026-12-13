@@ -201,3 +201,26 @@ for r in json.load(open('versionID-kernel.json', encoding='utf-8')):
         print('  url:', urls.get(r['versionID'], ''))
 "
 ```
+
+## 4. `adb_device.py` —— 用 adb 反查本机对应的全量包
+
+插上手机（开启 USB 调试、弹窗点“允许”），一条命令就能看到这台机器当前版本对应的全量包，以及同机型的其它候选版本。只依赖 `adb` 命令和标准库。
+
+```bash
+# 联网取线上 packages.json，自动选第一台设备
+uv run honor-adb
+
+# 多设备时指定序列号；也可以完全离线用本地文件
+uv run honor-adb --serial ABC123 --packages ./packages.json --kernel ./versionID-kernel.json
+
+# 机器可读输出，便于脚本/前端调用
+uv run honor-adb --json
+```
+
+输出内容：
+
+- 设备信息：机型名、型号、产品名、MagicOS 版本、版本号、Android/SDK、安全补丁、内核版本（`uname -r`）
+- 候选全量包：按“同型号 + 版本一致”加权排序，`★` 表示与你机器当前版本号完全一致的那一条，直接给出 `versionID`、体积、下载链接
+- 内核反查：拿 `uname -r` 去 `versionID-kernel.json` 里匹配，列出同内核的其它 versionID
+
+匹配规则很轻：先把设备 prop（`ro.product.model` / `ro.product.name` / `ro.product.device` / `ro.build.product`）与包的 `model` 做前缀比对，再叠加版本号完全一致的加分，所以 `LYN-AN00` 会命中 `LYN-LGRP7-CHN 9.0.0.235(SP1)` 这类同族包。
