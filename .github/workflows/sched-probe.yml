@@ -1,0 +1,13 @@
+name: Schedule Probe
+# 临时 A/B 探针：验证本 fork 仓库的 schedule 到底能不能触发。
+# 与 nightly.yml 无关，测完即删。
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "schedule-fired at $(date -u +%FT%TZ)"
