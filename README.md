@@ -139,7 +139,7 @@ uv run src/honor_img/fetch_boot.py 968429 --part init_boot
 | `--id` | `int`，可选 | 单查指定 `versionID` 的内核构建信息（不写任何文件） |
 | `--packages` | `str`，默认 `packages.json` | 输入的 `packages.json` 路径 |
 | `--out` | `str`，默认 `versionID-kernel.json` | 输出的内核索引 JSON 路径 |
-| `--rate` | `float`，默认 `4.0` | 每秒最多发起几次 HTTP 请求（批量跑建议 `1.5`～`2.0` 防断流） |
+| `--rate` | `float`，默认 `1.0` | 每秒启动多少个全量包解析任务（默认每秒 1 个包）；任务内部 HTTP 请求不再额外限速 |
 
 ### 使用方法
 
@@ -148,7 +148,7 @@ uv run src/honor_img/fetch_boot.py 968429 --part init_boot
 uv run src/honor_img/kernel_index.py --id 582302
 
 # 批量处理 packages.json，生成或补全 versionID-kernel.json
-uv run src/honor_img/kernel_index.py --rate 1.5
+uv run src/honor_img/kernel_index.py --rate 1
 ```
 
 > 注意：请勿同时运行 `crawler.py` 与 `kernel_index.py`，共享同一公网 IP 时并发叠加容易触发 CDN `403` 限流。
