@@ -40,6 +40,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 扫描成功后由本工作流主动触发 Kernel index
 
 concurrency:
   group: scan
@@ -137,3 +138,9 @@ jobs:
           else:
               print("no site/packages.json")
           PY
+
+      - name: Trigger Kernel index
+        if: ${{ success() && !inputs.skip_crawl }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kernel.yml --ref "${{ github.ref_name }}"
