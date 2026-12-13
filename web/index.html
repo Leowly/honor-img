@@ -1057,7 +1057,7 @@ function cardHTML(p) {
   if (p.region) tags.push('<span class="tag">' + esc(p.region) + "</span>");
   if (p.solution) tags.push('<span class="tag">' + esc(p.solution) + "</span>");
   if (p.kernel) tags.push('<span class="tag k">内核</span>');
-  const meta = [fmtSize(p.size), p.patch ? "补丁 " + p.patch : "", p.spath || ""].filter(Boolean);
+  const meta = [p.size ? fmtSize(p.size) : "", p.patch ? "补丁 " + p.patch : "", p.spath || ""].filter(Boolean);
   return '<article class="card' + (S.sel && S.sel.vid === p.vid ? " sel" : "") + '" data-vid="' + p.vid + '">' +
     '<div class="card-top">' + tags.join("") + '<span class="vid">#' + p.vid + "</span></div>" +
     '<div class="card-ver">' + esc(verText(p.version)) + "</div>" +
@@ -1190,7 +1190,7 @@ function detailHTML(p) {
     kv("分支 / 区域", esc([p.branch, p.region].filter(Boolean).join(" / ") || "—")),
     kv("版本", esc(verText(p.version))),
     kv("完整版本串", '<span class="mono wrap">' + esc(p.internal || "—") + "</span>", p.internal || ""),
-    kv("基线版本", p.base_version ? '<span class="mono wrap">' + esc(p.base_version) + "</span>" : "—", p.base_version || ""),
+    p.base_version ? kv("基线版本", '<span class="mono wrap">' + esc(p.base_version) + "</span>", p.base_version) : "",
     kv("versionID", '<span class="mono">' + p.vid + "</span>", String(p.vid))
   ]);
 
@@ -1204,9 +1204,9 @@ function detailHTML(p) {
     kv("直链", '<a class="mono wrap" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url) + "</a>", p.url),
     mirror ? kv("镜像链接", '<span class="mono wrap">' + esc(mirror) + "</span>", mirror) : "",
     kv("文件名", '<span class="mono wrap">' + esc(p.spath || "—") + "</span>", p.spath || ""),
-    kv("体积", esc(fmtSize(p.size)) + ' <span class="muted">(' + Number(p.size || 0).toLocaleString() + " 字节)</span>"),
-    kv("安全补丁", esc(p.patch || "—")),
-    kv("sha256", p.sha256 ? '<span class="mono wrap">' + esc(p.sha256) + "</span>" : "—", p.sha256 || ""),
+    p.size ? kv("体积", esc(fmtSize(p.size)) + ' <span class="muted">(' + Number(p.size).toLocaleString() + " 字节)</span>") : "",
+    p.patch ? kv("安全补丁", esc(p.patch)) : "",
+    p.sha256 ? kv("sha256", '<span class="mono wrap">' + esc(p.sha256) + "</span>", p.sha256) : "",
     kv("下载命令", '<span class="mono wrap">' + esc(curl) + "</span>", curl)
   ]);
 

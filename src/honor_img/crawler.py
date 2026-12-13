@@ -32,9 +32,8 @@ BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101
 # 而 curl UA 返回 404 NoSuchKey；若 curl UA 被拦，再回退浏览器 UA。
 XML_UA = UA
 DB_PATH = "honor_firmwares.db"
-# packages.json 只保留内核提取和 versionID-kernel 维护所需字段；数据库仍保存完整字段。
-EXPORT_FIELDS = ("version_id", "model", "version", "base_version", "sdk", "patch", "size",
-                 "sha256", "url", "payload_offset", "metadata_size")
+# packages.json 输出字段与上游原版完全一致（honor-ota-img/honor-img）；数据库仍保存完整字段。
+EXPORT_FIELDS = ("version_id", "model", "version", "url", "payload_offset", "metadata_size")
 
 logging.basicConfig(
     level=logging.INFO,
