@@ -11,7 +11,10 @@ name: Nightly
 
 on:
   schedule:
-    - cron: "0 16 * * *"   # 北京 00:00（唯一时段）
+    # 【临时实测档】每 5 分钟（GitHub 最小粒度），验证 schedule→dispatch 链路。
+    # 高频敲门，由 HonorCdnFinder 的 20h gate 保证一天只真扫一次，其余都是秒级跳过。
+    # 实测看到自动 run 后会改回最终配置。
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       force:
