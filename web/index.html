@@ -620,13 +620,18 @@ footer{border-top:1px solid var(--outline-variant);margin-top:20px;padding:22px 
 "use strict";
 /* ============================================================
    荣耀全量包 · HonorOtaFinder（MD3）
-   数据源：packages.json（schema 2）
+   数据源：packages.json + versionID-kernel.json
    ============================================================ */
 
 const SOURCES = [
   "packages.json",
   "https://lovelisy.github.io/honor-img/packages.json",
   "https://raw.githubusercontent.com/lovelisy/honor-img/master/packages.json"
+];
+const KERNEL_SOURCES = [
+  "versionID-kernel.json",
+  "https://lovelisy.github.io/honor-img/versionID-kernel.json",
+  "https://raw.githubusercontent.com/lovelisy/honor-img/master/versionID-kernel.json"
 ];
 const S = {
   pkgs: [], meta: null, q: "", majors: new Set(), regions: new Set(),
@@ -661,26 +666,67 @@ function dlUrl(p) {
   return String(DL_TPL || "").replace("{vid}", p.vid).replace("{spath}", p.spath || "");
 }
 
-function normalize(p) {
+/* Linux version 6.12.81-android16-... (builder) #1 SMP PREEMPT <date> -> [版本, 简短构建串] */
+function parseBanner(banner) {
+  if (!banner) return ["", ""];
+  const body = String(banner).replace(/^Linux version\s+/, "").trim();
+  const ver = body.split(" ")[0] || "";
+  const m = /\(([^()]*)\)/.exec(body);
+  const builder = m ? m[1] : "";
+  const d = /#1\s+(?:SMP\s+)?(?:PREEMPT(?:_RT)?\s+)?(.+)$/.exec(body);
+  const date = d ? d[1].trim() : "";
+  const short = [ver, builder, "#1", date].filter(Boolean).join(" ");
+  return [ver, short];
+}
+
+function splitModel(model) {
+  const parts = String(model || "").split("-");
+  if (parts.length >= 3) return [parts[0], parts[1], parts[2]];
+  if (parts.length === 2) return [parts[0], parts[1], ""];
+  return [parts[0] || "", "", ""];
+}
+
+function normalize(p, kmap) {
   const o = Object.create(null);
-  o.vid = p.vid;
-  o.model = p.model || "";
-  o.branch = p.branch || "";
-  o.region = REGIONS.has(p.region) ? p.region : "";
+  o.vid = Number(p.vid != null ? p.vid : (p.version_id != null ? p.version_id : 0));
+
+  // 原版记录只有完整机型名（如 BKQ-LGRP2-OVS），这里拆成 机型/分支/区域
+  let dev = p.model || "", branch = p.branch || "", region = p.region || "";
+  if (!p.branch) {
+    const seg = splitModel(dev);
+    dev = seg[0]; branch = seg[1]; region = seg[2];
+  }
+  o.model = dev;
+  o.branch = branch;
+  o.region = REGIONS.has(region) ? region : "";
   o.version = p.version || "";
-  o.internal = p.internal || "";
+  o.internal = p.internal || p.base_version || "";
   if (!o.internal) o.internal = [[o.model, o.branch, o.region].filter(Boolean).join("-"), o.version].filter(Boolean).join(" ");
-  o.solution = p.solution || "";
-  o.spath = p.spath || "";
-  o.size = p.size || 0;
+  o.solution = p.solution || "base";
+  // 原版 packages.json 不存 spath，只有完整 url；按爬虫语义还原成文件名
+  // （url = .../v{vid}/f1/full/{spath}），这样镜像模板与卡片展示才对得上
+  o.spath = p.spath || (p.url ? String(p.url).split("?")[0].split("/").pop() : "");
+  o.url = p.url || dlUrl(o);
+  o.size = Number(p.size || 0);
   o.sha256 = p.sha256 || "";
   o.patch = p.patch || "";
-  o.url = p.url || dlUrl(p);
-  o.kernel = p.kernel || "";
-  o.kernel_built = p.kernel_built || "";
   o.base_version = p.base_version || "";
+
+  // 内核：原版 packages.json 里没有，按 versionID 去 versionID-kernel.json 取
+  let banner = "";
+  if (p.kernel && !/^Linux version/.test(p.kernel)) {
+    o.kernel = p.kernel;
+    o.kernel_built = p.kernel_built || "";
+  } else {
+    banner = p.kernel || (kmap && kmap.get(o.vid)) || "";
+    const parsed = parseBanner(banner);
+    o.kernel = parsed[0];
+    o.kernel_built = p.kernel_built || parsed[1];
+  }
+
   o.dirty = false;
   o.kandroid = (/android(\d+)/.exec(o.kernel || "") || [, ""])[1];
+
 
   const badVer = !/^\d+\.\d+/.test(o.version.trim());
   if (!o.model || badVer) {
@@ -777,7 +823,8 @@ function setProgress(state) {
 async function fetchJSON(url, onBytes) {
   const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error("HTTP " + r.status);
-  if (!r.body || !r.body.getReader) return await r.json();
+  const lm = r.headers.get("last-modified");
+  if (!r.body || !r.body.getReader) return { data: await r.json(), lastModified: lm };
   const reader = r.body.getReader();
   const chunks = [];
   let got = 0;
@@ -791,59 +838,153 @@ async function fetchJSON(url, onBytes) {
   const buf = new Uint8Array(got);
   let off = 0;
   for (const c of chunks) { buf.set(c, off); off += c.length; }
-  return JSON.parse(new TextDecoder("utf-8").decode(buf));
+  return { data: JSON.parse(new TextDecoder("utf-8").decode(buf)), lastModified: lm };
 }
 
-function hydrate(json, opts) {
-  S.meta = {
-    generated_at: json.generated_at, count: json.count, models: json.models,
-    head_id: json.head_id, kernel_resolved: json.kernel_resolved,
-    download: json.download || {}
-  };
-  if (json.download && json.download.primary) DL_TPL = json.download.primary;
-  S.pkgs = (json.packages || []).map(normalize);
+/* 内核索引：versionID -> Linux version banner */
+function buildKernelMap(rows) {
+  const m = new Map();
+  if (!Array.isArray(rows)) return m;
+  for (const e of rows) {
+    if (!e || typeof e !== "object") continue;
+    const id = e.versionID != null ? e.versionID : e.version_id;
+    if (id == null) continue;
+    m.set(Number(id), e.kernel || "");
+  }
+  return m;
+}
+
+function hydrate(rows, kmap, opts) {
+  // 原版 packages.json 是纯数组；兼容旧的 schema 2 对象（带 packages 字段）
+  const list = Array.isArray(rows) ? rows : ((rows && rows.packages) || []);
+  const meta = (rows && !Array.isArray(rows)) ? rows : {};
+  S.pkgs = list.map((p) => normalize(p, kmap));
   S.pkgs.sort((a, b) => cmpVer(b.vk, a.vk) || b.vid - a.vid);
+
+  const models = new Set(S.pkgs.map((p) => p.model).filter(Boolean));
+  S.meta = {
+    generated_at: (opts && opts.generated_at) || meta.generated_at || null,
+    count: S.pkgs.length,
+    models: models.size,
+    head_id: S.pkgs.reduce((a, p) => Math.max(a, p.vid || 0), 0),
+    kernel_resolved: S.pkgs.reduce((a, p) => a + (p.kernel ? 1 : 0), 0),
+    download: meta.download || {}
+  };
+  if (meta.download && meta.download.primary) DL_TPL = meta.download.primary;
   buildChips();
   restoreFromHash();
   render();
   if (opts && opts.cached) setProgress("done");
 }
 
+/* 依次尝试多个源，返回第一个成功的响应 */
+async function fetchFirst(urls, onBytes) {
+  let err = null;
+  for (const url of urls) {
+    try { return await fetchJSON(url, onBytes); } catch (e) { err = e; }
+  }
+  throw err || new Error("无可用的数据源");
+}
+
+/* 内核索引到达后，增量补进已渲染的列表（不重建列表，保留滚动位置） */
+function applyKernelMap(kmap) {
+  if (!kmap || !kmap.size) return 0;
+  let hit = 0;
+  for (const p of S.pkgs) {
+    if (p.kernel) continue;
+    const banner = kmap.get(p.vid);
+    if (!banner) continue;
+    const parsed = parseBanner(banner);
+    p.kernel = parsed[0];
+    if (!p.kernel_built) p.kernel_built = parsed[1];
+    p.kandroid = (/android(\d+)/.exec(p.kernel || "") || [, ""])[1];
+    p.idx = (p.idx + " " + p.kernel + " " + p.kernel_built + (p.kandroid ? " android" + p.kandroid : "")).toLowerCase();
+    hit++;
+  }
+  return hit;
+}
+
+function refreshKernels() {
+  // 内核相关筛选的结果会随补全变化，这种情况整表重算
+  if (S.kstate !== "any" || S.kandroids.size) { render(); return; }
+  const byVid = new Map(S.pkgs.map(p => [p.vid, p]));
+  for (const el of $("list").querySelectorAll(".card[data-vid]")) {
+    const p = byVid.get(Number(el.dataset.vid));
+    if (!p || !p.kernel) continue;
+    const cell = el.querySelector(".card-kernel");
+    if (cell) cell.innerHTML = kernelLines(p.kernel_built || p.kernel);
+    const top = el.querySelector(".card-top");
+    if (top && !top.querySelector(".tag.k")) {
+      const t = document.createElement("span");
+      t.className = "tag k";
+      t.textContent = "内核";
+      top.insertBefore(t, top.querySelector(".vid"));
+    }
+  }
+  renderStats();
+
+  // 详情面板若正打开着，同步把内核字段补上
+  if (S.sel) {
+    const cur = byVid.get(S.sel.vid);
+    if (cur && cur.kernel) {
+      S.sel = cur;
+      if (window.innerWidth >= 1180) $("detail").innerHTML = detailHTML(cur);
+      else $("sheetBody").innerHTML = detailHTML(cur);
+    }
+  }
+}
+
 async function load(force) {
   setProgress("indet");
-  const cacheKey = "packages.json";
+  const cacheKey = "packages-v3";
   if (!force) {
     const c = await idb.get(cacheKey);
-    if (c && c.text) {
+    if (c && c.rows) {
       try {
-        hydrate(JSON.parse(c.text), { cached: true });
+        hydrate(c.rows, c.kernel ? new Map(c.kernel) : null,
+          { cached: true, generated_at: c.ts ? new Date(c.ts).toISOString() : null });
         S.fromCache = true;
       } catch (e) { /* 缓存损坏，忽略 */ }
     }
   }
-  let json = null, err = null;
-  for (const url of SOURCES) {
-    try {
-      json = await fetchJSON(url, (got) => {
-        $("stats").innerHTML = "<span>已载入 <b>" + (got / 1048576).toFixed(1) + "</b> MB</span>";
-      });
-      break;
-    } catch (e) { err = e; }
-  }
-  if (!json) {
+
+  // packages(7MB) 与内核索引(4.5MB) 并行下载；内核不能挡住列表首屏
+  let pkgGot = 0, kerGot = 0, loading = true;
+  const tick = () => {
+    if (!loading) return;
+    $("stats").innerHTML = "<span>已载入 <b>" + ((pkgGot + kerGot) / 1048576).toFixed(1) + "</b> MB</span>";
+  };
+  const pkgP = fetchFirst(SOURCES, n => { pkgGot = n; tick(); });
+  let kmap = null;
+  const kerP = fetchFirst(KERNEL_SOURCES, n => { kerGot = n; tick(); })
+    .then(r => { kmap = buildKernelMap(r.data); return kmap; })
+    .catch(() => null);
+
+  let res = null;
+  try { res = await pkgP; } catch (e) {
+    loading = false;
     setProgress("off");
     if (!S.pkgs.length) {
-      $("list").innerHTML = '<div class="empty"><h3>数据加载失败</h3><span>' + esc(err && err.message || "网络异常") +
+      $("list").innerHTML = '<div class="empty"><h3>数据加载失败</h3><span>' + esc(e && e.message || "网络异常") +
         '</span><br><br><button class="btn tonal" onclick="load(true)">重试</button></div>';
     } else {
       snack("刷新失败，仍显示缓存数据");
     }
     return;
   }
-  hydrate(json, { cached: false });
+
+  const rows = res.data;
+  loading = false;
+  // 此刻内核若已下载完，一次性带内核渲染；否则先渲染列表
+  hydrate(rows, kmap, { cached: false, generated_at: res.lastModified });
   S.fromCache = false;
-  idb.set(cacheKey, { ts: Date.now(), text: JSON.stringify(json) });
   setProgress("done");
+
+  // 内核随后到达：增量补全 + 写缓存
+  kerP.then(km => {
+    if (km && applyKernelMap(km)) refreshKernels();
+    idb.set(cacheKey, { ts: Date.now(), rows, kernel: km ? Array.from(km) : null });
+  });
 }
 
 /* ---------- chips ---------- */
@@ -922,7 +1063,7 @@ function cardHTML(p) {
     '<div class="card-meta">' + meta.map(esc).join('<span class="sep">·</span>') + "</div>" +
     '<div class="card-kernel mono">' + (p.kernel_built || p.kernel
       ? kernelLines(p.kernel_built || p.kernel)
-      : '<span class="none" title="内核在后台按批补抓，抓到后这里会显示版本串"><i></i>内核待补抓</span>') + "</div>" +
+      : '<span class="none" title="versionID-kernel.json 未加载或该条不在索引里，刷新试试"><i></i>内核索引未加载</span>') + "</div>" +
 
     '<div class="card-actions">' +
       '<button class="btn primary sm" data-act="dl"><svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4L12 13.2V3zM5 19h14v2H5v-2z"/></svg>下载</button>' +
@@ -934,9 +1075,8 @@ function cardHTML(p) {
 }
 
 /* ---------- 渲染 ---------- */
-function render() {
-  const list = $("list");
-  const rows = filtered();
+function renderStats(rows) {
+  rows = rows || filtered();
   const groupsCount = new Set(rows.map(r => r.model)).size;
   $("stats").innerHTML =
     "<span><b>" + rows.length.toLocaleString() + "</b> 个包</span>" +
@@ -947,8 +1087,13 @@ function render() {
   $("foot-meta").textContent = S.meta
     ? "共 " + S.meta.count + " 条 · head #" + S.meta.head_id + (S.fromCache ? " · 缓存" : "")
     : "";
-
   updateFilterBadge();
+}
+
+function render() {
+  const list = $("list");
+  const rows = filtered();
+  renderStats(rows);
 
   if (!rows.length) {
     list.innerHTML = '<div class="empty"><h3>没有匹配的包</h3><span>试试换个机型代号，或清掉筛选条件</span><br><br>' +
@@ -1049,7 +1194,7 @@ function detailHTML(p) {
   ]);
 
   const kernel = sec("内核", [
-    kv("内核版本", p.kernel ? '<span class="mono wrap">' + esc(kver) + "</span>" : '<span class="muted">未解析，等待内核补全</span>', kver),
+    kv("内核版本", p.kernel ? '<span class="mono wrap">' + esc(kver) + "</span>" : '<span class="muted">内核索引未加载</span>', kver),
     kv("内核构建", p.kernel_built ? '<span class="mono wrap">' + esc(p.kernel_built) + "</span>" : "—", p.kernel_built || ""),
     kv("内核 Android", p.kandroid ? "Android " + esc(p.kandroid) : "—")
   ]);
@@ -1235,7 +1380,7 @@ function buildFilterUI() {
 
   const kaKeys = [...kans.keys()].sort((a, b) => (b === "__none" ? -1 : a === "__none" ? 1 : +b - +a));
   $("fKernel").innerHTML = kaKeys
-    .map(k => chip("ka", k, S.kandroids.has(k), k === "__none" ? "未解析内核" : "Android " + k, kans.get(k))).join("");
+    .map(k => chip("ka", k, S.kandroids.has(k), k === "__none" ? "无 Android 标记（老内核）" : "Android " + k, kans.get(k))).join("");
 
   $("fKState").innerHTML =
     chip("ks", "has", S.kstate === "has", "只看已解析内核") +
