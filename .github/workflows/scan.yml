@@ -33,10 +33,6 @@ on:
         description: "404 记录多少天后允许重查"
         type: number
         default: 7
-      kernel_rate:
-        description: "内核补全每秒请求数"
-        type: number
-        default: 8
       skip_crawl:
         description: "跳过扫描，只重建前端并发布"
         type: boolean
@@ -89,15 +85,6 @@ jobs:
             --rate "$RATE" --batch 200 --stop-404 "$STOP404" \
             --recheck-404-days "$RECHECK" --export packages.json
           python3 -c "import json;print('包数', len(json.load(open('packages.json'))))"
-
-      - name: Upload crawler db
-        if: ${{ !inputs.skip_crawl && !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: honor-db-${{ github.run_id }}
-          path: honor_firmwares.db
-          retention-days: 5
-          if-no-files-found: warn
 
       - name: Build site
         run: |

@@ -26,7 +26,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: scan
+  group: kernel
   cancel-in-progress: false
 
 jobs:
