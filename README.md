@@ -13,6 +13,14 @@ uv run honor-img --help
 
 未安装时可用模块方式运行：`PYTHONPATH=src uv run python -m honor_img.cli --help`；推荐使用已安装的 `honor-img` 命令。
 
+仓库里只跟踪示例配置 `honor-img.example.toml`，不会自动读取它。需要自定义默认参数时，手动复制并把文件名中的 `example.` 去掉：
+
+```bash
+cp honor-img.example.toml honor-img.toml
+```
+
+`honor-img.toml` 已被 `.gitignore` 忽略，不要提交；不存在时直接使用内置默认值。
+
 ## 数据文件
 
 - `honor_img_index.db`：唯一数据源，SQLite 数据库。仓库通过 Git LFS 跟踪，克隆后执行 `git lfs install && git lfs pull` 获取实体文件。
