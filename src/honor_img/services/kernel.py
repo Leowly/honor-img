@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import queue
 import threading
 import time
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 
@@ -73,6 +75,139 @@ def extract_kernel(client: CdnClient, pkg: Package) -> str:
 def make_client(host: str, proxy_urls: list[str]) -> CdnClient:
     pool = ProxyPool(proxy_urls) if proxy_urls else None
     return CdnClient(host=host, proxy_pool=pool)
+
+
+@dataclass(frozen=True)
+class KernelResult:
+    package: Package
+    kernel: str
+    error: str | None = None
+
+
+class KernelTaskQueue:
+    """动态内核任务队列，供 scan all 边扫描边提取内核。"""
+
+    def __init__(
+        self,
+        client: CdnClient,
+        *,
+        threads: int = 8,
+        retry_delay: float = 3.0,
+    ):
+        if threads < 1:
+            raise ValueError("threads 必须大于等于 1")
+        self.client = client
+        self.threads = threads
+        self.retry_delay = retry_delay
+        self._cond = threading.Condition()
+        self._tasks: deque[Package] = deque()
+        self._queued_ids: set[int] = set()
+        self._stopping = False
+        self._cancel_pending = False
+        self._results: queue.Queue[KernelResult] = queue.Queue()
+        self._workers: list[threading.Thread] = []
+        self._started = False
+        self._counters = {
+            "submitted": 0,
+            "done": 0,
+            "ok": 0,
+            "fail": 0,
+            "active": 0,
+            "cancelled": 0,
+        }
+
+    def start(self) -> None:
+        if self._started:
+            return
+        self._started = True
+        self._workers = [
+            threading.Thread(
+                target=self._worker,
+                name=f"kernel-{i + 1}",
+                daemon=True,
+            )
+            for i in range(self.threads)
+        ]
+        for worker in self._workers:
+            worker.start()
+
+    def submit(self, pkg: Package) -> bool:
+        with self._cond:
+            if self._stopping:
+                return False
+            if pkg.version_id in self._queued_ids:
+                return False
+            self._tasks.append(pkg)
+            self._queued_ids.add(pkg.version_id)
+            self._counters["submitted"] += 1
+            self._cond.notify()
+            return True
+
+    def _worker(self) -> None:
+        while True:
+            with self._cond:
+                while not self._tasks and not self._stopping:
+                    self._cond.wait()
+                if self._stopping and (self._cancel_pending or not self._tasks):
+                    return
+                pkg = self._tasks.popleft()
+                self._queued_ids.discard(pkg.version_id)
+                self._counters["active"] += 1
+
+            kernel = ""
+            error: str | None = None
+            for attempt in range(2):
+                try:
+                    kernel = extract_kernel(self.client, pkg)
+                    error = None
+                    break
+                except Exception as exc:
+                    if attempt == 0:
+                        log.debug(
+                            f"v{pkg.version_id} 内核提取失败，"
+                            f"{self.retry_delay:g}s 后重试一次: {exc}"
+                        )
+                        time.sleep(self.retry_delay)
+                    else:
+                        kernel = ""
+                        error = str(exc)
+
+            with self._cond:
+                self._counters["active"] -= 1
+                self._counters["done"] += 1
+                if error:
+                    self._counters["fail"] += 1
+                else:
+                    self._counters["ok"] += 1
+            self._results.put(KernelResult(package=pkg, kernel=kernel, error=error))
+
+    def poll(self) -> list[KernelResult]:
+        results: list[KernelResult] = []
+        while True:
+            try:
+                results.append(self._results.get_nowait())
+            except queue.Empty:
+                return results
+
+    def stats(self) -> dict[str, int]:
+        with self._cond:
+            snapshot = dict(self._counters)
+            snapshot["queued"] = len(self._tasks)
+            return snapshot
+
+    def finish(self, *, cancel_pending: bool = False) -> None:
+        """停止接收新任务；默认处理完队列，cancel_pending=True 时丢弃排队任务。"""
+        with self._cond:
+            self._stopping = True
+            self._cancel_pending = cancel_pending
+            if cancel_pending and self._tasks:
+                cancelled = len(self._tasks)
+                self._tasks.clear()
+                self._queued_ids.clear()
+                self._counters["cancelled"] += cancelled
+            self._cond.notify_all()
+        for worker in self._workers:
+            worker.join()
 
 
 def run_kernel_tasks(

@@ -1,3 +1,5 @@
+import threading
+import time
 import zipfile
 from io import BytesIO
 
@@ -6,12 +8,18 @@ from honor_img.services import kernel as kernel_service
 from honor_img.services.find import FindMaxOptions, run_find_max
 from honor_img.services.kernel import (
     FindKernelOptions,
+    KernelTaskQueue,
     ScanKernelOptions,
     run_find_kernel,
     run_kernel_tasks,
     run_scan_kernel,
 )
-from honor_img.services.scan import ScanListOptions, run_scan_list
+from honor_img.services.scan import (
+    ScanAllOptions,
+    ScanListOptions,
+    run_scan_all,
+    run_scan_list,
+)
 from honor_img.storage.db import Database
 
 
@@ -223,3 +231,196 @@ def test_find_max(tmp_path):
     client = FakeClient({}, max_id=100)
     opts = FindMaxOptions(db_path=str(db_path), start=90, step=2, window=2, threads=2)
     assert run_find_max(opts, client=client) == 100
+
+
+def test_scan_all_extracts_kernel_while_scanning(tmp_path, monkeypatch):
+    db_path = tmp_path / "scan-all.db"
+    from honor_img.services import scan as scan_service
+
+    parsing_100 = threading.Event()
+    extract_calls = []
+    extract_lock = threading.Lock()
+
+    def fake_parse_package(vid, xml, client):
+        if vid == 100:
+            parsing_100.set()
+        return make_pkg(vid)
+
+    def fake_extract(client, pkg):
+        with extract_lock:
+            extract_calls.append(pkg.version_id)
+        if pkg.version_id == 102:
+            # 如果 scan all 等内核提取结束才继续扫描，这里会超时失败。
+            assert parsing_100.wait(5), "扫描没有在内核提取期间继续推进"
+        return f"Linux version 6.1-{pkg.version_id}"
+
+    monkeypatch.setattr(scan_service, "parse_package", fake_parse_package)
+    monkeypatch.setattr(kernel_service, "extract_kernel", fake_extract)
+    client = FakeClient(
+        {
+            102: (200, FULL_XML),
+            101: (404, MISSING_XML),
+            100: (200, FULL_XML),
+        }
+    )
+    opts = ScanAllOptions(
+        db_path=str(db_path),
+        start=103,
+        end=100,
+        direction="down",
+        rate=100,
+        window=1,
+        stop_404=10,
+        limit=3,
+        proxy_urls=[],
+        proxy_check=False,
+        threads=2,
+    )
+    result = run_scan_all(opts, client=client)
+    assert result["processed"] == 3
+    assert result["full"] == 2
+    assert result["kernel_ok"] == 2
+    assert result["kernel_fail"] == 0
+    assert sorted(extract_calls) == [100, 102]
+    with Database(db_path) as db:
+        assert db.get_package(102).kernel == "Linux version 6.1-102"
+        assert db.get_package(100).kernel == "Linux version 6.1-100"
+
+
+def test_scan_all_skips_existing_kernel_and_failed_kernel(tmp_path, monkeypatch):
+    db_path = tmp_path / "scan-all-skip.db"
+    from honor_img.services import scan as scan_service
+
+    with Database(db_path) as db:
+        db.upsert_package(make_pkg(100, kernel="Linux version old"))
+        db.upsert_package(make_pkg(101, kernel=""))
+        db.commit()
+
+    monkeypatch.setattr(
+        scan_service,
+        "parse_package",
+        lambda vid, xml, client: make_pkg(vid),
+    )
+    calls = []
+
+    def fake_extract(client, pkg):
+        calls.append(pkg.version_id)
+        return "should-not-run"
+
+    monkeypatch.setattr(kernel_service, "extract_kernel", fake_extract)
+    client = FakeClient({100: (200, FULL_XML), 101: (200, FULL_XML)})
+    opts = ScanAllOptions(
+        db_path=str(db_path),
+        start=102,
+        end=100,
+        direction="down",
+        rate=100,
+        window=2,
+        stop_404=10,
+        limit=2,
+        rescan="all",
+        proxy_urls=[],
+        proxy_check=False,
+        threads=2,
+    )
+    result = run_scan_all(opts, client=client)
+    assert result["kernel_done"] == 0
+    assert calls == []
+    with Database(db_path) as db:
+        assert db.get_package(100).kernel == "Linux version old"
+        assert db.get_package(101).kernel == ""
+
+
+def test_scan_all_retries_once_then_marks_failed(tmp_path, monkeypatch):
+    db_path = tmp_path / "scan-all-fail.db"
+    from honor_img.services import scan as scan_service
+
+    monkeypatch.setattr(
+        scan_service,
+        "parse_package",
+        lambda vid, xml, client: make_pkg(vid),
+    )
+    monkeypatch.setattr(kernel_service.time, "sleep", lambda seconds: None)
+    calls = []
+
+    def fake_extract(client, pkg):
+        calls.append(pkg.version_id)
+        raise RuntimeError("bad boot")
+
+    monkeypatch.setattr(kernel_service, "extract_kernel", fake_extract)
+    client = FakeClient({100: (200, FULL_XML)})
+    opts = ScanAllOptions(
+        db_path=str(db_path),
+        start=101,
+        end=100,
+        direction="down",
+        rate=100,
+        window=1,
+        stop_404=10,
+        limit=1,
+        proxy_urls=[],
+        proxy_check=False,
+        threads=1,
+    )
+    result = run_scan_all(opts, client=client)
+    assert result["kernel_fail"] == 1
+    assert calls == [100, 100]
+    with Database(db_path) as db:
+        assert db.get_package(100).kernel == ""
+
+
+def test_kernel_task_queue_cancel_pending():
+    started = threading.Event()
+    release = threading.Event()
+    calls = []
+
+    def fake_extract(client, pkg):
+        calls.append(pkg.version_id)
+        if pkg.version_id == 1:
+            started.set()
+            release.wait(5)
+        return f"Linux version {pkg.version_id}"
+
+    import honor_img.services.kernel as kernel_mod
+
+    original = kernel_mod.extract_kernel
+    kernel_mod.extract_kernel = fake_extract
+    try:
+        runner = KernelTaskQueue(object(), threads=1, retry_delay=0)
+        runner.start()
+        assert runner.submit(make_pkg(1))
+        assert started.wait(5)
+        assert runner.submit(make_pkg(2))
+        assert runner.submit(make_pkg(3))
+        finisher = threading.Thread(
+            target=runner.finish, kwargs={"cancel_pending": True}
+        )
+        finisher.start()
+        deadline = time.time() + 5
+        while runner.stats()["queued"] and time.time() < deadline:
+            time.sleep(0.01)
+        assert runner.stats()["queued"] == 0
+        release.set()
+        finisher.join(5)
+        assert not finisher.is_alive()
+        stats = runner.stats()
+        assert stats["done"] == 1
+        assert stats["ok"] == 1
+        assert stats["cancelled"] == 2
+        assert calls == [1]
+        results = runner.poll()
+        assert [r.package.version_id for r in results] == [1]
+        assert results[0].kernel == "Linux version 1"
+    finally:
+        kernel_mod.extract_kernel = original
+
+
+def test_scan_all_cli_parse_options():
+    from honor_img.cli import build_parser
+
+    args = build_parser().parse_args(["scan", "all", "-s", "100", "-t", "4", "--stats"])
+    assert args.command == "scan"
+    assert args.scan_command == "all"
+    assert args.start == 100
+    assert args.threads == 4
+    assert args.stats is True

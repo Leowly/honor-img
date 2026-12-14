@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import queue
+import sys
 import threading
 import time
 from collections import deque
@@ -26,6 +27,7 @@ from ..payload import (
 from ..proxy.check import check_proxy_pool
 from ..proxy.pool import ProxyPool, RateLimiter
 from ..storage.db import Database
+from .kernel import KernelTaskQueue
 
 log = logger.bind(kind="item")
 summary_log = logger.bind(kind="summary")
@@ -49,6 +51,11 @@ class ScanListOptions:
     proxy_scan: bool = True
     check_existing: str = "970903,977725,977147"
     check_missing: str = "970904,970906"
+
+
+@dataclass
+class ScanAllOptions(ScanListOptions):
+    threads: int = 8
 
 
 def parse_package(vid: int, xml: str, client: CdnClient) -> Package | None:
@@ -107,7 +114,10 @@ def run_scan_list(
     *,
     client: CdnClient | None = None,
     db: Database | None = None,
+    kernel_threads: int | None = None,
 ) -> dict:
+    if kernel_threads is not None and kernel_threads < 1:
+        raise ValueError("threads 必须大于等于 1")
     if opts.direction not in ("down", "up", "both"):
         raise ValueError("direction 只能是 down/up/both")
     if opts.rescan not in ("none", "all", "404"):
@@ -143,6 +153,11 @@ def run_scan_list(
     elif pool is not None and client.proxy_pool is None:
         client.proxy_pool = pool
 
+    kernel_runner = (
+        KernelTaskQueue(client, threads=kernel_threads)
+        if kernel_threads is not None
+        else None
+    )
     use_proxy = bool(opts.proxy_urls) and opts.proxy_scan
     if opts.window > 0:
         window = max(1, opts.window)
@@ -176,6 +191,8 @@ def run_scan_list(
     rates = {"total": 0, "full": 0, "404": 0, "403": 0}
     rate_stop = threading.Event()
     stopping = False
+    interrupted = False
+    kernel_prev = {"done": 0, "ok": 0, "fail": 0}
 
     if pool is not None:
         mode_text = "filelist+Range" if opts.proxy_scan else "仅 Range"
@@ -187,6 +204,9 @@ def run_scan_list(
         f"开始扫描：[{mode}] UP {up_cur} / DOWN {down_cur}，"
         f"rate={opts.rate}/s，窗口={window}"
     )
+    if kernel_runner is not None:
+        kernel_runner.start()
+        summary_log.info(f"内核提取已启用：{kernel_threads} 个并发线程")
 
     def worker(vid: int, direction: str) -> None:
         status, xml, pkg = -1, "", None
@@ -213,16 +233,60 @@ def run_scan_list(
             log.debug(f"v{vid} 扫描异常: {exc}")
         result_q.put((vid, direction, status, pkg, xml))
 
+    def drain_kernel_results() -> None:
+        nonlocal uncommitted
+        if kernel_runner is None:
+            return
+        for result in kernel_runner.poll():
+            pkg = result.package
+            db.set_kernel(pkg.version_id, result.kernel)
+            uncommitted += 1
+            if result.error:
+                log.warning(
+                    f"[KERNEL-FAIL] v{pkg.version_id} | {pkg.model} {pkg.version}: "
+                    f"{result.error}"
+                )
+            else:
+                log.info(
+                    f"[KERNEL] v{pkg.version_id} | {pkg.model} {pkg.version} "
+                    f"-> {result.kernel}"
+                )
+        if uncommitted >= 50:
+            db.commit()
+            uncommitted = 0
+
+    def enqueue_kernel(pkg: Package) -> None:
+        if kernel_runner is None:
+            return
+        existing = db.get_package(pkg.version_id)
+        if existing is not None and existing.kernel is None:
+            if kernel_runner.submit(existing):
+                log.debug(
+                    f"[KERNEL-QUEUE] v{pkg.version_id} | {pkg.model} {pkg.version}"
+                )
+
     def report_rates() -> None:
         while not rate_stop.wait(1.0):
             with rate_lock:
                 snap = dict(rates)
                 for key in rates:
                     rates[key] = 0
+            kernel_text = ""
+            if kernel_runner is not None:
+                ks = kernel_runner.stats()
+                kernel_text = (
+                    f" | kernel pkg/s={ks['done'] - kernel_prev['done']} "
+                    f"ok/s={ks['ok'] - kernel_prev['ok']} "
+                    f"fail/s={ks['fail'] - kernel_prev['fail']} "
+                    f"kactive={ks['active']} kqueue={ks['queued']}"
+                )
+                kernel_prev.update(
+                    {"done": ks["done"], "ok": ks["ok"], "fail": ks["fail"]}
+                )
             logger.bind(kind="stats").info(
                 f"[RATE] req/s={snap['total']} full/s={snap['full']} "
                 f"404/s={snap['404']} 403/s={snap['403']} active={pending} "
-                f"up={next_id['UP']} down={next_id['DOWN']}"
+                f"up={next_id['UP']} down={next_id['DOWN']}{kernel_text}"
             )
 
     stats_thread = None
@@ -232,6 +296,7 @@ def run_scan_list(
 
     try:
         while pending or active["UP"] or active["DOWN"]:
+            drain_kernel_results()
             while pending < window and not stopping:
                 if opts.limit and started >= opts.limit:
                     active["UP"] = active["DOWN"] = False
@@ -274,6 +339,7 @@ def run_scan_list(
             try:
                 vid, direction, status, pkg, xml = result_q.get(timeout=1.0)
             except queue.Empty:
+                drain_kernel_results()
                 if not opts.stats and time.time() - last_progress >= 30:
                     summary_log.info(
                         f"进度：已处理 {processed} | 404 {stats['404']} | "
@@ -322,6 +388,7 @@ def run_scan_list(
                     f"[FULL] v{pkg.version_id} | {pkg.model} {pkg.version} | "
                     f"base={pkg.base_version} | {pkg.size / 1e9:.2f}GB | patch={pkg.patch}"
                 )
+                enqueue_kernel(pkg)
             if uncommitted >= 50:
                 db.commit()
                 uncommitted = 0
@@ -344,11 +411,14 @@ def run_scan_list(
                         )
                 elif old_status == 200:
                     streak[direction] = 0
+            drain_kernel_results()
     except KeyboardInterrupt:
         summary_log.info("收到中断信号，停止启动新任务，等待已启动请求收尾...")
+        interrupted = True
         stopping = True
         active["UP"] = active["DOWN"] = False
         while pending:
+            drain_kernel_results()
             try:
                 vid, direction, status, pkg, xml = result_q.get(timeout=1.0)
             except queue.Empty:
@@ -365,6 +435,7 @@ def run_scan_list(
                     f"[FULL] v{pkg.version_id} | {pkg.model} {pkg.version} | "
                     f"base={pkg.base_version} | {pkg.size / 1e9:.2f}GB | patch={pkg.patch}"
                 )
+                enqueue_kernel(pkg)
             if status == 404:
                 stats["404"] += 1
             elif status == 200:
@@ -378,23 +449,62 @@ def run_scan_list(
                 db.commit()
                 uncommitted = 0
     finally:
-        rate_stop.set()
-        if stats_thread is not None:
-            stats_thread.join(timeout=2)
-        db.commit()
-        counts = db.counts()
-        summary_log.info(
-            f"扫描结束：UP 游标 {next_id['UP']} / DOWN 游标 {next_id['DOWN']}，"
-            f"本轮处理 {processed}，404 {stats['404']}，FULL {stats['full']}，"
-            f"跳过full {stats['full_skip']}，其他200 {stats['200']}，失败 {stats['err']}"
-        )
-        if own_db:
-            db.close()
+        try:
+            if kernel_runner is not None:
+                cancel_pending = interrupted or sys.exc_info()[0] is not None
+                kernel_runner.finish(cancel_pending=cancel_pending)
+                drain_kernel_results()
+        finally:
+            rate_stop.set()
+            if stats_thread is not None:
+                stats_thread.join(timeout=2)
+            db.commit()
+            counts = db.counts()
+            kernel_stats = kernel_runner.stats() if kernel_runner is not None else None
+            summary_log.info(
+                f"扫描结束：UP 游标 {next_id['UP']} / DOWN 游标 {next_id['DOWN']}，"
+                f"本轮处理 {processed}，404 {stats['404']}，FULL {stats['full']}，"
+                f"跳过full {stats['full_skip']}，其他200 {stats['200']}，失败 {stats['err']}"
+            )
+            if kernel_stats is not None:
+                summary_log.info(
+                    f"内核提取：成功 {kernel_stats['ok']}，失败 {kernel_stats['fail']}，"
+                    f"已处理 {kernel_stats['done']}，未处理 {kernel_stats['cancelled']}"
+                )
+            if own_db:
+                db.close()
 
-    return {
+    result = {
         "processed": processed,
         "started": started,
         "full": stats["full"],
         "scanned": counts["scanned"],
         "packages": counts["packages"],
     }
+    if kernel_runner is not None:
+        kernel_stats = kernel_runner.stats()
+        result.update(
+            {
+                "kernel_done": kernel_stats["done"],
+                "kernel_ok": kernel_stats["ok"],
+                "kernel_fail": kernel_stats["fail"],
+                "kernel_cancelled": kernel_stats["cancelled"],
+            }
+        )
+    return result
+
+
+def run_scan_all(
+    opts: ScanAllOptions,
+    *,
+    client: CdnClient | None = None,
+    db: Database | None = None,
+) -> dict:
+    if opts.threads < 1:
+        raise ValueError("threads 必须大于等于 1")
+    return run_scan_list(
+        opts,
+        client=client,
+        db=db,
+        kernel_threads=opts.threads,
+    )

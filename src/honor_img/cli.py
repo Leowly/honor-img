@@ -28,7 +28,12 @@ from .services.kernel import (
     run_find_kernel,
     run_scan_kernel,
 )
-from .services.scan import ScanListOptions, run_scan_list
+from .services.scan import (
+    ScanAllOptions,
+    ScanListOptions,
+    run_scan_all,
+    run_scan_list,
+)
 from .storage.db import Database, DatabaseError
 from .storage.export import export_kernel_json, export_packages
 from .utils import resolve_cli_path
@@ -122,6 +127,9 @@ def build_parser() -> argparse.ArgumentParser:
     scan_sub = p_scan.add_subparsers(dest="scan_command", required=True)
     p_scan_list = scan_sub.add_parser("list", help="扫描 CDN filelist 并写入 packages/scanned_ids")
     _add_scan_list(p_scan_list)
+    p_scan_all = scan_sub.add_parser("all", help="扫描全量包并立即提取其内核")
+    _add_scan_list(p_scan_all)
+    p_scan_all.add_argument("-t", "--threads", type=int, default=None, help="内核提取并发线程数（默认 8）")
     p_scan_kernel = scan_sub.add_parser("kernel", help="从 packages 的 boot 分区提取内核版本")
     _add_scan_kernel(p_scan_kernel)
 
@@ -242,6 +250,9 @@ def _command_info(args, cfg) -> tuple[str, str, bool]:
         if args.scan_command == "list":
             stats = bool(_pick(args, cfg.section("scan.list"), "stats", False))
             return "scan.list", "scan-list", stats
+        if args.scan_command == "all":
+            stats = bool(_pick(args, cfg.section("scan.all"), "stats", False))
+            return "scan.all", "scan-all", stats
         stats = bool(_pick(args, cfg.section("scan.kernel"), "stats", False))
         return "scan.kernel", "scan-kernel", stats
     if args.command == "export":
@@ -259,42 +270,54 @@ def _command_info(args, cfg) -> tuple[str, str, bool]:
     return "honor", "honor", False
 
 
+def _scan_list_kwargs(args, cfg, db_path: str, sec: dict) -> dict:
+    proxy_cfg = cfg.section("proxy")
+    proxy_urls = _proxy_urls(args, cfg)
+    if args.no_proxy_check:
+        proxy_check = False
+    else:
+        proxy_check = bool(sec.get("proxy_check", proxy_cfg.get("check_proxies", True)))
+    if args.no_proxy_scan:
+        proxy_scan = False
+    else:
+        proxy_scan = bool(sec.get("proxy_scan", proxy_cfg.get("proxy_scan", True)))
+    return {
+        "db_path": db_path,
+        "start": int(_pick(args, sec, "start", 960000)),
+        "end": _pick(args, sec, "end", None),
+        "direction": _pick(args, sec, "direction", "down"),
+        "rate": float(_pick(args, sec, "rate", 10.0)),
+        "window": int(_pick(args, sec, "window", 0)),
+        "stop_404": int(_pick(args, sec, "stop_404", 2000)),
+        "limit": int(_pick(args, sec, "limit", 0)),
+        "rescan": _pick(args, sec, "rescan", "none"),
+        "stats": bool(_pick(args, sec, "stats", False)),
+        "host": _host(args, sec, cfg),
+        "proxy_urls": proxy_urls,
+        "proxy_check": proxy_check,
+        "proxy_scan": proxy_scan,
+        "check_existing": args.proxy_check_existing
+        or proxy_cfg.get("check_existing", "970903,977725,977147"),
+        "check_missing": args.proxy_check_missing
+        or proxy_cfg.get("check_missing", "970904,970906"),
+    }
+
+
 def _dispatch(args, cfg) -> int:
     db_path = _db_path(args, cfg)
 
-    if args.command == "scan" and args.scan_command == "list":
-        sec = cfg.section("scan.list")
-        proxy_cfg = cfg.section("proxy")
-        proxy_urls = _proxy_urls(args, cfg)
-        if args.no_proxy_check:
-            proxy_check = False
+    if args.command == "scan" and args.scan_command in ("list", "all"):
+        if args.scan_command == "list":
+            sec = cfg.section("scan.list")
+            opts = ScanListOptions(**_scan_list_kwargs(args, cfg, db_path, sec))
+            run_scan_list(opts)
         else:
-            proxy_check = bool(sec.get("proxy_check", proxy_cfg.get("check", True)))
-        if args.no_proxy_scan:
-            proxy_scan = False
-        else:
-            proxy_scan = bool(sec.get("proxy_scan", proxy_cfg.get("proxy_scan", True)))
-        opts = ScanListOptions(
-            db_path=db_path,
-            start=int(_pick(args, sec, "start", 960000)),
-            end=_pick(args, sec, "end", None),
-            direction=_pick(args, sec, "direction", "down"),
-            rate=float(_pick(args, sec, "rate", 10.0)),
-            window=int(_pick(args, sec, "window", 0)),
-            stop_404=int(_pick(args, sec, "stop_404", 2000)),
-            limit=int(_pick(args, sec, "limit", 0)),
-            rescan=_pick(args, sec, "rescan", "none"),
-            stats=bool(_pick(args, sec, "stats", False)),
-            host=_host(args, sec, cfg),
-            proxy_urls=proxy_urls,
-            proxy_check=proxy_check,
-            proxy_scan=proxy_scan,
-            check_existing=args.proxy_check_existing
-            or proxy_cfg.get("check_existing", "970903,977725,977147"),
-            check_missing=args.proxy_check_missing
-            or proxy_cfg.get("check_missing", "970904,970906"),
-        )
-        run_scan_list(opts)
+            sec = cfg.section("scan.all")
+            opts = ScanAllOptions(
+                **_scan_list_kwargs(args, cfg, db_path, sec),
+                threads=int(_pick(args, sec, "threads", 8)),
+            )
+            run_scan_all(opts)
         return 0
 
     if args.command == "scan" and args.scan_command == "kernel":

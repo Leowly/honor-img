@@ -22,6 +22,21 @@ stats = true
 proxy_check = true
 proxy_scan = true
 
+[scan.all]
+start = 960000
+direction = "down"
+rate = 8.0
+window = 0
+stop_404 = 2000
+stats = true
+proxy_check = true
+proxy_scan = true
+# 内核提取并发线程数
+threads = 8
+# end = 1000000
+# limit = 1000
+# rescan = "none"  # none | 404 | all
+
 [scan.kernel]
 threads = 20
 stats = false
@@ -61,7 +76,7 @@ force = false
 [proxy]
 # proxy = "http://127.0.0.1:7890"
 # proxy_file = ".proxy/proxies.txt"
-check = true
+check_proxies = true
 proxy_scan = true
 check_existing = "970903,977725,977147"
 check_missing = "970904,970906"

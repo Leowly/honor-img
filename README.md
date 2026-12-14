@@ -51,6 +51,8 @@ CREATE TABLE packages (
 - `kernel` 三态：`NULL` 未处理；`''` 已尝试但失败或无内核；非空字符串为提取到的 Linux 内核版本。
 - `found_at`、`updated_at` 使用 UTC 的 `YYYY-MM-DD HH:MM:SS`。
 
+数据库是扫描的唯一存储，扫描过程中实时写入；不会生成中间 JSON。按 version_id 查询的最新结果在其他进程看来最多滞后几十条未提交记录，正常结束或 Ctrl-C 收尾时会提交。
+
 ## 快速开始
 
 ```bash
@@ -60,7 +62,10 @@ uv run honor-img scan list -s 960000 -r 10
 # 使用本地代理池（--rate 为每个节点的速率）
 uv run honor-img scan list -P .proxy/proxies.txt -r 8 --stats
 
-# 提取尚未处理的内核
+# 扫描全量包，同时自动提取新包的内核
+uv run honor-img scan all -P .proxy/proxies.txt -r 8 -t 8 --stats
+
+# 单独提取尚未处理的内核
 uv run honor-img scan kernel
 
 # 导出 packages.json / kernel.json
@@ -115,6 +120,18 @@ uv run honor-img find max
 - `-P/--proxy-file`：代理列表文件，每行一个地址，或 `名称<TAB>地址`。
 
 每个 versionId 使用独立线程，完成一个再补一个，直到达到窗口上限。代理模式下，同一个 versionId 固定使用一个节点，失败后重试才切换；404 必须响应体可信且不是 403 页面，否则重试。退出时提交已完成的数据库写入。
+
+### scan all
+
+`honor-img scan all` 是 `scan list` 与内核提取的合并模式：扫描参数与 `scan list` 完全相同，发现新的全量包并写入 `packages` 后，立即把 `kernel IS NULL` 的包交给内核提取线程池；每提取完一个就写回数据库，不会等整轮扫描结束。
+
+- 复用 `scan list` 的全部选项，并新增 `-t/--threads`：内核提取并发线程数，默认 8。
+- 扫描请求与内核 Range 请求共用同一个 CdnClient、代理池和全局限速器；`--rate` 控制每个节点的总请求速率，`--window` 控制扫描在飞数，`-t` 控制内核并发数。
+- 已有有效内核的包不重复提取；默认不重试 `kernel=''` 的失败条目。
+- 单个包提取失败会自动重试一次，仍失败则写入 `kernel=''`。
+- Ctrl-C 时停止启动新的扫描和内核任务；已经运行的内核任务会收尾并写入数据库，排队但尚未开始的内核任务保持 `kernel=NULL`，之后可用 `scan kernel` 补全。
+- `--stats` 输出同时在飞/排队的内核任务数和 `kernel pkg/s ok/s fail/s kactive kqueue`。
+- 日志写入 `logs/scan-all.log`；配置节为 `[scan.all]`。
 
 ### scan kernel
 
@@ -173,7 +190,7 @@ uv run honor-img find max
 
 统一写入 `logs/`：
 
-- `scan-list.log`、`scan-kernel.log`、`find.log`、`export.log`、`proxy.log`：对应命令的 DEBUG 全量日志。
+- `scan-list.log`、`scan-all.log`、`scan-kernel.log`、`find.log`、`export.log`、`proxy.log`：对应命令的 DEBUG 全量日志。
 - `error.log`：所有 WARNING/ERROR 汇总。
 - 轮转大小 10MB，保留 5 份。
 - 终端默认显示 INFO 及以上；`-v` 显示 DEBUG，`-q` 仅 WARNING/ERROR；`--stats` 模式下终端只显示统计和汇总，逐条成功日志仍写入文件。

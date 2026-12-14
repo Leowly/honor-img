@@ -42,6 +42,47 @@ def test_load_config_explicit_missing(tmp_path):
         load_config(tmp_path / "nope.toml", cwd=tmp_path)
 
 
+def test_load_config_mixed_parent_and_child_sections(tmp_path):
+    path = tmp_path / "mixed.toml"
+    path.write_text(
+        """
+[export]
+output = "out/packages.json"
+dedupe = true
+
+[export.kernel]
+output = "out/kernel.json"
+
+[scan.all]
+threads = 6
+
+[proxy]
+check_proxies = false
+
+[proxy.check]
+threads = 3
+""",
+        encoding="utf-8",
+    )
+    cfg = load_config(path, cwd=tmp_path)
+    assert cfg.get("export", "output") == str(tmp_path / "out/packages.json")
+    assert cfg.get("export", "dedupe") is True
+    assert cfg.get("export.kernel", "output") == str(tmp_path / "out/kernel.json")
+    assert cfg.get("scan.all", "threads") == 6
+    assert cfg.get("proxy", "check_proxies") is False
+    assert cfg.get("proxy.check", "threads") == 3
+
+
+def test_example_config_is_valid():
+    from pathlib import Path
+
+    example = Path(__file__).resolve().parents[1] / "honor-img.example.toml"
+    cfg = load_config(example)
+    assert cfg.get("scan.all", "threads") == 8
+    assert cfg.get("export", "dedupe") is False
+    assert cfg.get("proxy.check", "threads") == 20
+
+
 @pytest.mark.parametrize(
     "text",
     [

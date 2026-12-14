@@ -39,6 +39,21 @@ SCHEMA: dict[str, dict[str, type | tuple[type, ...]]] = {
         "proxy_check": bool,
         "proxy_scan": bool,
     },
+    "scan.all": {
+        "start": int,
+        "end": int,
+        "direction": str,
+        "rate": (int, float),
+        "window": int,
+        "stop_404": int,
+        "limit": int,
+        "rescan": str,
+        "stats": bool,
+        "host": str,
+        "proxy_check": bool,
+        "proxy_scan": bool,
+        "threads": int,
+    },
     "scan.kernel": {
         "threads": int,
         "limit": int,
@@ -73,7 +88,7 @@ SCHEMA: dict[str, dict[str, type | tuple[type, ...]]] = {
     "proxy": {
         "proxy": (str, list),
         "proxy_file": str,
-        "check": bool,
+        "check_proxies": bool,
         "proxy_scan": bool,
         "check_existing": str,
         "check_missing": str,
@@ -158,12 +173,25 @@ def _flatten_tables(data: dict[str, Any], prefix: str = "") -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in data.items():
         name = f"{prefix}.{key}" if prefix else key
-        if isinstance(value, dict) and (
-            name not in SCHEMA or any(isinstance(v, dict) for v in value.values())
-        ):
-            result.update(_flatten_tables(value, name))
+        if not isinstance(value, dict):
+            section = prefix or name
+            result.setdefault(section, {})[key] = value
+            continue
+        if name in SCHEMA:
+            # 一个节既可以直接有键，也可以有子节，如 export 与 export.kernel。
+            scalars: dict[str, Any] = {}
+            nested: dict[str, Any] = {}
+            for child_key, child_value in value.items():
+                if isinstance(child_value, dict):
+                    nested[child_key] = child_value
+                else:
+                    scalars[child_key] = child_value
+            if scalars:
+                result[name] = scalars
+            if nested:
+                result.update(_flatten_tables(nested, prefix=name))
         else:
-            result[name] = value
+            result.update(_flatten_tables(value, prefix=name))
     return result
 
 
