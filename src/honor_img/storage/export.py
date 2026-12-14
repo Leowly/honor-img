@@ -5,7 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from ..config import DEFAULT_HOST
-from ..utils import atomic_write_json
+from ..models import Package
+from ..utils import atomic_write_json, version_sort_key
 from .db import Database
 
 
@@ -41,8 +42,30 @@ def export_packages(
     return {"total": len(rows), "exported": len(out), "deduped": len(rows) - len(out)}
 
 
-def export_kernel_json(db: Database, output: str | Path) -> dict[str, int]:
+def export_kernel_json(
+    db: Database,
+    output: str | Path,
+    *,
+    dedupe: bool = False,
+) -> dict[str, int]:
     rows = db.packages(kernel_mode="nonempty")
-    out = [{"version_id": p.version_id, "kernel": p.kernel} for p in rows]
+    selected = rows
+    if dedupe:
+        best: dict[str, tuple[tuple, int, Package]] = {}
+        for pkg in rows:
+            key = (version_sort_key(pkg.version), pkg.version_id)
+            current = best.get(pkg.kernel)
+            if current is None or key > (current[0], current[1]):
+                best[pkg.kernel] = (key[0], pkg.version_id, pkg)
+        selected = sorted(
+            (item[2] for item in best.values()),
+            key=lambda p: p.version_id,
+            reverse=True,
+        )
+    out = [{"version_id": p.version_id, "kernel": p.kernel} for p in selected]
     atomic_write_json(output, out)
-    return {"exported": len(out)}
+    return {
+        "total": len(rows),
+        "exported": len(out),
+        "deduped": len(rows) - len(out),
+    }

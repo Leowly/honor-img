@@ -130,6 +130,33 @@ def test_export_packages_and_kernel(tmp_path):
         db.close()
 
 
+def test_export_kernel_dedupe_keeps_largest_version(tmp_path):
+    db = Database(tmp_path / "test.db")
+    try:
+        db.upsert_package(make_pkg(1, version="9.0.0.9", kernel="k1"))
+        db.upsert_package(make_pkg(2, version="10.0.0.1", kernel="k1"))
+        db.upsert_package(make_pkg(3, version="10.0.0.2(SP1)", kernel="k1"))
+        db.upsert_package(make_pkg(4, version="1.0.0.1", kernel="k2", sha256="b" * 64))
+        db.upsert_package(make_pkg(5, kernel=None))
+        db.commit()
+
+        out = tmp_path / "kernel.json"
+        result = export_kernel_json(db, out)
+        assert result == {"total": 4, "exported": 4, "deduped": 0}
+        assert [r["version_id"] for r in json.loads(out.read_text(encoding="utf-8"))] == [4, 3, 2, 1]
+
+        out_dedupe = tmp_path / "kernel-dedupe.json"
+        result = export_kernel_json(db, out_dedupe, dedupe=True)
+        assert result == {"total": 4, "exported": 2, "deduped": 2}
+        rows = json.loads(out_dedupe.read_text(encoding="utf-8"))
+        assert rows == [
+            {"version_id": 4, "kernel": "k2"},
+            {"version_id": 3, "kernel": "k1"},
+        ]
+    finally:
+        db.close()
+
+
 def test_migrate_legacy(tmp_path):
     legacy = tmp_path / "legacy.db"
     con = sqlite3.connect(legacy)

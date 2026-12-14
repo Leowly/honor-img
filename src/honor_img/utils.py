@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -47,6 +48,15 @@ def resolve_cli_path(value: str | Path, base: Path | None = None) -> Path:
     if not path.is_absolute():
         path = (base or Path.cwd()) / path
     return path
+
+
+def version_sort_key(value: str | None) -> tuple:
+    """把版本字符串转成自然排序 key，数字段按数值比较。"""
+    tokens = re.findall(r"\d+|[A-Za-z]+|[^\dA-Za-z]+", (value or "").strip())
+    return tuple(
+        (0, int(token)) if token.isdigit() else (1, token.lower())
+        for token in tokens
+    )
 
 
 def version_matches(value: str | None, target: str, exact: bool = False) -> bool:

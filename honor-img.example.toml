@@ -67,6 +67,7 @@ dedupe = false
 
 [export.kernel]
 output = "export/kernel.json"
+dedupe = false
 
 [export.boot]
 out_dir = "export/boot"

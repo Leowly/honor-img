@@ -140,6 +140,10 @@ def build_parser() -> argparse.ArgumentParser:
     export_sub = p_export.add_subparsers(dest="export_kind")
     p_export_kernel = export_sub.add_parser("kernel", help="导出 kernel.json")
     p_export_kernel.add_argument("-o", "--output", dest="kernel_output", default=None, help="kernel.json 输出路径（默认 export/kernel.json）")
+    p_export_kernel.add_argument(
+        "--dedupe", dest="kernel_dedupe", action=argparse.BooleanOptionalAction, default=None,
+        help="按 kernel 去重，同一 kernel 只保留 version 最大的记录",
+    )
     p_export_boot = export_sub.add_parser("boot", help="导出 boot.img")
     _add_export_boot(p_export_boot, part="boot")
     p_export_init = export_sub.add_parser("init_boot", help="导出 init_boot.img")
@@ -361,9 +365,16 @@ def _dispatch(args, cfg) -> int:
         sec = cfg.section("export.kernel")
         output = args.kernel_output if args.kernel_output is not None else sec.get("output", f"{DEFAULT_EXPORT_DIR}/kernel.json")
         output = resolve_cli_path(output)
+        if args.kernel_dedupe is not None:
+            dedupe = bool(args.kernel_dedupe)
+        else:
+            dedupe = bool(sec.get("dedupe", False))
         with Database(db_path) as db:
-            result = export_kernel_json(db, output)
-        summary_log.info(f"已导出 {result['exported']} 条 kernel 到 {output}")
+            result = export_kernel_json(db, output, dedupe=dedupe)
+        summary_log.info(
+            f"已导出 {result['exported']} 条 kernel 到 {output}"
+            f"（去重 {result['deduped']} 条，数据库共 {result['total']} 条）"
+        )
         return 0
 
     if args.command == "export" and args.export_kind in ("boot", "init_boot"):

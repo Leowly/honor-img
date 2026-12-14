@@ -63,6 +63,36 @@ def test_cli_export_packages_and_kernel(tmp_path):
     assert (log_dir / "error.log").is_file()
 
 
+def test_cli_export_kernel_dedupe_option():
+    from honor_img.cli import build_parser
+
+    args = build_parser().parse_args(["export", "kernel", "--dedupe"])
+    assert args.kernel_dedupe is True
+    args = build_parser().parse_args(["export", "kernel", "--no-dedupe"])
+    assert args.kernel_dedupe is False
+
+
+def test_cli_export_kernel_dedupe_runs(tmp_path):
+    db_path = tmp_path / "cli.db"
+    with Database(db_path) as db:
+        db.upsert_package(make_pkg(2, version="10.0.0.1"))
+        db.upsert_package(make_pkg(1, version="9.0.0.1"))
+        db.commit()
+    out = tmp_path / "kernel.json"
+    log_dir = tmp_path / "logs"
+    assert main(
+        ["-D", str(db_path), "--log-dir", str(log_dir), "export", "kernel", "--dedupe", "-o", str(out)]
+    ) == 0
+    rows = json.loads(out.read_text(encoding="utf-8"))
+    assert rows == [{"version_id": 2, "kernel": "Linux version 6.1"}]
+
+    assert main(
+        ["-D", str(db_path), "--log-dir", str(log_dir), "export", "kernel", "-o", str(out)]
+    ) == 0
+    rows = json.loads(out.read_text(encoding="utf-8"))
+    assert [r["version_id"] for r in rows] == [2, 1]
+
+
 def test_cli_config_error_returns_2(tmp_path):
     bad = tmp_path / "bad.toml"
     bad.write_text("[unknown]\nx = 1\n", encoding="utf-8")

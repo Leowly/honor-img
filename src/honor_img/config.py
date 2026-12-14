@@ -83,7 +83,7 @@ SCHEMA: dict[str, dict[str, type | tuple[type, ...]]] = {
         "host": str,
     },
     "export": {"output": str, "dedupe": bool, "host": str},
-    "export.kernel": {"output": str},
+    "export.kernel": {"output": str, "dedupe": bool},
     "export.boot": {"out_dir": str, "threads": int, "force": bool, "host": str},
     "proxy": {
         "proxy": (str, list),

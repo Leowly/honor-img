@@ -80,6 +80,7 @@ def test_example_config_is_valid():
     cfg = load_config(example)
     assert cfg.get("scan.all", "threads") == 8
     assert cfg.get("export", "dedupe") is False
+    assert cfg.get("export.kernel", "dedupe") is False
     assert cfg.get("proxy.check", "threads") == 20
 
 
