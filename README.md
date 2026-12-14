@@ -1,206 +1,203 @@
 # honor-img
 
-荣耀官方 CDN（`update-mobile.hihonorcdn.com` / `update.hihonorcdn.com`）全量固件索引、远程单分区提取（无需下载完整 9 GB 压缩包）与内核构建版本检索工具集。
+荣耀固件全量包索引工具：扫描 CDN 的 `versionId`、记录全量包元数据、从 boot 分区提取 Linux 内核版本，并按需导出 JSON 或镜像文件。
 
-> 依赖说明：所有脚本均只使用 Python 标准库与系统 `curl`，配合 `uv run` 可零依赖直接运行。
+## 安装
 
----
+需要 Python 3.13+、`curl`。在本目录执行：
 
-## 目录结构
+```bash
+uv sync
+uv run honor-img --help
+```
+
+未安装时可用模块方式运行：`PYTHONPATH=src uv run python -m honor_img.cli --help`；推荐使用已安装的 `honor-img` 命令。
+
+## 数据文件
+
+- `honor_img_index.db`：唯一数据源，SQLite 数据库。仓库通过 Git LFS 跟踪，克隆后执行 `git lfs install && git lfs pull` 获取实体文件。
+- `honor-img.toml`：本地配置文件（已忽略，不提交），可从 `honor-img.example.toml` 复制。
+- `logs/`：运行日志（已忽略）。
+- `export/`：导出结果（已忽略）。
+- `backups/`：本地备份（已忽略）。
+
+### 数据库结构
+
+```sql
+CREATE TABLE scanned_ids (
+  version_id INTEGER PRIMARY KEY,
+  status INTEGER NOT NULL CHECK (status IN (200, 404)),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE packages (
+  version_id INTEGER PRIMARY KEY,
+  model TEXT NOT NULL,
+  version TEXT NOT NULL,
+  base_version TEXT,
+  patch TEXT,
+  size INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  payload_offset INTEGER NOT NULL,
+  metadata_size INTEGER NOT NULL,
+  spath TEXT NOT NULL,
+  kernel TEXT,
+  found_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+- `scanned_ids` 只记录成功得到可信 200 或 404 的 ID；403、超时、TLS 失败、残缺 XML 等不写入，下次仍会重试。已扫描的 200 默认跳过；`--rescan all` 重扫全部，`--rescan 404` 只重扫 404。
+- `packages` 中只保存 `packageType=full` 且 `packageSolution=base` 且大小不少于 1GB 的包。
+- `kernel` 三态：`NULL` 未处理；`''` 已尝试但失败或无内核；非空字符串为提取到的 Linux 内核版本。
+- `found_at`、`updated_at` 使用 UTC 的 `YYYY-MM-DD HH:MM:SS`。
+
+## 快速开始
+
+```bash
+# 直连向下扫描（默认 rate=10，窗口自动）
+uv run honor-img scan list -s 960000 -r 10
+
+# 使用本地代理池（--rate 为每个节点的速率）
+uv run honor-img scan list -P .proxy/proxies.txt -r 8 --stats
+
+# 提取尚未处理的内核
+uv run honor-img scan kernel
+
+# 导出 packages.json / kernel.json
+uv run honor-img export
+uv run honor-img export kernel
+
+# 导出 boot / init_boot
+uv run honor-img export boot 977725
+uv run honor-img export init_boot 977725
+
+# 按系统版本补全内核并筛选内核构建号
+uv run honor-img find kernel 11.0.0.125 ge59d9bc7b81b
+
+# 探测 CDN 当前最大有效 versionId
+uv run honor-img find max
+```
+
+## 全局选项
+
+`honor-img [全局选项] <命令> ...`
+
+- `-D, --db PATH`：数据库路径，默认 `honor_img_index.db`。
+- `-c, --config PATH`：配置文件，默认当前目录 `honor-img.toml`。
+- `--log-dir DIR`：日志目录，默认 `logs`。
+- `--log-file PATH`：覆盖当前命令的日志文件路径。
+- `-v, --verbose` / `-q, --quiet`：控制台输出 DEBUG / 仅 WARNING、ERROR。
+- `-V, --version`：显示版本号。
+
+命令行参数优先于配置文件，配置文件优先于内置默认值。配置中的相对路径相对于配置文件所在目录。详见 `honor-img.example.toml`，支持所有命令参数的长期默认值。
+
+## 命令
+
+### scan list
+
+扫描 CDN filelist，记录 200/404，并将 full/base 包写入 `packages`。不会直接写 JSON。
+
+- `-s/--start`：起始 versionId，默认 960000。方向为 down 时从 `start-1` 开始；up 从 `start` 开始。
+- `-e/--end`：边界（包含），默认不限。
+- `-d/--direction {down,up,both}`：默认 down。
+- `-r/--rate`：每秒请求数，默认 10；使用代理池时表示每个节点的速率。
+- `-w/--window`：最大同时在飞的 versionId 数，0 为自动（直连 50，代理池为节点数的 3 倍且不少于 50）。
+- `--stop-404`：连续 404 达到该数量后停止该方向，默认 2000。
+- `-n/--limit`：最多发起的请求数，0 不限。
+- `--rescan {all,404}`：重扫全部或仅重扫 404 记录。
+- `--stats/--no-stats`：每秒输出速率、活跃数、游标统计。
+- `--no-proxy-check`：跳过代理池预检。
+- `--no-proxy-scan`：filelist 请求直连，仅 Range 请求走代理。
+- `--proxy-check-existing`：预检要求返回 200 且为合法 full/base XML 的已知 ID，逗号分隔。
+- `--proxy-check-missing`：预检要求返回可信 404 的已知不存在 ID，逗号分隔。
+- `-H/--host`：CDN 域名，默认 `update-mobile.hihonorcdn.com`。
+- `-p/--proxy`：HTTP 代理，可重复。
+- `-P/--proxy-file`：代理列表文件，每行一个地址，或 `名称<TAB>地址`。
+
+每个 versionId 使用独立线程，完成一个再补一个，直到达到窗口上限。代理模式下，同一个 versionId 固定使用一个节点，失败后重试才切换；404 必须响应体可信且不是 403 页面，否则重试。退出时提交已完成的数据库写入。
+
+### scan kernel
+
+从已入库包的 boot 分区提取 Linux 内核版本，写入 `packages.kernel`。默认只处理 `kernel IS NULL`。
+
+- `VERSION_ID...`：显式指定时无条件重新提取。
+- `-t/--threads`：并发线程数，默认 20。
+- `-n/--limit`：最多处理数量，0 不限。
+- `-m/--model`：精确匹配 model。
+- `--retry-failed`：只处理 `kernel=''` 的失败条目。
+- `--force`：重新提取全部。
+- `--list-failed`：列出失败条目后退出。
+- `--dry-run`：只显示待处理条目，不联网不写库。
+- `--stats`：每秒输出 `pkg/s ok/s fail/s active done total eta`，终端不再逐条刷成功日志。
+- `-H`、`-p`、`-P`：同 scan list。
+
+单个条目失败会自动重试一次；仍失败写入 `kernel=''`，以后用 `--retry-failed` 重试。
+
+### export
+
+- `honor-img export [-o OUTPUT] [--dedupe]`：导出 packages.json，字段顺序为 `version_id, version, kernel, url`，按 version_id 降序；默认一个 version_id 一行；`--dedupe` 按 `(model, version, base_version, sha256)` 去重并保留最大 version_id。URL 由 `https://<host>/TDS/data/bl/files/v<version_id>/f1/full/<spath>` 现场生成。
+- `honor-img export kernel [-o OUTPUT]`：导出 kernel.json，字段为 `version_id, kernel`，只包含非空内核。
+- `honor-img export boot VERSION_ID... [-o OUT_DIR] [-t THREADS] [-f]`：导出 `boot_v<id>.img`。
+- `honor-img export init_boot VERSION_ID...`：导出 `init_boot_v<id>.img`。
+
+导出会先写临时文件再原子替换，输出目录默认 `export/`。
+
+### find kernel
+
+`honor-img find kernel <version> <kernel> [选项]`
+
+先为匹配的软件版本补全缺失内核，再筛选内核字符串包含目标构建号的记录并打印 versionID、model、version、kernel 与包 URL。version 默认匹配目标本身及 `8.0.0.204(log)`、`(SPx)` 等变体；`--exact` 只匹配完全相等。
+
+- `-m/--model`、`-t/--threads`（默认 8）、`-n/--limit`、`--exact`、`--retry-failed`、`--dry-run`、`-H`、`-p`、`-P`。
+
+### find max
+
+`honor-img find max` 仅在 CDN 上探测最大有效 versionId，不写数据库。
+
+- `-s/--start`：起点，默认数据库中最大 status=200 的 ID，库空时 960000。
+- `--step`：初始步长，默认 10000。
+- `-w/--window`：每个探测点检查的连续 ID 数，默认 30。
+- `-t/--threads`：并发线程数，默认 5。
+- `--json`：额外输出 `{"max_version_id": ...}`。
+- `-H/--host`。
+
+### proxy build / run / check
+
+- `proxy build -s <文件|URL|-> [-o .proxy] [--start-port 20100] [--max-nodes N] [-m mihomo] [--download] [--no-test] [--save-sub FILE]`：解析 Clash 订阅，为每个节点生成一个本地 mixed 监听端口（默认 127.0.0.1，从 20100 起），写出 `config.yaml` 与 `proxies.txt`（权限 600）。订阅 URL 的 path/query 不会写入日志；`--save-sub` 会完整保存订阅（权限 600，敏感）。
+- `proxy run [-d .proxy] [-c config.yaml] [-m mihomo] [--no-test]`：前台运行 mihomo，Ctrl-C 停止；不做后台守护。
+- `proxy check [-p PROXY]... [-f PROXY_FILE] [-o OUTPUT] [-t 20] [--timeout 10] [--existing IDS] [--missing IDS] [--json] [-H HOST]`：检查哪些代理能对已知存在 ID 返回完整 200 filelist、对已知不存在 ID 返回可信 404；可选把可用节点写为 txt 或 JSON，不覆盖输入文件。
+
+代理池启用后，`scan list` 的 `--rate` 表示每节点速率；直连模式表示总速率。所有扫描/内核/导出请求均支持 `-P`，其中 `scan kernel`、`find kernel` 默认也会在配置了代理时走代理池。
+
+## 日志
+
+统一写入 `logs/`：
+
+- `scan-list.log`、`scan-kernel.log`、`find.log`、`export.log`、`proxy.log`：对应命令的 DEBUG 全量日志。
+- `error.log`：所有 WARNING/ERROR 汇总。
+- 轮转大小 10MB，保留 5 份。
+- 终端默认显示 INFO 及以上；`-v` 显示 DEBUG，`-q` 仅 WARNING/ERROR；`--stats` 模式下终端只显示统计和汇总，逐条成功日志仍写入文件。
+- 重试前两次为 DEBUG，最终失败只打一条 WARNING；业务模块不自行配置日志，由 CLI 启动时统一初始化。
+
+## 开发与测试
+
+```bash
+uv sync
+uv run pytest -q
+uv run ruff check src tests
+```
+
+项目结构：
 
 ```text
-honor-img/
-├── src/honor_img/
-│   ├── crawler.py        # 扫描 versionId 区间，过滤并建立全量包 SQLite 索引与 packages.json
-│   ├── clash_pool.py     # 可选：把 Clash 订阅转成每节点一个本地端口的 mihomo 配置
-│   ├── proxy_pool.py     # 可选：代理轮询与代理列表读取
-│   ├── fetch_boot.py     # 通过 HTTP Range 远程单抽 boot.img / init_boot.img
-│   ├── kernel_index.py   # 纯内存提取内核构建字符串，批量维护 versionID-kernel.json
-│   └── find_version_kernel.py # 按系统版本补全内核索引，并按内核构建号筛选下载链接
-├── honor_firmwares.db    # crawler.py 生成的 SQLite 底库（含断点续传记录）
-├── packages.json         # crawler.py 导出的干净全量主包列表（按构建去重；仅保留内核提取所需字段）
-└── versionID-kernel.json # kernel_index.py 生成的内核版本索引
-```
-
----
-
-## 1. `crawler.py` —— 全量包扫描与建库
-
-以指定 `versionId` 为起点默认向下（`-1` 方向）扫描 `filelist.xml`，自动过滤增量包与杂项小文件，仅保留全量系统主包（`packageType == full` 且 `packageSolution == base`），通过 HTTP `Range` 读取 ZIP 尾部的 `VERSION.mbn` 与 `SOFTWARE_VER.mbn` 识别机型，支持 SQLite 断点续传；导出 `packages.json` 时按 `model + version + base_version + sha256` 去重，只保留 `version_id`、`model`、`version`、`url`、`payload_offset`、`metadata_size` 六个字段，其余字段只存在数据库中。扫描时每个 `versionId` 独立起线程，所有请求由一个全局限速器按 `--rate` 均匀发射，不瞬间并发；任务按连续在飞窗口运行（最多 `--batch` 个 ID 同时进行），完成一个立即补一个，不再整批等待。日志默认只打印全量包 `[FULL]`；普通 `200`（非 full/base）、`404` 与 `[FULL-SKIP]` 仅在 `DEBUG` 级别显示；HTTP 错误和请求异常重试前两次降为 `DEBUG`，从第 3 次起才用 `WARNING`。
-
-### 支持参数
-
-| 参数 | 类型 / 默认值 | 说明 |
-| --- | --- | --- |
-| `--start` | `int`，默认 `960000` | 扫描起始 `versionId` |
-| `--up-only` | 开关，默认关闭 | 仅向上（`+1` 方向）扫描 |
-| `--both` | 开关，默认关闭 | 双向扫描（默认仅向下） |
-| `--batch` | `int`，默认 `0` | 最大同时在飞的 `versionId` 数；`0` 表示自动（直连 50，代理池按节点数放大） |
-| `--rate` | `float`，默认 `10.0` | 每秒最多发起的 HTTP 请求数；启用代理池后为**每个节点**各自的速率（默认每 0.1s 一个） |
-| `--stats` | 开关，默认关闭 | 每秒打印一次最近 1 秒的吞吐：`包/s`、`full包/s`、`404包/s`、`403包/s`，以及当前 UP/DOWN 游标；此模式下不逐条打印 `[FULL]` 和 403 重试/错误日志 |
-| `--stop-404` | `int`，默认 `2000` | 单方向连续出现多少个 `404` 后停止该方向扫描 |
-| `--recheck-404-days` | `int`，默认 `7` | `404` 记录多少天后允许重查；`200` 记录仍永久跳过 |
-| `--export` | `str`，默认 `packages.json` | 导出 JSON 文件路径 |
-| `--export-only` | 开关，默认关闭 | 仅从 `honor_firmwares.db` 导出最新 JSON，不执行网络扫描 |
-| `--proxy` | 可重复 | HTTP 代理地址，如 `http://127.0.0.1:20100`；默认不使用代理 |
-| `--proxy-file` | `str`，可选 | 代理列表文件，每行一个地址（也支持 `名称<TAB>地址`） |
-| `--no-proxy-scan` | 开关，默认关闭 | 关闭后 `filelist.xml` 直连，仅 `Range` 走代理 |
-| `--proxy-check-existing` | `str`，默认 `970903,977725,977147` | 预检要求全部返回 `200` 且 XML 完整的已知存在 `versionId`，逗号分隔 |
-| `--proxy-check-missing` | `str`，默认 `970904,970906` | 预检要求全部返回可信 `404`（`NoSuchKey` 或正常 nginx 404）的已知不存在 `versionId`，逗号分隔 |
-| `--no-proxy-check` | 开关，默认关闭 | 跳过代理池启动预检 |
-| `--host` | `str`，可选 | 覆盖 CDN 域名；启用代理池时默认用 `update.hihonorcdn.com` |
-
-### 使用方法
-
-```bash
-# 从 960000 开始默认向下扫描（每秒 10 个请求）
-uv run src/honor_img/crawler.py
-
-# 仅向上追新，并降低到每秒 4 个请求
-uv run src/honor_img/crawler.py --start 960000 --up-only --rate 4
-
-# 仍然双向扫描
-uv run src/honor_img/crawler.py --start 960000 --both
-
-# 扫描中途可随时在另一个终端单独导出最新 packages.json
-uv run src/honor_img/crawler.py --export-only
-```
-
-### 可选：Clash/mihomo 多节点代理池
-
-默认完全直连，不启用任何代理。需要把 `filelist.xml` 和 ZIP `Range` 请求都分摊到多个节点时：
-
-```bash
-# 1. 把订阅保存成本地文件（敏感，勿提交；.gitignore 已忽略 .tmp-proxy/）
-mkdir -p .tmp-proxy
-# 将订阅内容保存为 .tmp-proxy/sub-clash.txt
-
-# 2. 生成每节点一个本地端口的 mihomo 配置，并启动 mihomo
-#    --download 会在 .clash-pool/ 下载 linux-amd64-compatible 的 mihomo
-uv run src/honor_img/clash_pool.py \
-  --sub .tmp-proxy/sub-clash.txt \
-  --out-dir .clash-pool --download
-
-# 3. 另开终端运行 crawler；代理列表每行是 名称<TAB>http://127.0.0.1:端口
-uv run src/honor_img/crawler.py \
-  --proxy-file .clash-pool/proxies.txt --rate 10
-```
-
-代理池模式下默认 `filelist.xml` 和 `Range` 都走代理。关键点是 **UA 要分开**：
-
-- 直连 `update-mobile.hihonorcdn.com` 时用 `curl/8.0.0`，不存在的 ID 才会返回 `404`；
-- CDN 的 WAF 对 UA 的策略会变：代理 `filelist` 现在优先用 `curl/8.0.0`，若返回 `403` 再自动回退浏览器 UA；`Range` 仍用浏览器 UA。这样不存在的 ID 能拿到真正的 `404 NoSuchKey`，不会被 WAF 的 `403` 误判。
-
-因此代理池模式也能正常使用 `--stop-404`，不会把 403 当成 404。若只想让 `Range` 走代理、`filelist` 直连，加 `--no-proxy-scan`。代理节点均为海外出口，不同节点对 `update.hihonorcdn.com` / `update-mobile.hihonorcdn.com` 的可达性会变：默认走前者，若前者不可用而节点能访问后者，可显式加 `--host update-mobile.hihonorcdn.com`，预检会对该域名重新验证。订阅 token、生成的 `config.yaml`、`proxies.txt` 都属于敏感信息，不要提交到仓库。
-
-为避免把节点抖动误记成“包不存在”：
-
-- 启动预检要求 `--proxy-check-existing` 里的 ID 全部返回 `200` 且 XML 完整，`--proxy-check-missing` 里的 ID 全部返回可信 `404`（`NoSuchKey` 或正常 nginx 404），两项都通过才保留节点；默认多测 3 个存在 ID 和 2 个不存在 ID。
-- 代理返回 `404` 时，只要响应体通过可信 404 判断（`NoSuchKey` 或正常 nginx 404）就直接记录，不再逐 ID 换节点复核；`403`、超时、XML 不完整等仍不写 `scanned_ids`，下次会重试。
-- `200` 响应必须是完整 XML（含 `packageType/packageSolution` 或 `files/file` 结构），WAF/截断页面不写 `scanned_ids`。
-- `404` 记录默认 7 天后允许重查（`--recheck-404-days`），`200` 记录仍永久跳过。
-
----
-
-## 2. `fetch_boot.py` —— 远程单抽 `boot.img` / 指定分区
-
-利用 `filelist.xml` 中的 `payloadOffset` 和 `metadataSize`，仅通过 HTTP `Range` 拉取目标分区数据块（约 10～40 MB）并按荣耀私有枚举（`8 = replace_xz`）在本地还原为 `.img`，无需下载数 GB 的整包。
-
-### 支持参数
-
-| 参数 | 类型 / 默认值 | 说明 |
-| --- | --- | --- |
-| `version_id` | 位置参数（必填 `int`） | 目标全量包的 `versionId`，如 `968429` |
-| `--part` | `str`，默认 `boot` | 要提取的分区名（如 `boot`、`init_boot`、`vendor_boot`） |
-| `--out` | `str`，默认 `<part>_v<id>.img` | 输出镜像文件名 |
-
-### 使用方法
-
-```bash
-# 提取 boot.img（默认保存为 boot_v968429.img）
-uv run src/honor_img/fetch_boot.py 968429
-
-# 自定义输出文件名
-uv run src/honor_img/fetch_boot.py 968429 --out boot.img
-
-# 单独提取 init_boot.img
-uv run src/honor_img/fetch_boot.py 968429 --part init_boot
-```
-
----
-
-## 3. `kernel_index.py` —— 内存提取内核版本与批量索引
-
-全程在内存中解析 `boot` 分区与内核构建字符串（不生成 `.img` 或临时文件）。批量模式下会先检查已有的 `versionID-kernel.json`，自动跳过四字段（`versionID`、`kernel`、`model`、`version`）齐全的条目，并对缺失字段自动补全。
-
-### 支持参数
-
-| 参数 | 类型 / 默认值 | 说明 |
-| --- | --- | --- |
-| `--id` | `int`，可选 | 单查指定 `versionID` 的内核构建信息（不写任何文件） |
-| `--packages` | `str`，默认 `packages.json` | 输入的 `packages.json` 路径 |
-| `--out` | `str`，默认 `versionID-kernel.json` | 输出的内核索引 JSON 路径 |
-| `--threads` / `-t` | `int`，默认 `20` | 固定并发线程数；每个线程独立处理一个包，不再按时间间隔发射任务 |
-
-### 使用方法
-
-```bash
-# 单查某个 versionID 的内核版本（不生成任何文件）
-uv run src/honor_img/kernel_index.py --id 582302
-
-# 批量处理 packages.json，生成或补全 versionID-kernel.json（默认 20 个线程）
-uv run src/honor_img/kernel_index.py
-
-# 显式指定并发线程数
-uv run src/honor_img/kernel_index.py --threads 20
-```
-
-> 注意：请勿同时运行 `crawler.py` 与 `kernel_index.py`，共享同一公网 IP 时并发叠加容易触发 CDN `403` 限流。
-
----
-
-## 4. 快速检索与统计命令
-
-### 按系统版本批量补全内核索引，并筛选指定内核构建
-
-给定系统版本（如 `8.0.0.204`）和内核构建号（如 `ge59d9bc7b81b`），脚本会找出该版本的所有构建，把缺失的内核信息补进 `versionID-kernel.json`，然后打印匹配构建的 `versionID`、完整内核字符串和下载链接。默认把 `8.0.0.204(log)`、`8.0.0.204(SPx)` 等同一版本的变体也算进来；只想精确匹配时加 `--exact`。
-
-```bash
-# 位置参数依次为：系统版本、内核构建号（或其中一段）
-uv run src/honor_img/find_version_kernel.py 8.0.0.204 ge59d9bc7b81b
-
-# 只匹配精确版本，不包含 (log)/(SPx) 变体
-uv run src/honor_img/find_version_kernel.py 8.0.0.204 ge59d9bc7b81b --exact
-
-# 调整任务启动速度和最大并发（默认 4/s、32 个）
-uv run src/honor_img/find_version_kernel.py 8.0.0.204 ge59d9bc7b81b --rate 8 --max-active 64
-```
-
-### 统计当前已收录的全量包总数与机型分布
-
-```bash
-uv run python -c "
-import json
-rows = json.load(open('packages.json', encoding='utf-8'))
-print('全量包总数:', len(rows))
-from collections import Counter
-for k, v in Counter(r['model'] for r in rows).most_common(20):
-    print(f'  {k or \"未识别\"}: {v}')
-"
-```
-
-### 按内核构建号与编译时间反查 `versionID` 与下载链接
-
-将下面示例中的 `6.1.157-android14-11-gce4c681b9fb2` 和 `Thu Nov 26 09:53:14 UTC 2026` 替换为手机 `uname -a` 里的目标字符串即可：
-
-```bash
-uv run python -c "
-import json
-urls = {r['version_id']: r['url'] for r in json.load(open('packages.json', encoding='utf-8'))}
-for r in json.load(open('versionID-kernel.json', encoding='utf-8')):
-    k = r.get('kernel') or ''
-    if '6.1.157-android14-11-gce4c681b9fb2' in k and 'Thu Nov 26 09:53:14 UTC 2026' in k:
-        print(r['versionID'], r['model'], r['version'])
-        print('  url:', urls.get(r['versionID'], ''))
-"
+src/honor_img/
+  cli.py            命令行入口
+  config.py         TOML 配置与校验
+  log.py            loguru 日志配置
+  cdn.py            curl 封装、filelist/Range 请求与响应校验
+  payload.py        payload.bin/protobuf、ZIP 尾部、boot 内核解析
+  models.py         Package 数据模型
+  storage/          SQLite 存储、导出、旧库迁移
+  services/         scan/export/find 业务逻辑
+  proxy/            代理池、Clash 构建、代理预检
 ```

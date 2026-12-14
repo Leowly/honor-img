@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from honor-img!")
+"""荣耀固件索引工具。"""
+
+__version__ = "0.2.0"

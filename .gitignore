@@ -1,10 +1,25 @@
 .python-version
+.venv/
+.uv-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# 本地运行产物
+logs/
+export/
+honor-img.toml
+.proxy/
 crawler.log
 backups/
-*.pyc
 .tmp-proxy/
 .tmp-honor-*/
 .clash-pool/
 proxies.txt
 
-honor_firmwares.db-journal
+# SQLite 临时文件
+*.db-journal
+*.db-wal
+*.db-shm

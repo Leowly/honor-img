@@ -1,0 +1,91 @@
+# honor-img 示例配置。复制为 honor-img.toml 后按需修改。
+# 优先级：命令行参数 > 配置文件 > 内置默认值。
+# 相对路径相对于本配置文件所在目录解析。
+# 不要在本文件中保存订阅 token、代理密码等敏感信息。
+
+[general]
+db = "honor_img_index.db"
+host = "update-mobile.hihonorcdn.com"
+log_dir = "logs"
+
+[scan.list]
+start = 960000
+# end = 1000000
+direction = "down"
+rate = 8.0
+# 同时在飞的 versionId 数；0 表示自动
+window = 0
+stop_404 = 2000
+# limit = 1000
+# rescan = "none"  # none | 404 | all
+stats = true
+proxy_check = true
+proxy_scan = true
+
+[scan.kernel]
+threads = 20
+stats = false
+# limit = 1000
+# model = "LGN-LGRP10-OVS"
+# retry_failed = true
+# force = true
+# dry_run = true
+
+[find.kernel]
+threads = 8
+# limit = 100
+# model = "LGN-LGRP10-OVS"
+# exact = false
+# retry_failed = true
+# dry_run = true
+
+[find.max]
+# start = 960000
+step = 10000
+window = 30
+threads = 5
+json = false
+
+[export]
+output = "export/packages.json"
+dedupe = false
+
+[export.kernel]
+output = "export/kernel.json"
+
+[export.boot]
+out_dir = "export/boot"
+threads = 4
+force = false
+
+[proxy]
+# proxy = "http://127.0.0.1:7890"
+# proxy_file = ".proxy/proxies.txt"
+check = true
+proxy_scan = true
+check_existing = "970903,977725,977147"
+check_missing = "970904,970906"
+
+[proxy.build]
+# sub = "https://example.com/subscription"
+out_dir = ".proxy"
+start_port = 20100
+max_nodes = 0
+download = false
+test = true
+# save_sub = ".proxy/subscription.yaml"
+# mihomo = "mihomo"
+
+[proxy.run]
+dir = ".proxy"
+test = true
+# config = ".proxy/config.yaml"
+# mihomo = "mihomo"
+
+[proxy.check]
+threads = 20
+timeout = 10
+existing = "970903,977725,977147"
+missing = "970904,970906"
+json = false
+# output = ".proxy/good-proxies.txt"
