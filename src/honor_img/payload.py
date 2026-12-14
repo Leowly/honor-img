@@ -201,7 +201,9 @@ def parse_payload_meta(meta: bytes) -> PayloadInfo:
         _, mlen, slen = struct.unpack(">QQI", meta[4:24])
     except struct.error as exc:
         raise PayloadError(f"payload 头解析失败: {exc}") from exc
-    if 24 + mlen + slen > len(meta):
+    # filelist 的 metadataSize 只覆盖 24 字节头 + manifest，不含签名；
+    # 签名长度只用于计算数据区起点，不要求已下载签名内容。
+    if 24 + mlen > len(meta):
         raise PayloadError("payload 元数据长度超出响应范围")
     manifest = parse_pb(meta[24 : 24 + mlen])
     block_size = manifest.get(3, [4096])[0]
@@ -284,7 +286,7 @@ def extract_part(
             }
         )
     if plan.total_dl > 0:
-        start = info.abs_data_off + plan.min_off
+        start = payload_offset + info.abs_data_off + plan.min_off
         end = start + plan.total_dl - 1
         blob = fetch_range(f"{start}-{end}")
     else:

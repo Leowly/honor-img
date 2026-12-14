@@ -114,7 +114,7 @@ class CdnClient:
         rate_limiter=None,
         curl_bin: str = "curl",
         xml_ua: str = CURL_UA,
-        range_ua: str = BROWSER_UA,
+        range_ua: str = CURL_UA,
         xml_timeout: int = 15,
         range_timeout: int = 120,
         connect_timeout: int = 10,

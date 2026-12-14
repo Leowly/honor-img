@@ -110,6 +110,43 @@ def test_build_and_extract_part():
         plan_part(info, "system")
 
 
+def test_payload_metadata_signature_outside_metadata_size():
+    raw = b"Z" * 16
+    ext = _field(1, 0) + _field(2, 4)
+    op = _field(1, 0) + _field(2, 0) + _field(3, len(raw)) + _bytes(6, ext)
+    partition = _bytes(1, b"boot") + _bytes(8, op)
+    manifest = _field(3, 4) + _bytes(13, partition)
+    header = b"CrAU" + struct.pack(">QQI", 1, len(manifest), 8)
+    meta = header + manifest
+    sig = b"s" * 8
+    payload = meta + sig + raw
+
+    info = parse_payload_meta(meta)
+    assert info.meta_len == len(manifest)
+    assert info.sig_len == len(sig)
+    assert info.abs_data_off == len(meta) + len(sig)
+
+    def fetch_range(spec: str) -> bytes:
+        start, end = (int(x) for x in spec.split("-"))
+        return payload[start : end + 1]
+
+    # metadataSize=len(meta)，不包含签名；数据区仍应跳到签名之后。
+    assert extract_part(fetch_range, 0, len(meta), "boot") == raw
+
+    # payload 在文件中的偏移必须计入数据区起点。
+    prefixed = b"P" * 828 + payload
+    info2 = parse_payload_meta(prefixed[828 : 828 + len(meta)])
+    plan2 = plan_part(info2, "boot")
+
+    def fetch_prefixed(spec: str) -> bytes:
+        start, end = (int(x) for x in spec.split("-"))
+        return prefixed[start : end + 1]
+
+    assert info2.abs_data_off == len(meta) + len(sig)
+    assert plan2.min_off == 0
+    assert extract_part(fetch_prefixed, 828, len(meta), "boot") == raw
+
+
 def test_extract_kernel_from_image_gzip():
     kernel = gzip.compress(b"prefix Linux version 6.1.0-test (build@host) #1 SMP\x00tail")
     page = 4096
