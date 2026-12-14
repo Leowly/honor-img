@@ -379,13 +379,13 @@ class CdnClient:
             ua=self.range_ua,
             proxy=proxy,
             attempts=attempts,
-            ok_statuses=(200,),
+            ok_statuses=(200, 206),
             validate=lambda r: bool(r.body) and not is_html_body(r.body),
             alternate_after=alternate_after,
             timeout=timeout or self.range_timeout,
             label=label,
         )
-        if response.status != 200 or not response.body or is_html_body(response.body):
+        if response.status not in (200, 206) or not response.body or is_html_body(response.body):
             raise CdnError(
                 f"{label} 最终失败 status={response.status} "
                 f"len={len(response.body)}"
