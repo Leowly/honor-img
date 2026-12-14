@@ -1,5 +1,6 @@
 import argparse
 import bz2
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import gzip
 import io
 import json
@@ -17,7 +18,6 @@ UA = "curl/8.0.0"
 FIELDS = ("versionID", "kernel", "model", "version")
 
 LOCK = threading.Lock()
-TASK_INTERVAL = 1.0  # 默认每秒启动 1 个全量包解析任务
 
 
 def _is_html_body(body):
@@ -165,7 +165,7 @@ def query_single(vid):
     print(f"v{vid} => {kver or '未提取到内核版本'}")
 
 
-def batch_from_packages(pkg_path, out_path):
+def batch_from_packages(pkg_path, out_path, threads):
     pkgs = json.load(open(pkg_path, encoding="utf-8"))
     existing = {}
     if os.path.exists(out_path):
@@ -179,7 +179,7 @@ def batch_from_packages(pkg_path, out_path):
         if any(k not in cur for k in FIELDS):
             tasks.append((p, cur))
 
-    print(f"共 {len(pkgs)} 条，跳过已完整 {len(pkgs) - len(tasks)} 条，待处理 {len(tasks)} 条（每 {TASK_INTERVAL:.2f}s 启动一个包解析任务）", flush=True)
+    print(f"共 {len(pkgs)} 条，跳过已完整 {len(pkgs) - len(tasks)} 条，待处理 {len(tasks)} 条（{threads} 个线程并发）", flush=True)
     if not tasks:
         return
 
@@ -191,10 +191,14 @@ def batch_from_packages(pkg_path, out_path):
         os.replace(tmp, out_path)
 
     done_cnt = 0
+    failed_cnt = 0
+    in_flight = 0
 
     def worker(p, cur):
-        nonlocal done_cnt
+        nonlocal done_cnt, failed_cnt, in_flight
         vid = p["version_id"]
+        with LOCK:
+            in_flight += 1
         item = {
             "versionID": vid,
             "kernel": cur.get("kernel") or "",
@@ -210,44 +214,51 @@ def batch_from_packages(pkg_path, out_path):
                     time.sleep(3)
                     item["kernel"] = extract_kernel_str(p["url"], p["payload_offset"], p["metadata_size"])
             with LOCK:
-                done_cnt += 1
                 existing[vid] = item
                 save_atomic()
-                print(f"[{done_cnt}/{len(tasks)}] (活跃线程:{threading.active_count()}) v{vid} | {item['model']} {item['version']} -> {item['kernel'] or '空'}", flush=True)
+                done_cnt += 1
+                print(f"[{done_cnt}/{len(tasks)}] (线程:{in_flight}/{threads}) v{vid} | {item['model']} {item['version']} -> {item['kernel'] or '空'}", flush=True)
         except Exception as e:
             with LOCK:
                 done_cnt += 1
-                print(f"[{done_cnt}/{len(tasks)}] v{vid} 失败: {e}", flush=True)
+                failed_cnt += 1
+                print(f"[{done_cnt}/{len(tasks)}] (线程:{in_flight}/{threads}) v{vid} 失败: {e}", flush=True)
+        finally:
+            with LOCK:
+                in_flight -= 1
 
-    threads = []
+    executor = ThreadPoolExecutor(max_workers=threads)
+    futures = []
     try:
         for p, cur in tasks:
-            t = threading.Thread(target=worker, args=(p, cur), daemon=True)
-            t.start()
-            threads.append(t)
-            time.sleep(TASK_INTERVAL)  # 只控制任务启动间隔；任务内部的 HTTP 请求不再额外限速
+            futures.append(executor.submit(worker, p, cur))
+        for fut in as_completed(futures):
+            fut.result()
     except KeyboardInterrupt:
-        print("\n停止发射新任务，等待已在运行的线程收尾保存...", flush=True)
+        print("\n停止提交新任务，等待已运行线程收尾保存...", flush=True)
+        for fut in futures:
+            fut.cancel()
     finally:
-        for t in threads:
-            t.join()
-        print("全部线程已收尾退出。", flush=True)
+        executor.shutdown(wait=True)
+        with LOCK:
+            save_atomic()
+        print(f"全部线程已收尾退出。已处理 {done_cnt} 条，失败 {failed_cnt} 条。", flush=True)
 
 
 def main():
-    global TASK_INTERVAL
-    ap = argparse.ArgumentParser(description="动态线程 + 按包限速提取荣耀内核版本")
+    ap = argparse.ArgumentParser(description="固定线程池提取荣耀内核版本")
     ap.add_argument("--id", type=int, help="单查指定 versionID，不写任何文件")
     ap.add_argument("--packages", default="packages.json", help="输入的 packages.json 路径")
     ap.add_argument("--out", default="versionID-kernel.json", help="输出 JSON 路径")
-    ap.add_argument("--rate", type=float, default=1.0, help="每秒启动多少个全量包解析任务（默认 1.0，即每秒 1 个包；任务内部 HTTP 请求不再额外限速）")
+    ap.add_argument("--threads", "-t", type=int, default=20, help="并发线程数（默认 20）")
     args = ap.parse_args()
 
-    TASK_INTERVAL = 1.0 / max(args.rate, 0.1)
+    if args.threads < 1:
+        ap.error("--threads 必须大于等于 1")
     if args.id:
         query_single(args.id)
     else:
-        batch_from_packages(args.packages, args.out)
+        batch_from_packages(args.packages, args.out, args.threads)
 
 
 if __name__ == "__main__":
