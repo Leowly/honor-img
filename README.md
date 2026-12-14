@@ -161,7 +161,7 @@ uv run honor-img find max
 ### export
 
 - `honor-img export [-o OUTPUT] [--dedupe]`：导出 packages.json，字段顺序为 `version_id, version, kernel, url`，按 version_id 降序；默认一个 version_id 一行；`--dedupe` 按 `(model, version, base_version, sha256)` 去重并保留最大 version_id。URL 由 `https://<host>/TDS/data/bl/files/v<version_id>/f1/full/<spath>` 现场生成。
-- `honor-img export kernel [-o OUTPUT] [--dedupe]`：导出 kernel.json，字段为 `version_id, kernel`，只包含非空内核；默认保留全部记录，`--dedupe` 按 kernel 去重，同一 kernel 只保留 `version` 最大的一条（版本号按数字段比较，相同 version 时取较大的 version_id）。
+- `honor-img export kernel [-o OUTPUT] [--dedupe] [-H HOST]`：导出 kernel.json，字段为 `version_id, version, kernel, url, payload_offset, metadata_size`，只包含非空内核；其中 `url` 可直接配合 `payload_offset`、`metadata_size` 通过 Range 提取 `boot.img`。默认保留全部记录，`--dedupe` 按 kernel 去重，同一 kernel 只保留 `version` 最大的一条（版本号按数字段比较，相同 version 时取较大的 version_id）。
 - `honor-img export boot VERSION_ID... [-o OUT_DIR] [-t THREADS] [-f]`：导出 `boot_v<id>.img`。
 - `honor-img export init_boot VERSION_ID...`：导出 `init_boot_v<id>.img`。
 

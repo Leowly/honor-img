@@ -58,7 +58,16 @@ def test_cli_export_packages_and_kernel(tmp_path):
         ["-D", str(db_path), "--log-dir", str(log_dir), "export", "kernel", "-o", str(kernel_out)]
     ) == 0
     rows = json.loads(kernel_out.read_text(encoding="utf-8"))
-    assert rows == [{"version_id": 2, "kernel": "Linux version 6.1"}]
+    assert rows == [
+        {
+            "version_id": 2,
+            "version": "1.0.0.1",
+            "kernel": "Linux version 6.1",
+            "url": "https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v2/f1/full/update_full_base.zip",
+            "payload_offset": 828,
+            "metadata_size": 1000,
+        }
+    ]
     assert (log_dir / "export.log").is_file()
     assert (log_dir / "error.log").is_file()
 
@@ -84,7 +93,12 @@ def test_cli_export_kernel_dedupe_runs(tmp_path):
         ["-D", str(db_path), "--log-dir", str(log_dir), "export", "kernel", "--dedupe", "-o", str(out)]
     ) == 0
     rows = json.loads(out.read_text(encoding="utf-8"))
-    assert rows == [{"version_id": 2, "kernel": "Linux version 6.1"}]
+    assert len(rows) == 1
+    assert rows[0]["version_id"] == 2
+    assert rows[0]["version"] == "10.0.0.1"
+    assert rows[0]["payload_offset"] == 828
+    assert rows[0]["metadata_size"] == 1000
+    assert rows[0]["url"].endswith("/v2/f1/full/update_full_base.zip")
 
     assert main(
         ["-D", str(db_path), "--log-dir", str(log_dir), "export", "kernel", "-o", str(out)]

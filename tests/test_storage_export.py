@@ -123,9 +123,16 @@ def test_export_packages_and_kernel(tmp_path):
         assert [r["version_id"] for r in rows] == [21, 19]
 
         out_kernel = tmp_path / "kernel.json"
-        assert export_kernel_json(db, out_kernel)["exported"] == 3
+        assert export_kernel_json(db, out_kernel, host="example.com")["exported"] == 3
         rows = json.loads(out_kernel.read_text(encoding="utf-8"))
-        assert rows[0] == {"version_id": 21, "kernel": "k1"}
+        assert rows[0] == {
+            "version_id": 21,
+            "version": "10.0.0.1",
+            "kernel": "k1",
+            "url": "https://example.com/TDS/data/bl/files/v21/f1/full/update_full_base.zip",
+            "payload_offset": 828,
+            "metadata_size": 300000,
+        }
     finally:
         db.close()
 
@@ -149,10 +156,14 @@ def test_export_kernel_dedupe_keeps_largest_version(tmp_path):
         result = export_kernel_json(db, out_dedupe, dedupe=True)
         assert result == {"total": 4, "exported": 2, "deduped": 2}
         rows = json.loads(out_dedupe.read_text(encoding="utf-8"))
-        assert rows == [
-            {"version_id": 4, "kernel": "k2"},
-            {"version_id": 3, "kernel": "k1"},
-        ]
+        assert [r["version_id"] for r in rows] == [4, 3]
+        assert [r["version"] for r in rows] == ["1.0.0.1", "10.0.0.2(SP1)"]
+        assert all(
+            r["url"].startswith("https://update-mobile.hihonorcdn.com/TDS/data/bl/files/v")
+            and r["payload_offset"] == 828
+            and r["metadata_size"] == 300000
+            for r in rows
+        )
     finally:
         db.close()
 

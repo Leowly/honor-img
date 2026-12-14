@@ -46,6 +46,7 @@ def export_kernel_json(
     db: Database,
     output: str | Path,
     *,
+    host: str = DEFAULT_HOST,
     dedupe: bool = False,
 ) -> dict[str, int]:
     rows = db.packages(kernel_mode="nonempty")
@@ -62,7 +63,17 @@ def export_kernel_json(
             key=lambda p: p.version_id,
             reverse=True,
         )
-    out = [{"version_id": p.version_id, "kernel": p.kernel} for p in selected]
+    out = [
+        {
+            "version_id": p.version_id,
+            "version": p.version,
+            "kernel": p.kernel,
+            "url": package_url(host, p.version_id, p.spath),
+            "payload_offset": p.payload_offset,
+            "metadata_size": p.metadata_size,
+        }
+        for p in selected
+    ]
     atomic_write_json(output, out)
     return {
         "total": len(rows),

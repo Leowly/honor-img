@@ -144,6 +144,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--dedupe", dest="kernel_dedupe", action=argparse.BooleanOptionalAction, default=None,
         help="按 kernel 去重，同一 kernel 只保留 version 最大的记录",
     )
+    p_export_kernel.add_argument(
+        "-H", "--host", dest="kernel_host", default=None,
+        help="生成 url 时使用的 CDN 域名（默认 update-mobile.hihonorcdn.com）",
+    )
     p_export_boot = export_sub.add_parser("boot", help="导出 boot.img")
     _add_export_boot(p_export_boot, part="boot")
     p_export_init = export_sub.add_parser("init_boot", help="导出 init_boot.img")
@@ -369,8 +373,9 @@ def _dispatch(args, cfg) -> int:
             dedupe = bool(args.kernel_dedupe)
         else:
             dedupe = bool(sec.get("dedupe", False))
+        host = args.kernel_host if args.kernel_host is not None else _host(args, sec, cfg)
         with Database(db_path) as db:
-            result = export_kernel_json(db, output, dedupe=dedupe)
+            result = export_kernel_json(db, output, host=host, dedupe=dedupe)
         summary_log.info(
             f"已导出 {result['exported']} 条 kernel 到 {output}"
             f"（去重 {result['deduped']} 条，数据库共 {result['total']} 条）"
