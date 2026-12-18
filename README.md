@@ -18,7 +18,7 @@ uv run honor-img --help
 - 站点：<https://lovelisy.github.io/honor-img/>，数据源是本仓库的 `packages.json`（上游 `honor-img export` 的 4 字段，内核已内联）与 `kernel.json`
 - `HonorCdnFinder`（`.github/workflows/honor-cdn-finder.yml`）：调用 `honor-img scan all` 扫描+提取内核 → `honor-img export` 导出两个 JSON → 构建并发布站点。带 20h gate（`scan-state.json` 心跳）保证每天最多真扫一次；schedule 每天北京 00:00，因本仓库是 fork、GitHub 原生 schedule 实测不派发，实际每日触发由外部 cron 调 `workflow_dispatch`（`force=false`）完成
 - `Kernel index`（`.github/workflows/kernel.yml`）：调用 `honor-img scan kernel` 补内核，内置多线程，支持单 versionID 查询
-- 前端在 `web/index.html`，构建脚本 `web/build.py`；`honor_img_index.db` 由上游 Git LFS 跟踪，工作流通过 artifact 在各轮之间接续
+- 前端源码在 `gh-pages` 分支的 `web/`（`index.html` + `build.py`），工作流构建前从该分支取出，发布时保留；`honor_img_index.db` 由上游 Git LFS 跟踪，工作流通过 artifact 在各轮之间接续
 
 仓库里只跟踪示例配置 `honor-img.example.toml`，不会自动读取它。需要自定义默认参数时，手动复制并把文件名中的 `example.` 去掉：
 
