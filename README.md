@@ -1,4 +1,6 @@
-# honor-img
+# HonorOtaFinder
+
+> 荣耀 OTA 全量包索引 — 自动扫描 CDN 收录全量包与内核版本，每日更新并发布静态站点。
 
 <p align="center">
   <a href="https://lovelisy.github.io/honor-img/">
