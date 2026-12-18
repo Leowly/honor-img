@@ -28,19 +28,32 @@ uv run honor-img --help
 
 ## 用法
 
-```bash
-uv run honor-img scan list -s 960000 -r 10                           # 扫描 filelist
-uv run honor-img scan all -P .proxy/proxies.txt -r 8 -t 8 --stats    # 扫描全量包并提取内核
-uv run honor-img scan kernel                                         # 补全内核
-uv run honor-img export                                              # 导出 packages.json
-uv run honor-img export kernel                                       # 导出 kernel.json
-uv run honor-img export boot 977725                                  # 导出 boot 镜像
-uv run honor-img export init_boot 977725                             # 导出 init_boot 镜像
-uv run honor-img find kernel 11.0.0.125 ge59d9bc7b81b                # 筛选内核
-uv run honor-img find max                                            # 探测最大有效 versionId
-```
+常用命令如下，各子命令完整参数见 `--help`（如 `honor-img scan all --help`），配置项见 `honor-img.example.toml`。
 
-各子命令的完整参数见 `--help`。
+```bash
+# 扫描 filelist（直连，默认 rate=10）
+uv run honor-img scan list -s 960000 -r 10
+
+# 扫描全量包并自动提取内核
+uv run honor-img scan all -P .proxy/proxies.txt -r 8 -t 8 --stats
+
+# 单独补全内核
+uv run honor-img scan kernel
+
+# 导出 packages.json / kernel.json
+uv run honor-img export
+uv run honor-img export kernel
+
+# 导出 boot / init_boot 镜像
+uv run honor-img export boot 977725
+uv run honor-img export init_boot 977725
+
+# 按系统版本补全内核并筛选构建号
+uv run honor-img find kernel 11.0.0.125 ge59d9bc7b81b
+
+# 探测 CDN 当前最大有效 versionId
+uv run honor-img find max
+```
 
 ## 配置
 
