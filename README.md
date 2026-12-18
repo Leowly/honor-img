@@ -2,6 +2,12 @@
 
 荣耀固件全量包索引工具：扫描 CDN 的 `versionId`、记录全量包元数据、从 boot 分区提取 Linux 内核版本，并导出 JSON 或 boot 镜像。
 
+<p align="center">
+  <a href="https://lovelisy.github.io/honor-img/">
+    <img src="https://lovelisy.github.io/honor-img/stats.svg" alt="已收录全量包实时统计" width="760">
+  </a>
+</p>
+
 ## 在线站点与自动化
 
 - 站点：<https://lovelisy.github.io/honor-img/>，数据源为根目录的 `packages.json`（4 字段，内核已内联）与 `kernel.json`
