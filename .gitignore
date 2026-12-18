@@ -23,3 +23,6 @@ proxies.txt
 *.db-journal
 *.db-wal
 *.db-shm
+
+# 站点构建产物
+site/

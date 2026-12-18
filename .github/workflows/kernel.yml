@@ -1,0 +1,182 @@
+name: Kernel index
+
+# 给已入库的全量包补提取内核版本（上游 honor-img scan kernel，内置多线程）。
+# 由 HonorCdnFinder 在扫描成功后主动派发，也可在 Actions 页面手动触发。
+# 内核直接写回 honor_img_index.db；导出 kernel.json 并发布站点。
+
+on:
+  workflow_dispatch:
+    inputs:
+      threads:
+        description: "内核提取并发线程数（默认 20）"
+        type: number
+        default: 20
+      limit:
+        description: "最多处理多少条（0=不限）"
+        type: number
+        default: 0
+      model:
+        description: "只处理指定机型（精确匹配，留空=全部）"
+        type: string
+        default: ""
+      force:
+        description: "强制重解全部内核（默认只补 kernel IS NULL）"
+        type: boolean
+        default: false
+      retry_failed:
+        description: "只重试上次失败（kernel=''）的条目"
+        type: boolean
+        default: false
+      single_id:
+        description: "单查指定 versionID，只打印结果不写文件（填 0 = 正常全量）"
+        type: number
+        default: 0
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kernel
+  cancel-in-progress: false
+
+env:
+  DB: honor_img_index.db
+
+jobs:
+  kernel:
+    name: Kernel index
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        run: pip install -q uv
+      - name: Install deps
+        run: uv sync --frozen
+
+      - name: Restore db from latest artifact
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # 优先用 HonorCdnFinder 扫描产出的 db artifact，接着内核进度
+          python3 - <<'PY'
+          import json, urllib.request, os
+          tok = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/artifacts?name=honor-db&per_page=1",
+              headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+          try:
+              arts = json.load(urllib.request.urlopen(req, timeout=30)).get("artifacts", [])
+          except Exception as e:
+              print("查 artifact 失败，用仓库 LFS db：", e); raise SystemExit(0)
+          if not arts:
+              print("无历史 db artifact，用仓库 LFS db"); raise SystemExit(0)
+          print("历史 db artifact:", arts[0]["id"], arts[0]["created_at"])
+          with open("/tmp/art_url.txt", "w") as f:
+              f.write(arts[0]["archive_download_url"])
+          PY
+          if [ -s /tmp/art_url.txt ]; then
+            URL=$(cat /tmp/art_url.txt)
+            curl -sL -H "Authorization: Bearer $GITHUB_TOKEN" "$URL" -o /tmp/db.zip && \
+              unzip -o -q /tmp/db.zip -d /tmp/dbrestore && \
+              if [ -f /tmp/dbrestore/honor_img_index.db ]; then
+                cp /tmp/dbrestore/honor_img_index.db "$DB"; echo "已恢复 db artifact"
+              fi
+          fi
+
+      - name: Single query
+        if: ${{ inputs.single_id != 0 }}
+        env:
+          SID: ${{ inputs.single_id }}
+        run: |
+          echo "=== 单查 versionID $SID ==="
+          uv run honor-img scan kernel "$SID"
+          uv run honor-img export kernel -o /tmp/single_kernel.json
+          python3 -c "
+          import json
+          rows=json.load(open('/tmp/single_kernel.json'))
+          for r in rows:
+            if str(r.get('version_id'))=='$SID': print('kernel:', r.get('kernel'))
+          "
+
+      - name: Scan kernel
+        if: ${{ inputs.single_id == 0 }}
+        env:
+          THREADS: ${{ inputs.threads || 20 }}
+          LIMIT: ${{ inputs.limit || 0 }}
+          MODEL: ${{ inputs.model }}
+          FORCE: ${{ inputs.force }}
+          RETRY: ${{ inputs.retry_failed }}
+        run: |
+          set -e
+          EXTRA=""
+          [ -n "$MODEL" ] && EXTRA="$EXTRA -m $MODEL"
+          [ "$LIMIT" != "0" ] && [ -n "$LIMIT" ] && EXTRA="$EXTRA -n $LIMIT"
+          [ "$FORCE" = "true" ] && EXTRA="$EXTRA --force"
+          [ "$RETRY" = "true" ] && EXTRA="$EXTRA --retry-failed"
+          echo "honor-img scan kernel -t $THREADS --stats $EXTRA"
+          uv run honor-img scan kernel -t "$THREADS" --stats $EXTRA
+
+      - name: Export kernel
+        if: ${{ inputs.single_id == 0 }}
+        run: |
+          uv run honor-img export kernel -o kernel.json
+          uv run honor-img export -o packages.json
+          python3 -c "import json;print('kernel 条目', len(json.load(open('kernel.json'))))"
+
+      - name: Build site
+        if: ${{ inputs.single_id == 0 }}
+        run: |
+          python3 web/build.py
+          touch site/.nojekyll
+
+      - name: Commit db & publish
+        if: ${{ inputs.single_id == 0 }}
+        run: |
+          set -e
+          git config user.name "honor-img-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A packages.json kernel.json
+          git diff --cached --quiet || git commit -m "kernel: $(date -u +%FT%TZ)"
+          for i in 1 2 3 4; do
+            git fetch -q origin master
+            if ! git rebase --autostash origin/master; then
+              git rebase --abort || true
+              git merge -X ours -m "merge: 保留本次内核结果" origin/master || true
+            fi
+            if git push -q; then echo "pushed"; break; fi
+            sleep 5
+          done
+          cd site
+          git init -q -b gh-pages
+          git config user.name "honor-img-bot"
+          git config user.email "bot@users.noreply.github.com"
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git remote add origin "$REMOTE"
+          git fetch -q --depth=1 origin gh-pages || true
+          OLD=$(git rev-parse FETCH_HEAD^{tree} 2>/dev/null || echo none)
+          git add -A
+          NEW=$(git write-tree)
+          if [ "$NEW" = "$OLD" ]; then echo "站点无变化，跳过"; exit 0; fi
+          git commit -q -m "site: $(date -u +%FT%TZ)"
+          git push -f -q origin gh-pages
+
+      - name: Summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json, os
+          if os.path.exists("kernel.json"):
+            rows = json.load(open("kernel.json"))
+            print("| 项 | 值 |\n|---|---|")
+            print("| 内核条目 | %s |" % len(rows))
+          else:
+            print("no kernel.json")
+          PY
