@@ -221,8 +221,7 @@ jobs:
           # web 源码保存在 gh-pages 分支的 web/ 下，构建前取出
           git fetch -q --depth=1 origin gh-pages
           mkdir -p web
-          git show FETCH_HEAD:web/build.py > web/build.py
-          git show FETCH_HEAD:web/index.html > web/index.html
+          git archive FETCH_HEAD web | tar -x
           python3 web/build.py
           touch site/.nojekyll
 
@@ -268,9 +267,7 @@ jobs:
           git fetch -q --depth=1 origin gh-pages || true
           # 保留 gh-pages 上的 web/ 源码目录（构建与发布共用），避免强推覆盖
           if git cat-file -e FETCH_HEAD:web/build.py 2>/dev/null; then
-            mkdir -p web
-            git show FETCH_HEAD:web/build.py > web/build.py
-            git show FETCH_HEAD:web/index.html > web/index.html
+            git archive FETCH_HEAD web | tar -x
           fi
           OLD=$(git rev-parse FETCH_HEAD^{tree} 2>/dev/null || echo none)
           git add -A
