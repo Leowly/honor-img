@@ -2,7 +2,7 @@
 
 荣耀固件全量包索引工具：扫描 CDN 的 `versionId`、记录全量包元数据、从 boot 分区提取 Linux 内核版本，并导出 JSON 或 boot 镜像。
 
-## 在线站点与自动化（本 fork 新增）
+## 在线站点与自动化
 
 - 站点：<https://lovelisy.github.io/honor-img/>，数据源为根目录的 `packages.json`（4 字段，内核已内联）与 `kernel.json`
 - `HonorCdnFinder`（`.github/workflows/honor-cdn-finder.yml`）：`honor-img scan all` 扫描并提取内核 → `honor-img export` 导出 JSON → 构建并发布站点。带 20h gate（`scan-state.json`），每天最多真扫一次；因 fork 仓库 GitHub 原生 schedule 不派发，每日触发由外部 cron 调 `workflow_dispatch`（`force=false`）完成
