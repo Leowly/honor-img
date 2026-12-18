@@ -1,15 +1,14 @@
 name: HonorCdnFinder
 
-# 本工作流只负责"干活"：手动按钮，或被 Nightly（nightly.yml）定时 dispatch。
-# 定时器单独放在 nightly.yml，好处是这个 350 分钟的大 job 不再绑定 schedule，
-# 改档位/改时间只动那个几行的调度器，不碰这里的历史与超时配置。
+# 本工作流只负责"干活"：手动按钮，或被外部定时器（平台 cron）调 GitHub API dispatch。
+# 本仓库是 fork，GitHub 原生 schedule 在调度层不派发，故定时改由外部 cron 触发。
 # 是否真的扫描由下面的 Should run 按 scan-state.json 判断（距上次满 20h）。
 
 on:
   workflow_dispatch:
     inputs:
       force:
-        description: "忽略 20h 间隔立即扫描（手动点击默认开；Nightly 会显式关掉）"
+        description: "忽略 20h 间隔立即扫描（手动点击默认开；定时触发会显式关掉）"
         type: boolean
         default: true
       mode:
@@ -102,7 +101,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Nightly 可能一次 dispatch 多档，真正的"每天只扫一次"由这里保证：
+      # 定时器可能多次触发，真正的"每天只扫一次"由这里保证：
       # 距上次成功扫描满 20h 才跑。上次时间取自 scan-state.json（每次真扫完由
       # Commit index 写入并提交），手动"只重建发布"或扫描失败都不会被误算。
       - name: Should run
@@ -223,7 +222,7 @@ jobs:
           print("packages.json 合并：本轮", len(new), "远端补", len(out) - len(new), "共", len(out))
           PY
           # 扫描心跳：gate 用它判断距上次成功扫描是否满 20h；顺带让仓库保持活跃，
-          # 避免 60 天无提交被 GitHub 停用 scheduled workflow
+          # 避免长期无提交被 GitHub 停用 workflow
           python3 -c "import json,time;json.dump({'last_scan':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'packages':len(json.load(open('packages.json')))},open('scan-state.json','w'),ensure_ascii=False)" 
           git add -A packages.json versionID-kernel.json scan-state.json
           git diff --cached --quiet && exit 0

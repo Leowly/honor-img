@@ -10,7 +10,7 @@
 
 - 站点：<https://lovelisy.github.io/honor-img/>，数据源就是本仓库的 `packages.json` 与 `versionID-kernel.json`，前端在 `web/index.html`，构建脚本在 `web/build.py`
 - `HonorCdnFinder`（`.github/workflows/honor-cdn-finder.yml`）：扫描 CDN → 构建站点 → 提交索引 → 上传 db artifact → 触发内核补全
-- `Nightly`（`.github/workflows/nightly.yml`）：纯定时器，只负责 dispatch 上面的 HonorCdnFinder；档位按北京 22/00/03/06 点冗余，是否真扫由 `scan-state.json` 的 20 小时间隔决定
+- 定时：本仓库是 fork，GitHub 原生 `schedule` 在调度层不派发，故改由外部定时器（平台 cron）每天北京时间 00:00 调 GitHub API 触发 HonorCdnFinder（`force=false`）；是否真扫由 `scan-state.json` 的 20 小时间隔决定，保证每天最多扫一次
 - `Kernel index`（`.github/workflows/kernel.yml`）：4 分片并行提取内核构建号，合并后发布
 
 ---
